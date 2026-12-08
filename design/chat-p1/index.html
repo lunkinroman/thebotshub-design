@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Вариации П1</title><meta name="robots" content="noindex"><style>
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: #f4f4f2; color: #111; font: 400 15px/1.45 system-ui, -apple-system, "Segoe UI", Arial, sans-serif; }
+a { color: inherit; }
+h1, p { margin: 0; }
+.wrap { width: min(1600px, 100% - 2 * clamp(12px, 3vw, 48px)); margin-inline: auto; }
+.top { padding-block: 32px 18px; }
+.top h1 { font-size: 30px; line-height: 1.1; }
+.top p { margin-top: 8px; max-width: 920px; color: #555; }
+.tools { position: sticky; top: 0; z-index: 5; padding-block: 10px; background: #f4f4f2; border-bottom: 1px solid #dedcd6; }
+.tools .wrap { display: flex; flex-wrap: wrap; gap: 6px; }
+.tools button { padding: 7px 12px; font: inherit; font-weight: 600; color: #111; background: #fff; border: 1px solid #d9d8d3;
+  border-radius: 6px; cursor: pointer; }
+.tools button.on { color: #fff; background: #111; border-color: #111; }
+.grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px 20px; margin-top: 26px; }
+.item { display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: 0; min-width: 0; }
+.cap { display: flex; flex-wrap: wrap; align-items: center; align-content: start; gap: 2px 10px; margin-bottom: 10px; cursor: pointer; }
+.cap input { width: 18px; height: 18px; margin: 0; }
+.cap span { color: #666; }
+.screen { position: relative; overflow: hidden; background: #fff; border: 1px solid #d9d8d3; border-radius: 8px; }
+.screen iframe { position: absolute; top: 0; left: 0; border: 0; transform-origin: 0 0; }
+.item:has(input:checked) .screen { outline: 3px solid #111; outline-offset: 3px; }
+.open { justify-self: start; margin-top: 8px; color: #555; }
+.grp { grid-column: 1 / -1; margin: 16px 0 -16px; font-size: 22px; line-height: 1.2; }
+.tools .sep { width: 1px; margin: 4px 6px; background: #d9d8d3; }
+.tools .lbl { flex: none; align-self: center; margin-right: 2px; font-size: 14px; color: #555; }
+.tools .oleg, .tools .who, .tools .osty { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.tools .oleg { margin-top: 6px; }
+.tools .who { gap: 4px; }
+.tools .who button { padding: 2px; line-height: 0; border-radius: 50%; }
+.tools .who img { width: 32px; height: 32px; object-fit: cover; object-position: 50% 0; background: #ececea; border-radius: 50%; }
+.tools .who button.on { outline: 2px solid #111; outline-offset: 1px; }
+.tools button:disabled { color: #b5b5b0; cursor: default; }
+.tools .oleg input { width: 170px; padding: 7px 10px; font: inherit; color: #111; background: #fff; border: 1px solid #d9d8d3;
+  border-radius: 8px; }
+.tools .pals { margin-top: 6px; }
+.tools .sw { display: inline-flex; margin-right: 8px; vertical-align: -2px; border: 1px solid #d9d8d3; border-radius: 3px; overflow: hidden; }
+.tools .sw b { width: 8px; height: 14px; }
+.tools .palnote { margin-top: 8px; font-size: 14px; color: #555; }
+/* на телефоне кнопки в одну строку с прокруткой вбок, иначе панель закрывает треть экрана */
+@media (max-width: 700px) {
+  .tools .wrap { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .tools button, .tools input, .tools .who, .tools .osty { flex: none; }
+  .tools .oleg, .tools .who, .tools .osty { flex-wrap: nowrap; }
+  .tools .oleg { overflow-x: auto; scrollbar-width: none; }
+}
+.bar { position: sticky; bottom: 0; z-index: 5; display: flex; align-items: center; gap: 12px; margin-top: 36px;
+  padding: 12px clamp(12px, 3vw, 48px); background: #111; color: #fff; }
+.bar button { padding: 8px 14px; font: inherit; font-weight: 600; border: 0; border-radius: 6px; background: #fff; cursor: pointer; }
+/* телефоны рядом: это доска сравнения вариантов, а не плитки на сайте */
+@media (min-width: 700px) { .grid[data-dev="phone"] { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1100px) { .grid[data-dev="phone"] { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+</style></head>
+<body>
+<header class="top wrap"><h1>Вариации П1</h1>
+<p>15 первых экранов от П1, пустого чата с приветствием. Тексты те же, меняется устройство экрана: поле, значок, фон, фото и подсказки. Первым стоит сам П1, для сравнения. Устройство выбирается сверху, «Открыть отдельно» показывает вариант во весь браузер.</p></header>
+<div class="tools"><div class="wrap"><button type="button" data-dev="phone">Телефон 390×844</button><button type="button" data-dev="laptop">Ноутбук 1440×900</button><button type="button" data-dev="desktop">Монитор 1920×1080</button></div></div>
+<main class="wrap"><div class="grid" data-dev="laptop"><article class="item">
+<label class="cap"><input type="checkbox" value="П1"><b>П1. Как сейчас</b><span>пустой чат: значок, слоган, большое поле и метки</span></label>
+<div class="screen"><iframe src="p1/index.html" data-src="p1/index.html" title="П1"></iframe></div>
+<a class="open" href="p1/index.html" target="_blank">Открыть отдельно</a>
+</article><article class="item">
+<label class="cap"><input type="checkbox" value="П1.1"><b>П1.1. Поле в одну строку</b><span>как у ChatGPT: без значка, короткое поле с плюсом и микрофоном</span></label>
+<div class="screen"><iframe src="p1-1/index.html" data-src="p1-1/index.html" title="П1.1"></iframe></div>
+<a class="open" href="p1-1/index.html" target="_blank">Открыть отдельно</a>
+</article><article class="item">
+<label class="cap"><input type="checkbox" value="П1.2"><b>П1.2. Значок в слогане, тёплый фон</b><span>как у Claude: значок в строке слогана, белое поле на тёплом сером</span></label>
+<div class="screen"><iframe src="p1-2/index.html" data-src="p1-2/index.html" title="П1.2"></iframe></div>
+<a class="open" href="p1-2/index.html" target="_blank">Открыть отдельно</a>
+</article><article class="item">
+<label class="cap"><input type="checkbox" value="П1.3"><b>П1.3. Крупный слоган</b><span>слоган во весь размер, как на афише, поле под ним</span></label>
+<div class="screen"><iframe src="p1-3/index.html" data-src="p1-3/index.html" title="П1.3"></iframe></div>
+<a class="open" href="p1-3/index.html" target="_blank">Открыть отдельно</a>
+</article><article class="item">
+<label class="cap"><input type="checkbox" value="П1.4"><b>П1.4. Фото автора</b><span>как у Delphi: лицо вместо значка, AI-сотрудник значком рядом</span></label>
+<div class="screen"><iframe src="p1-4/index.html" data-src="p1-4/index.html" title="П1.4"></iframe></div>
+<a class="open" href="p1-4/index.html" target="_blank">Открыть отдельно</a>
+</article><article class="item">
+<label class="cap"><input type="checkbox" value="П1.5"><b>П1.5. Люди вокруг поля</b><span>живые фото по краям экрана, на телефоне кружками над слоганом</span></label>
+<div class="screen"><iframe src="p1-5/index.html" data-src="p1-5/index.html" title="П1.5"></iframe></div>
+<a class="open" href="p1-5/index.html" target="_blank">Открыть отдельно</a>
+</article><article class="item">
+<label class="cap"><input type="checkbox" value="П1.6"><b>П1.6. Вкладки над полем</b><span>правка в проекте или новый проект: обе половины на первом экране</span></label>
+<div class="screen"><iframe src="p1-6/index.html" data-src="p1-6/index.html" title="П1.6"></iframe></div>
+<a class="open" href="p1-6/index.html" target="_blank">Открыть отдельно</a>
+</article><article class="item">
+<label class="cap"><input type="checkbox" value="П1.7"><b>П1.7. Плитки вместо меток</b><span>как у Genspark: подсказки крупными значками под полем</span></label>
+<div class="screen"><iframe src="p1-7/index.html" data-src="p1-7/index.html" title="П1.7"></iframe></div>
+<a class="open" href="p1-7/index.html" target="_blank">Открыть отдельно</a>
+</article><article class="item">
+<label class="cap"><input type="checkbox" value="П1.8"><b>П1.8. Решения внизу экрана</b><span>как у v0 и Lovable: под полем полка с готовыми решениями</span></label>
+<div class="screen"><iframe src="p1-8/index.html" data-src="p1-8/index.html" title="П1.8"></iframe></div>
+<a class="open" href="p1-8/index.html" target="_blank">Открыть отдельно</a>
+</article><article class="item">
+<label class="cap"><input type="checkbox" value="П1.9"><b>П1.9. Поле внизу</b><span>как в приложениях на телефоне: приветствие сверху, поле у нижнего края</span></label>
+<div class="screen"><iframe src="p1-9/index.html" data-src="p1-9/index.html" title="П1.9"></iframe></div>
+<a class="open" href="p1-9/index.html" target="_blank">Открыть отдельно</a>
+</article><article class="item">
+<label class="cap"><input type="checkbox" value="П1.10"><b>П1.10. Поле печатает само</b><span>подсказки набираются в поле по очереди, их метка подсвечивается</span></label>
+<div class="screen"><iframe src="p1-10/index.html" data-src="p1-10/index.html" title="П1.10"></iframe></div>
+<a class="open" href="p1-10/index.html" target="_blank">Открыть отдельно</a>
+</article><article class="item">
+<label class="cap"><input type="checkbox" value="П1.11"><b>П1.11. Тёмный экран</b><span>как у Bolt и Grok: первый экран чёрный, дальше сайт белый</span></label>
+<div class="screen"><iframe src="p1-11/index.html" data-src="p1-11/index.html" title="П1.11"></iframe></div>
+<a class="open" href="p1-11/index.html" target="_blank">Открыть отдельно</a>
+</article><article class="item">
+<label class="cap"><input type="checkbox" value="П1.12"><b>П1.12. Коралловый экран</b><span>как у Gumroad: весь экран в акценте, чёрные рамки с тенью</span></label>
+<div class="screen"><iframe src="p1-12/index.html" data-src="p1-12/index.html" title="П1.12"></iframe></div>
+<a class="open" href="p1-12/index.html" target="_blank">Открыть отдельно</a>
+</article><article class="item">
+<label class="cap"><input type="checkbox" value="П1.13"><b>П1.13. Пиксельный горизонт</b><span>как у Mistral: большой пиксельный робот и полоса пикселей внизу</span></label>
+<div class="screen"><iframe src="p1-13/index.html" data-src="p1-13/index.html" title="П1.13"></iframe></div>
+<a class="open" href="p1-13/index.html" target="_blank">Открыть отдельно</a>
+</article><article class="item">
+<label class="cap"><input type="checkbox" value="П1.14"><b>П1.14. Панель слева</b><span>как у Claude и Perplexity: узкая колонка значков вместо шапки</span></label>
+<div class="screen"><iframe src="p1-14/index.html" data-src="p1-14/index.html" title="П1.14"></iframe></div>
+<a class="open" href="p1-14/index.html" target="_blank">Открыть отдельно</a>
+</article></div></main>
+<div class="bar">Выбрано: <b id="sel">пока ничего</b><button type="button" id="copy">Скопировать коды</button></div>
+<script>const DATA = {"dev": {"phone": [390, 844], "laptop": [1440, 900], "desktop": [1920, 1080]}, "shown": "laptop", "key": "chat-p1", "prefix": "Чат", "styles": [], "palettes": [], "logos": [], "oleg": null, "tall": false};
+const D = DATA.dev, grid = document.querySelector('.grid'), items = [...grid.querySelectorAll('.item')];
+const tabs = [...document.querySelectorAll('.tools button[data-dev]')], VIEW = DATA.key + '-view', KEY = DATA.key + '-chosen';
+function get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (e) { return d; } }
+function put(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+let dev = D[get(VIEW, '')] ? get(VIEW, '') : DATA.shown;
+function fit() {
+  const [w, h] = D[dev];
+  grid.dataset.dev = dev;
+  tabs.forEach(t => t.classList.toggle('on', t.dataset.dev === dev));
+  for (const it of items) {
+    const box = it.querySelector('.screen'), f = box.querySelector('iframe'), s = box.clientWidth / w;
+    const hh = DATA.tall && +it.dataset.h ? +it.dataset.h : h;   // блок сообщил свою высоту (site_blocks.py)
+    f.style.width = w + 'px'; f.style.height = hh + 'px'; f.style.transform = 'scale(' + s + ')';
+    box.style.height = Math.round(hh * s) + 'px';
+  }
+  put(VIEW, dev);
+}
+tabs.forEach(t => t.addEventListener('click', () => { dev = t.dataset.dev; fit(); }));
+addEventListener('resize', fit);
+fit();
+// Блоки разной высоты (DATA.tall): страница варианта присылает высоту содержимого, рамка растёт под неё
+if (DATA.tall) addEventListener('message', ev => {
+  const h = ev.data && ev.data.blockH, it = h && items.find(x => x.querySelector('iframe').contentWindow === ev.source);
+  if (it && +it.dataset.h !== h) { it.dataset.h = h; fit(); }
+});
+// Рамка грузит страницу варианта. В странице одним файлом (site_bundle.py) варианты лежат в BUNDLE и идут через srcdoc
+function load(f, sty, pal, lg) {
+  if (window.BUNDLE) { const doc = BUNDLE.page(f.dataset.src, sty, pal, lg); if (f.srcdoc !== doc) f.srcdoc = doc; return; }
+  const url = f.dataset.src + query(sty, pal, lg);
+  if (f.getAttribute('src') !== url) f.setAttribute('src', url);
+}
+// Логотип по умолчанию уже стоит в странице варианта, ?l= нужен только другому
+function query(sty, pal, lg) {
+  const q = [sty && 's=' + sty, pal && 'c=' + pal, lg && lg !== (G[0] || [])[0] && 'l=' + lg, oq()].filter(Boolean).join('&');
+  return q ? '?' + q : '';
+}
+// Стиль иллюстраций, если он есть: рамки получают адрес с ?s=<стиль>, выбор помнится и идёт в скопированный текст
+const S = DATA.styles || [], stys = [...document.querySelectorAll('.tools button[data-sty]')], STY = DATA.key + '-style';
+let sty = S.some(x => x[0] === get(STY, '')) ? get(STY, '') : (S[0] || [])[0];
+// Палитра, если она есть (site_colors.py): рамки получают ?c=<ключ>, имя и о чём она видно под кнопками
+const P = DATA.palettes || [], pals = [...document.querySelectorAll('.tools button[data-pal]')], PAL = DATA.key + '-pal';
+let pal = P.some(x => x[0] === get(PAL, '')) ? get(PAL, '') : (P[0] || [])[0];
+// Логотип, если вариантов несколько (site_first.py): рамки получают ?l=<ключ>, выбор помнится и идёт в скопированный текст
+const G = DATA.logos || [], lgs = [...document.querySelectorAll('.tools button[data-logo]')], LG = DATA.key + '-logo';
+let lg = G.some(x => x[0] === get(LG, '')) ? get(LG, '') : (G[0] || [])[0];
+// Все рамки разом телефон не тянет, поэтому в странице одним файлом живут только рамки у экрана, дальние выгружаются
+const near = new Set();
+function paint() {
+  stys.forEach(b => b.classList.toggle('on', b.dataset.sty === sty));
+  pals.forEach(b => b.classList.toggle('on', b.dataset.pal === pal));
+  lgs.forEach(b => b.classList.toggle('on', b.dataset.logo === lg));
+  const p = P.find(x => x[0] === pal);
+  if (p) document.getElementById('palnote').textContent = p[1] + ' ' + p[2] + ': ' + p[3];
+  for (const it of items) {
+    const f = it.querySelector('iframe'), a = it.querySelector('.open');
+    if (!window.BUNDLE || near.has(f)) load(f, sty, pal, lg);
+    if (a) a.href = f.dataset.src + query(sty, pal, lg);
+  }
+  if (sty) put(STY, sty);
+  if (pal) put(PAL, pal);
+  if (lg) put(LG, lg);
+}
+stys.forEach(b => b.addEventListener('click', () => { sty = b.dataset.sty; paint(); }));
+pals.forEach(b => b.addEventListener('click', () => { pal = b.dataset.pal; paint(); }));
+lgs.forEach(b => b.addEventListener('click', () => { lg = b.dataset.logo; paint(); }));
+// Конструктор Oleg (site_first.py): человек, стиль, имя и подпись во всех рамках через ?o=, ?n= и ?t=. В файле одной
+// страницей картинок других людей нет, там строки не видно
+const O = window.BUNDLE ? null : DATA.oleg, OK = DATA.key + '-oleg';
+const ost = O ? Object.assign({ person: O.persons[0].key, style: 'photo', name: O.name, title: O.title }, get(OK, {})) : null;
+const operson = () => O.persons.find(x => x.key === ost.person) || O.persons[0];
+const ofirst = p => (O.styles.find(([k]) => p.src[k]) || ['photo'])[0];   // у новых людей есть только игрушка
+function oq() {
+  if (!O) return '';
+  const p = operson(), src = p.src[ost.style] || p.src[ofirst(p)], q = new URLSearchParams();
+  if (src !== O.persons[0].src.photo) q.set('o', src);
+  if (ost.name !== O.name) q.set('n', ost.name);
+  if (ost.title !== O.title) q.set('t', ost.title);
+  return q.toString();
+}
+function obtn(text, on, pick) {
+  const b = document.createElement('button');
+  b.type = 'button'; b.className = on ? 'on' : ''; b.onclick = () => { pick(); opaint(); paint(); };
+  if (typeof text === 'string') b.textContent = text; else b.append(text);
+  return b;
+}
+function opaint() {
+  const p = operson();
+  if (!p.src[ost.style]) ost.style = ofirst(p);
+  document.getElementById('who').replaceChildren(...O.persons.map(x => {
+    const i = document.createElement('img');
+    i.src = O.pic + (x.src[ost.style] || x.src[ofirst(x)]) + '.webp'; i.alt = x.name;
+    const b = obtn(i, x.key === p.key, () => { ost.person = x.key; });
+    b.title = x.name;
+    return b;
+  }));
+  document.getElementById('osty').replaceChildren(...O.styles.map(([k, n]) => {
+    const b = obtn(n, k === ost.style, () => { ost.style = k; });
+    b.disabled = !p.src[k];
+    return b;
+  }));
+  put(OK, ost);
+}
+if (O) {
+  let wait;
+  for (const [id, k] of [['oname', 'name'], ['otitle', 'title']]) {
+    const box = document.getElementById(id);
+    box.value = ost[k];
+    box.addEventListener('input', () => { ost[k] = box.value; put(OK, ost); clearTimeout(wait); wait = setTimeout(paint, 400); });
+  }
+  opaint();
+} else if (DATA.oleg) document.querySelector('.tools .oleg').hidden = true;
+if (S.length || P.length || G.length || O) paint();
+if (window.BUNDLE) {
+  const io = new IntersectionObserver(es => es.forEach(x => {
+    const f = x.target.querySelector('iframe');
+    if (x.isIntersecting) { near.add(f); load(f, sty, pal, lg); } else { near.delete(f); f.removeAttribute('srcdoc'); }
+  }), { rootMargin: '600px 0px' });
+  items.forEach(it => io.observe(it.querySelector('.screen')));
+}
+const boxes = [...document.querySelectorAll('.cap input')], out = document.getElementById('sel');
+function show() { const v = boxes.filter(b => b.checked).map(b => b.value); out.textContent = v.length ? v.join(', ') : 'пока ничего'; put(KEY, v); }
+const chosen = get(KEY, []);
+boxes.forEach(b => { b.checked = chosen.includes(b.value); b.addEventListener('change', show); });
+show();
+document.getElementById('copy').addEventListener('click', () => {
+  const code = (S.find(x => x[0] === sty) || [])[1], pcode = (P.find(x => x[0] === pal) || [])[1], btn = document.getElementById('copy');
+  const gname = (G.find(x => x[0] === lg) || [])[1];
+  const text = DATA.prefix + ': ' + out.textContent + (code ? ', стиль ' + code : '') + (pcode ? ', цвет ' + pcode : '')
+    + (G.length > 1 && gname ? ', логотип ' + gname : '')
+    + (O ? ', Oleg: ' + operson().name + ', ' + O.styles.find(x => x[0] === ost.style)[1] + (ost.name !== O.name ? ', имя «' + ost.name + '»' : '')
+      + (ost.title !== O.title ? ', подпись «' + ost.title + '»' : '') : '');
+  const done = () => { btn.textContent = 'Скопировано'; };
+  if (navigator.clipboard) navigator.clipboard.writeText(text).then(done, () => fallback(text, done)); else fallback(text, done);
+});
+function fallback(text, done) {
+  const ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select();
+  try { document.execCommand('copy'); done(); } catch (e) {} ta.remove();
+}
+</script>
+</body></html>

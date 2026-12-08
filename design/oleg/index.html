@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oleg: стили и люди</title><meta name="robots" content="noindex"><style>
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: #f4f4f2; color: #111; font: 400 15px/1.45 system-ui, -apple-system, "Segoe UI", Arial, sans-serif; }
+a { color: inherit; }
+h1, p { margin: 0; }
+.wrap { width: min(1600px, 100% - 2 * clamp(12px, 3vw, 48px)); margin-inline: auto; }
+.top { padding-block: 32px 18px; }
+.top h1 { font-size: 30px; line-height: 1.1; }
+.top p { margin-top: 8px; max-width: 920px; color: #555; }
+.tools { position: sticky; top: 0; z-index: 5; padding-block: 10px; background: #f4f4f2; border-bottom: 1px solid #dedcd6; }
+.tools .wrap { display: flex; flex-wrap: wrap; gap: 6px; }
+.tools button { padding: 7px 12px; font: inherit; font-weight: 600; color: #111; background: #fff; border: 1px solid #d9d8d3;
+  border-radius: 6px; cursor: pointer; }
+.tools button.on { color: #fff; background: #111; border-color: #111; }
+.grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px 20px; margin-top: 26px; }
+.item { display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: 0; min-width: 0; }
+.cap { display: flex; flex-wrap: wrap; align-items: center; align-content: start; gap: 2px 10px; margin-bottom: 10px; cursor: pointer; }
+.cap input { width: 18px; height: 18px; margin: 0; }
+.cap span { color: #666; }
+.screen { position: relative; overflow: hidden; background: #fff; border: 1px solid #d9d8d3; border-radius: 8px; }
+.screen iframe { position: absolute; top: 0; left: 0; border: 0; transform-origin: 0 0; }
+.item:has(input:checked) .screen { outline: 3px solid #111; outline-offset: 3px; }
+.open { justify-self: start; margin-top: 8px; color: #555; }
+.grp { grid-column: 1 / -1; margin: 16px 0 -16px; font-size: 22px; line-height: 1.2; }
+.tools .sep { width: 1px; margin: 4px 6px; background: #d9d8d3; }
+.tools .lbl { flex: none; align-self: center; margin-right: 2px; font-size: 14px; color: #555; }
+.tools .oleg, .tools .who, .tools .osty { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.tools .oleg { margin-top: 6px; }
+.tools .who { gap: 4px; }
+.tools .who button { padding: 2px; line-height: 0; border-radius: 50%; }
+.tools .who img { width: 32px; height: 32px; object-fit: cover; object-position: 50% 0; background: #ececea; border-radius: 50%; }
+.tools .who button.on { outline: 2px solid #111; outline-offset: 1px; }
+.tools button:disabled { color: #b5b5b0; cursor: default; }
+.tools .oleg input { width: 170px; padding: 7px 10px; font: inherit; color: #111; background: #fff; border: 1px solid #d9d8d3;
+  border-radius: 8px; }
+.tools .pals { margin-top: 6px; }
+.tools .sw { display: inline-flex; margin-right: 8px; vertical-align: -2px; border: 1px solid #d9d8d3; border-radius: 3px; overflow: hidden; }
+.tools .sw b { width: 8px; height: 14px; }
+.tools .palnote { margin-top: 8px; font-size: 14px; color: #555; }
+/* на телефоне кнопки в одну строку с прокруткой вбок, иначе панель закрывает треть экрана */
+@media (max-width: 700px) {
+  .tools .wrap { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .tools button, .tools input, .tools .who, .tools .osty { flex: none; }
+  .tools .oleg, .tools .who, .tools .osty { flex-wrap: nowrap; }
+  .tools .oleg { overflow-x: auto; scrollbar-width: none; }
+}
+.bar { position: sticky; bottom: 0; z-index: 5; display: flex; align-items: center; gap: 12px; margin-top: 36px;
+  padding: 12px clamp(12px, 3vw, 48px); background: #111; color: #fff; }
+.bar button { padding: 8px 14px; font: inherit; font-weight: 600; border: 0; border-radius: 6px; background: #fff; cursor: pointer; }
+/* телефоны рядом: это доска сравнения вариантов, а не плитки на сайте */
+@media (min-width: 700px) { .grid[data-dev="phone"] { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1100px) { .grid[data-dev="phone"] { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+</style></head>
+<body>
+<header class="top wrap"><h1>Oleg: стили и люди</h1>
+<p>Oleg, AI Technical Director, на одном и том же экране Г68 «Это AI», отличается только персонаж. Сначала тот же парень в коралловом худи в девяти стилях, от фото до совсем мультяшного маскота: О1 его нынешнее фото, остальные сгенерированы одним листом, поэтому лицо у всех одно. Дальше разные люди на его место, по девять живыми фото, 3D-персонажами и мультяшными маскотами, в конце лысый Oleg в кепке в тех же девяти стилях. Понравившиеся отмечаются галочкой, коды копируются кнопкой внизу.</p></header>
+<div class="tools"><div class="wrap"><button type="button" data-dev="phone">Телефон 390×844</button><button type="button" data-dev="laptop">Ноутбук 1440×900</button><button type="button" data-dev="desktop">Монитор 1920×1080</button></div></div>
+<main class="wrap"><div class="grid" data-dev="laptop"><h2 class="grp">Oleg в разных стилях</h2><article class="item">
+<label class="cap"><input type="checkbox" value="О1"><b>О1. Фото</b><span>нынешний Oleg: студийное фото из набора Ф1</span></label>
+<div class="screen"><iframe src="o1/index.html" data-src="o1/index.html" title="О1"></iframe></div>
+<a class="open" href="o1/index.html" target="_blank">Открыть отдельно</a>
+</article><article class="item">
+<label class="cap"><input type="checkbox" value="О2"><b>О2. Живопись</b><span>тот же Oleg: мягкий полуреалистичный портрет, как нарисованный</span></label>
+<div class="screen"><iframe src="o2/index.html" data-src="o2/index.html" title="О2"></iframe></div>
+<a class="open" href="o2/index.html" target="_blank">Открыть отдельно</a>
+</article><article class="item">
+<label class="cap"><input type="checkbox" value="О3"><b>О3. 3D-мультфильм</b><span>тот же Oleg: объёмный персонаж анимационного фильма, глаза чуть крупнее</span></label>
+<div class="screen"><iframe src="o3/index.html" data-src="o3/index.html" title="О3"></iframe></div>
+<a class="open" href="o3/index.html" target="_blank">Открыть отдельно</a>
+</article><article class="item">
+<label class="cap"><input type="checkbox" value="О4"><b>О4. Плоская иллюстрация</b><span>тот же Oleg: журнальная иллюстрация с лёгким зерном</span></label>
+<div class="screen"><iframe src="o4/index.html" data-src="o4/index.html" title="О4"></iframe></div>
+<a class="open" href="o4/index.html" target="_blank">Открыть отдельно</a>
+</article><article class="item">
+<label class="cap"><input type="checkbox" value="О5"><b>О5. Пластилин</b><span>тот же Oleg: мягкая пластилиновая фигурка</span></label>
+<div class="screen"><iframe src="o5/index.html" data-src="o5/index.html" title="О5"></iframe></div>
+<a class="open" href="o5/index.html" target="_blank">Открыть отдельно</a>
+</article><article class="item">
+<label class="cap"><input type="checkbox" value="О6"><b>О6. Линия</b><span>тот же Oleg: чёрный контур и плоские заливки, как аватар</span></label>
+<div class="screen"><iframe src="o6/index.html" data-src="o6/index.html" title="О6"></iframe></div>
+<a class="open" href="o6/index.html" target="_blank">Открыть отдельно</a>
+</article><article class="item">
+<label class="cap"><input type="checkbox" value="О7"><b>О7. Аниме</b><span>тот же Oleg: аниме с плоскими тенями</span></label>
+<div class="screen"><iframe src="o7/index.html" data-src="o7/index.html" title="О7"></iframe></div>
+<a class="open" href="o7/index.html" target="_blank">Открыть отдельно</a>
+</article><article class="item">
+<label class="cap"><input type="checkbox" value="О8"><b>О8. Игрушка</b><span>тот же Oleg: виниловая фигурка с большой головой</span></label>
+<div class="screen"><iframe src="o8/index.html" data-src="o8/index.html" title="О8"></iframe></div>
+<a class="open" href="o8/index.html" target="_blank">Открыть отдельно</a>
+</article><article class="item">
+<label class="cap"><input type="checkbox" value="О9"><b>О9. Мультяшный</b><span>тот же Oleg: простой маскот с толстым контуром и большими глазами</span></label>
+<div class="screen"><iframe src="o9/index.html" data-src="o9/index.html" title="О9"></iframe></div>
+<a class="open" href="o9/index.html" target="_blank">Открыть отдельно</a>
+</article><h2 class="grp">Другие люди: фото</h2><article class="item">
+<label class="cap"><input type="checkbox" value="О10"><b>О10. Русые волны</b><span>фото: русые волнистые волосы, щетина, розовое худи</span></label>
+<div class="screen"><iframe src="o10/index.html" data-src="o10/index.html" title="О10"></iframe></div>
+<a class="open" href="o10/index.html" target="_blank">Открыть отдельно</a>
+</article><article class="item">
+<label class="cap"><input type="checkbox" value="О11"><b>О11. Борода</b><span>фото: аккуратная тёмная борода, чёрная футболка</span></label>
+<div class="screen"><iframe src="o11/index.html" data-src="o11/index.html" title="О11"></iframe></div>
+<a class="open" href="o11/index.html" target="_blank">Открыть отдельно</a>
+</article><article class="item">
+<label class="cap"><input type="checkbox" value="О12"><b>О12. Лысый в очках</b><span>фото: бритая голова, короткая борода, круглые очки, жёлтый свитшот</span></label>
+<div class="screen"><iframe src="o12/index.html" data-src="o12/index.html" title="О12"></iframe></div>
+<a class="open" href="o12/index.html" target="_blank">Открыть отдельно</a>
+</article><article class="item">
+<label class="cap"><input type="checkbox" value="О13"><b>О13. Рыжий</b><span>фото: рыжие волосы, коралловое худи</span></label>
+<div class="screen"><iframe src="o13/index.html" data-src="o13/index.html" title="О13"></iframe></div>
+<a class="open" href="o13/index.html" target="_blank">Открыть отдельно</a>
+</article><article class="item">
+<label class="cap"><input type="checkbox" value="О14"><b>О14. Очки и водолазка</b><span>фото: чёрные волосы, тонкие круглые очки, чёрная водолазка</span></label>
+<div class="screen"><iframe src="o14/index.html" data-src="o14/index.html" title="О14"></iframe></div>
+<a class="open" href="o14/index.html" target="_blank">Открыть отдельно</a>
+</article><article class="item">
+<label class="cap"><input type="checkbox" value="О15"><b>О15. Твисты</b><span>фото: короткие твисты, жёлтое худи</span></label>
+<div class="screen"><iframe src="o15/index.html" data-src="o15/index.html" title="О15"></iframe></div>
+<a class="open" href="o15/index.html" target="_blank">Открыть отдельно</a>
+</article><article class="item">
+<label class="cap"><input type="checkbox" value="О16"><b>О16. Седой в очках</b><span>фото: седина, очки, тёмно-синий кардиган</span></label>
+<div class="screen"><iframe src="o16/index.html" data-src="o16/index.html" title="О16"></iframe></div>
+<a class="open" href="o16/index.html" target="_blank">Открыть отдельно</a>
+</article><article class="item">
+<label class="cap"><input type="checkbox" value="О17"><b>О17. Пучок</b><span>фото: длинные волосы в пучке, джинсовая рубашка</span></label>
+<div class="screen"><iframe src="o17/index.html" data-src="o17/index.html" title="О17"></iframe></div>
+<a class="open" href="o17/index.html" target="_blank">Открыть отдельно</a>
+</article><article class="item">
+<label class="cap"><input type="checkbox" value="О18"><b>О18. Блондин</b><span>фото: светлые волосы с пробором, розовое худи</span></label>
+<div class="screen"><iframe src="o18/index.html" data-src="o18/index.html" title="О18"></iframe></div>
+<a class="open" href="o18/index.html" target="_blank">Открыть отдельно</a>
+</article><h2 class="grp">Другие люди: 3D</h2><article class="item">
+<label class="cap"><input type="checkbox" value="О19"><b>О19. Русые волны</b><span>3D-персонаж: русые волнистые волосы, щетина, розовое худи</span></label>
+<div class="screen"><iframe src="o19/index.html" data-src="o19/index.html" title="О19"></iframe></div>
+<a class="open" href="o19/index.html" target="_blank">Открыть отдельно</a>
+</article><article class="item">
+<label class="cap"><input type="checkbox" value="О20"><b>О20. Борода</b><span>3D-персонаж: аккуратная тёмная борода, чёрная футболка</span></label>
+<div class="screen"><iframe src="o20/index.html" data-src="o20/index.html" title="О20"></iframe></div>
+<a class="open" href="o20/index.html" target="_blank">Открыть отдельно</a>
+</article><article class="item">
+<label class="cap"><input type="checkbox" value="О21"><b>О21. Лысый в очках</b><span>3D-персонаж: бритая голова, короткая борода, круглые очки, жёлтый свитшот</span></label>
+<div class="screen"><iframe src="o21/index.html" data-src="o21/index.html" title="О21"></iframe></div>
+<a class="open" href="o21/index.html" target="_blank">Открыть отдельно</a>
+</article><article class="item">
+<label class="cap"><input type="checkbox" value="О22"><b>О22. Рыжий</b><span>3D-персонаж: рыжие волосы, коралловое худи</span></label>
+<div class="screen"><iframe src="o22/index.html" data-src="o22/index.html" title="О22"></iframe></div>
+<a class="open" href="o22/index.html" target="_blank">Открыть отдельно</a>
+</article><article class="item">
+<label class="cap"><input type="checkbox" value="О23"><b>О23. Очки и водолазка</b><span>3D-персонаж: чёрные волосы, тонкие круглые очки, чёрная водолазка</span></label>
+<div class="screen"><iframe src="o23/index.html" data-src="o23/index.html" title="О23"></iframe></div>
+<a class="open" href="o23/index.html" target="_blank">Открыть отдельно</a>
+</article><article class="item">
+<label class="cap"><input type="checkbox" value="О24"><b>О24. Твисты</b><span>3D-персонаж: короткие твисты, жёлтое худи</span></label>
+<div class="screen"><iframe src="o24/index.html" data-src="o24/index.html" title="О24"></iframe></div>
+<a class="open" href="o24/index.html" target="_blank">Открыть отдельно</a>
+</article><article class="item">
+<label class="cap"><input type="checkbox" value="О25"><b>О25. Седой в очках</b><span>3D-персонаж: седина, очки, тёмно-синий кардиган</span></label>
+<div class="screen"><iframe src="o25/index.html" data-src="o25/index.html" title="О25"></iframe></div>
+<a class="open" href="o25/index.html" target="_blank">Открыть отдельно</a>
+</article><article class="item">
+<label class="cap"><input type="checkbox" value="О26"><b>О26. Пучок</b><span>3D-персонаж: длинные волосы в пучке, джинсовая рубашка</span></label>
+<div class="screen"><iframe src="o26/index.html" data-src="o26/index.html" title="О26"></iframe></div>
+<a class="open" href="o26/index.html" target="_blank">Открыть отдельно</a>
+</article><article class="item">
+<label class="cap"><input type="checkbox" value="О27"><b>О27. Кудри</b><span>3D-персонаж: тёмные кудри, коралловое худи</span></label>
+<div class="screen"><iframe src="o27/index.html" data-src="o27/index.html" title="О27"></iframe></div>
+<a class="open" href="o27/index.html" target="_blank">Открыть отдельно</a>
+</article><h2 class="grp">Другие люди: мультяшные</h2><article class="item">
+<label class="cap"><input type="checkbox" value="О28"><b>О28. Русые волны</b><span>мультяшный маскот: русые волнистые волосы, щетина, розовое худи</span></label>
+<div class="screen"><iframe src="o28/index.html" data-src="o28/index.html" title="О28"></iframe></div>
+<a class="open" href="o28/index.html" target="_blank">Открыть отдельно</a>
+</article><article class="item">
+<label class="cap"><input type="checkbox" value="О29"><b>О29. Борода</b><span>мультяшный маскот: аккуратная тёмная борода, чёрная футболка</span></label>
+<div class="screen"><iframe src="o29/index.html" data-src="o29/index.html" title="О29"></iframe></div>
+<a class="open" href="o29/index.html" target="_blank">Открыть отдельно</a>
+</article><article class="item">
+<label class="cap"><input type="checkbox" value="О30"><b>О30. Лысый в очках</b><span>мультяшный маскот: бритая голова, короткая борода, круглые очки, жёлтый свитшот</span></label>
+<div class="screen"><iframe src="o30/index.html" data-src="o30/index.html" title="О30"></iframe></div>
+<a class="open" href="o30/index.html" target="_blank">Открыть отдельно</a>
+</article><article class="item">
+<label class="cap"><input type="checkbox" value="О31"><b>О31. Рыжий</b><span>мультяшный маскот: рыжие волосы, коралловое худи</span></label>
+<div class="screen"><iframe src="o31/index.html" data-src="o31/index.html" title="О31"></iframe></div>
+<a class="open" href="o31/index.html" target="_blank">Открыть отдельно</a>
+</article><article class="item">
+<label class="cap"><input type="checkbox" value="О32"><b>О32. Очки и водолазка</b><span>мультяшный маскот: чёрные волосы, тонкие круглые очки, чёрная водолазка</span></label>
+<div class="screen"><iframe src="o32/index.html" data-src="o32/index.html" title="О32"></iframe></div>
+<a class="open" href="o32/index.html" target="_blank">Открыть отдельно</a>
+</article><article class="item">
+<label class="cap"><input type="checkbox" value="О33"><b>О33. Твисты</b><span>мультяшный маскот: короткие твисты, жёлтое худи</span></label>
+<div class="screen"><iframe src="o33/index.html" data-src="o33/index.html" title="О33"></iframe></div>
+<a class="open" href="o33/index.html" target="_blank">Открыть отдельно</a>
+</article><article class="item">
+<label class="cap"><input type="checkbox" value="О34"><b>О34. Седой в очках</b><span>мультяшный маскот: седина, очки, тёмно-синий кардиган</span></label>
+<div class="screen"><iframe src="o34/index.html" data-src="o34/index.html" title="О34"></iframe></div>
+<a class="open" href="o34/index.html" target="_blank">Открыть отдельно</a>
+</article><article class="item">
+<label class="cap"><input type="checkbox" value="О35"><b>О35. Пучок</b><span>мультяшный маскот: длинные волосы в пучке, джинсовая рубашка</span></label>
+<div class="screen"><iframe src="o35/index.html" data-src="o35/index.html" title="О35"></iframe></div>
+<a class="open" href="o35/index.html" target="_blank">Открыть отдельно</a>
+</article><article class="item">
+<label class="cap"><input type="checkbox" value="О36"><b>О36. Кудри</b><span>мультяшный маскот: тёмные кудри, коралловое худи</span></label>
+<div class="screen"><iframe src="o36/index.html" data-src="o36/index.html" title="О36"></iframe></div>
+<a class="open" href="o36/index.html" target="_blank">Открыть отдельно</a>
+</article><h2 class="grp">Oleg в кепке</h2><article class="item">
+<label class="cap"><input type="checkbox" value="О37"><b>О37. В кепке: фото</b><span>молодой, бритая голова, чёрная кепка и футболка со звездой: фото</span></label>
+<div class="screen"><iframe src="o37/index.html" data-src="o37/index.html" title="О37"></iframe></div>
+<a class="open" href="o37/index.html" target="_blank">Открыть отдельно</a>
+</article><article class="item">
+<label class="cap"><input type="checkbox" value="О38"><b>О38. В кепке: живопись</b><span>молодой, бритая голова, чёрная кепка и футболка со звездой: живопись</span></label>
+<div class="screen"><iframe src="o38/index.html" data-src="o38/index.html" title="О38"></iframe></div>
+<a class="open" href="o38/index.html" target="_blank">Открыть отдельно</a>
+</article><article class="item">
+<label class="cap"><input type="checkbox" value="О39"><b>О39. В кепке: 3D</b><span>молодой, бритая голова, чёрная кепка и футболка со звездой: 3D-мультфильм</span></label>
+<div class="screen"><iframe src="o39/index.html" data-src="o39/index.html" title="О39"></iframe></div>
+<a class="open" href="o39/index.html" target="_blank">Открыть отдельно</a>
+</article><article class="item">
+<label class="cap"><input type="checkbox" value="О40"><b>О40. В кепке: плоская</b><span>молодой, бритая голова, чёрная кепка и футболка со звездой: плоская иллюстрация</span></label>
+<div class="screen"><iframe src="o40/index.html" data-src="o40/index.html" title="О40"></iframe></div>
+<a class="open" href="o40/index.html" target="_blank">Открыть отдельно</a>
+</article><article class="item">
+<label class="cap"><input type="checkbox" value="О41"><b>О41. В кепке: пластилин</b><span>молодой, бритая голова, чёрная кепка и футболка со звездой: пластилин</span></label>
+<div class="screen"><iframe src="o41/index.html" data-src="o41/index.html" title="О41"></iframe></div>
+<a class="open" href="o41/index.html" target="_blank">Открыть отдельно</a>
+</article><article class="item">
+<label class="cap"><input type="checkbox" value="О42"><b>О42. В кепке: линия</b><span>молодой, бритая голова, чёрная кепка и футболка со звездой: линия</span></label>
+<div class="screen"><iframe src="o42/index.html" data-src="o42/index.html" title="О42"></iframe></div>
+<a class="open" href="o42/index.html" target="_blank">Открыть отдельно</a>
+</article><article class="item">
+<label class="cap"><input type="checkbox" value="О43"><b>О43. В кепке: аниме</b><span>молодой, бритая голова, чёрная кепка и футболка со звездой: аниме</span></label>
+<div class="screen"><iframe src="o43/index.html" data-src="o43/index.html" title="О43"></iframe></div>
+<a class="open" href="o43/index.html" target="_blank">Открыть отдельно</a>
+</article><article class="item">
+<label class="cap"><input type="checkbox" value="О44"><b>О44. В кепке: игрушка</b><span>молодой, бритая голова, чёрная кепка и футболка со звездой: игрушка</span></label>
+<div class="screen"><iframe src="o44/index.html" data-src="o44/index.html" title="О44"></iframe></div>
+<a class="open" href="o44/index.html" target="_blank">Открыть отдельно</a>
+</article><article class="item">
+<label class="cap"><input type="checkbox" value="О45"><b>О45. В кепке: мультяшный</b><span>молодой, бритая голова, чёрная кепка и футболка со звездой: мультяшный маскот</span></label>
+<div class="screen"><iframe src="o45/index.html" data-src="o45/index.html" title="О45"></iframe></div>
+<a class="open" href="o45/index.html" target="_blank">Открыть отдельно</a>
+</article><h2 class="grp">Плечи целиком</h2><article class="item">
+<label class="cap"><input type="checkbox" value="О46"><b>О46. Oleg: фото</b><span>плечи и руки целиком, срез только снизу; в кепке моложе, чем на листе</span></label>
+<div class="screen"><iframe src="o46/index.html" data-src="o46/index.html" title="О46"></iframe></div>
+<a class="open" href="o46/index.html" target="_blank">Открыть отдельно</a>
+</article><article class="item">
+<label class="cap"><input type="checkbox" value="О47"><b>О47. Oleg: 3D</b><span>плечи и руки целиком, срез только снизу; в кепке моложе, чем на листе</span></label>
+<div class="screen"><iframe src="o47/index.html" data-src="o47/index.html" title="О47"></iframe></div>
+<a class="open" href="o47/index.html" target="_blank">Открыть отдельно</a>
+</article><article class="item">
+<label class="cap"><input type="checkbox" value="О48"><b>О48. Oleg в кепке: фото</b><span>плечи и руки целиком, срез только снизу; в кепке моложе, чем на листе</span></label>
+<div class="screen"><iframe src="o48/index.html" data-src="o48/index.html" title="О48"></iframe></div>
+<a class="open" href="o48/index.html" target="_blank">Открыть отдельно</a>
+</article><article class="item">
+<label class="cap"><input type="checkbox" value="О49"><b>О49. Oleg в кепке: 3D</b><span>плечи и руки целиком, срез только снизу; в кепке моложе, чем на листе</span></label>
+<div class="screen"><iframe src="o49/index.html" data-src="o49/index.html" title="О49"></iframe></div>
+<a class="open" href="o49/index.html" target="_blank">Открыть отдельно</a>
+</article><article class="item">
+<label class="cap"><input type="checkbox" value="О50"><b>О50. Лысый в очках: игрушка</b><span>виниловая фигурка с большой головой, плечи целиком</span></label>
+<div class="screen"><iframe src="o50/index.html" data-src="o50/index.html" title="О50"></iframe></div>
+<a class="open" href="o50/index.html" target="_blank">Открыть отдельно</a>
+</article><h2 class="grp">Игрушки</h2><article class="item">
+<label class="cap"><input type="checkbox" value="О51"><b>О51. Oleg: игрушка</b><span>виниловая фигурка с большой головой, плечи целиком</span></label>
+<div class="screen"><iframe src="o51/index.html" data-src="o51/index.html" title="О51"></iframe></div>
+<a class="open" href="o51/index.html" target="_blank">Открыть отдельно</a>
+</article><article class="item">
+<label class="cap"><input type="checkbox" value="О52"><b>О52. Oleg в кепке: игрушка</b><span>виниловая фигурка с большой головой, плечи целиком</span></label>
+<div class="screen"><iframe src="o52/index.html" data-src="o52/index.html" title="О52"></iframe></div>
+<a class="open" href="o52/index.html" target="_blank">Открыть отдельно</a>
+</article><article class="item">
+<label class="cap"><input type="checkbox" value="О53"><b>О53. Русые волны: игрушка</b><span>виниловая фигурка с большой головой, плечи целиком</span></label>
+<div class="screen"><iframe src="o53/index.html" data-src="o53/index.html" title="О53"></iframe></div>
+<a class="open" href="o53/index.html" target="_blank">Открыть отдельно</a>
+</article><article class="item">
+<label class="cap"><input type="checkbox" value="О54"><b>О54. Борода: игрушка</b><span>виниловая фигурка с большой головой, плечи целиком</span></label>
+<div class="screen"><iframe src="o54/index.html" data-src="o54/index.html" title="О54"></iframe></div>
+<a class="open" href="o54/index.html" target="_blank">Открыть отдельно</a>
+</article><article class="item">
+<label class="cap"><input type="checkbox" value="О55"><b>О55. Рыжий: игрушка</b><span>виниловая фигурка с большой головой, плечи целиком</span></label>
+<div class="screen"><iframe src="o55/index.html" data-src="o55/index.html" title="О55"></iframe></div>
+<a class="open" href="o55/index.html" target="_blank">Открыть отдельно</a>
+</article><article class="item">
+<label class="cap"><input type="checkbox" value="О56"><b>О56. Очки и водолазка: игрушка</b><span>виниловая фигурка с большой головой, плечи целиком</span></label>
+<div class="screen"><iframe src="o56/index.html" data-src="o56/index.html" title="О56"></iframe></div>
+<a class="open" href="o56/index.html" target="_blank">Открыть отдельно</a>
+</article><article class="item">
+<label class="cap"><input type="checkbox" value="О57"><b>О57. Твисты: игрушка</b><span>виниловая фигурка с большой головой, плечи целиком</span></label>
+<div class="screen"><iframe src="o57/index.html" data-src="o57/index.html" title="О57"></iframe></div>
+<a class="open" href="o57/index.html" target="_blank">Открыть отдельно</a>
+</article><article class="item">
+<label class="cap"><input type="checkbox" value="О58"><b>О58. Пучок: игрушка</b><span>виниловая фигурка с большой головой, плечи целиком</span></label>
+<div class="screen"><iframe src="o58/index.html" data-src="o58/index.html" title="О58"></iframe></div>
+<a class="open" href="o58/index.html" target="_blank">Открыть отдельно</a>
+</article><article class="item">
+<label class="cap"><input type="checkbox" value="О59"><b>О59. Лысый в очках: игрушка</b><span>виниловая фигурка с большой головой, плечи целиком</span></label>
+<div class="screen"><iframe src="o59/index.html" data-src="o59/index.html" title="О59"></iframe></div>
+<a class="open" href="o59/index.html" target="_blank">Открыть отдельно</a>
+</article><article class="item">
+<label class="cap"><input type="checkbox" value="О60"><b>О60. Блондин: игрушка</b><span>виниловая фигурка с большой головой, плечи целиком</span></label>
+<div class="screen"><iframe src="o60/index.html" data-src="o60/index.html" title="О60"></iframe></div>
+<a class="open" href="o60/index.html" target="_blank">Открыть отдельно</a>
+</article><article class="item">
+<label class="cap"><input type="checkbox" value="О61"><b>О61. В шапке: игрушка</b><span>виниловая фигурка с большой головой, плечи целиком</span></label>
+<div class="screen"><iframe src="o61/index.html" data-src="o61/index.html" title="О61"></iframe></div>
+<a class="open" href="o61/index.html" target="_blank">Открыть отдельно</a>
+</article><article class="item">
+<label class="cap"><input type="checkbox" value="О62"><b>О62. Андеркат: игрушка</b><span>виниловая фигурка с большой головой, плечи целиком</span></label>
+<div class="screen"><iframe src="o62/index.html" data-src="o62/index.html" title="О62"></iframe></div>
+<a class="open" href="o62/index.html" target="_blank">Открыть отдельно</a>
+</article></div></main>
+<div class="bar">Выбрано: <b id="sel">пока ничего</b><button type="button" id="copy">Скопировать коды</button></div>
+<script>const DATA = {"dev": {"phone": [390, 844], "laptop": [1440, 900], "desktop": [1920, 1080]}, "shown": "laptop", "key": "oleg", "prefix": "Oleg", "styles": [], "palettes": [], "logos": [], "oleg": null, "tall": false};
+const D = DATA.dev, grid = document.querySelector('.grid'), items = [...grid.querySelectorAll('.item')];
+const tabs = [...document.querySelectorAll('.tools button[data-dev]')], VIEW = DATA.key + '-view', KEY = DATA.key + '-chosen';
+function get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (e) { return d; } }
+function put(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+let dev = D[get(VIEW, '')] ? get(VIEW, '') : DATA.shown;
+function fit() {
+  const [w, h] = D[dev];
+  grid.dataset.dev = dev;
+  tabs.forEach(t => t.classList.toggle('on', t.dataset.dev === dev));
+  for (const it of items) {
+    const box = it.querySelector('.screen'), f = box.querySelector('iframe'), s = box.clientWidth / w;
+    const hh = DATA.tall && +it.dataset.h ? +it.dataset.h : h;   // блок сообщил свою высоту (site_blocks.py)
+    f.style.width = w + 'px'; f.style.height = hh + 'px'; f.style.transform = 'scale(' + s + ')';
+    box.style.height = Math.round(hh * s) + 'px';
+  }
+  put(VIEW, dev);
+}
+tabs.forEach(t => t.addEventListener('click', () => { dev = t.dataset.dev; fit(); }));
+addEventListener('resize', fit);
+fit();
+// Блоки разной высоты (DATA.tall): страница варианта присылает высоту содержимого, рамка растёт под неё
+if (DATA.tall) addEventListener('message', ev => {
+  const h = ev.data && ev.data.blockH, it = h && items.find(x => x.querySelector('iframe').contentWindow === ev.source);
+  if (it && +it.dataset.h !== h) { it.dataset.h = h; fit(); }
+});
+// Рамка грузит страницу варианта. В странице одним файлом (site_bundle.py) варианты лежат в BUNDLE и идут через srcdoc
+function load(f, sty, pal, lg) {
+  if (window.BUNDLE) { const doc = BUNDLE.page(f.dataset.src, sty, pal, lg); if (f.srcdoc !== doc) f.srcdoc = doc; return; }
+  const url = f.dataset.src + query(sty, pal, lg);
+  if (f.getAttribute('src') !== url) f.setAttribute('src', url);
+}
+// Логотип по умолчанию уже стоит в странице варианта, ?l= нужен только другому
+function query(sty, pal, lg) {
+  const q = [sty && 's=' + sty, pal && 'c=' + pal, lg && lg !== (G[0] || [])[0] && 'l=' + lg, oq()].filter(Boolean).join('&');
+  return q ? '?' + q : '';
+}
+// Стиль иллюстраций, если он есть: рамки получают адрес с ?s=<стиль>, выбор помнится и идёт в скопированный текст
+const S = DATA.styles || [], stys = [...document.querySelectorAll('.tools button[data-sty]')], STY = DATA.key + '-style';
+let sty = S.some(x => x[0] === get(STY, '')) ? get(STY, '') : (S[0] || [])[0];
+// Палитра, если она есть (site_colors.py): рамки получают ?c=<ключ>, имя и о чём она видно под кнопками
+const P = DATA.palettes || [], pals = [...document.querySelectorAll('.tools button[data-pal]')], PAL = DATA.key + '-pal';
+let pal = P.some(x => x[0] === get(PAL, '')) ? get(PAL, '') : (P[0] || [])[0];
+// Логотип, если вариантов несколько (site_first.py): рамки получают ?l=<ключ>, выбор помнится и идёт в скопированный текст
+const G = DATA.logos || [], lgs = [...document.querySelectorAll('.tools button[data-logo]')], LG = DATA.key + '-logo';
+let lg = G.some(x => x[0] === get(LG, '')) ? get(LG, '') : (G[0] || [])[0];
+// Все рамки разом телефон не тянет, поэтому в странице одним файлом живут только рамки у экрана, дальние выгружаются
+const near = new Set();
+function paint() {
+  stys.forEach(b => b.classList.toggle('on', b.dataset.sty === sty));
+  pals.forEach(b => b.classList.toggle('on', b.dataset.pal === pal));
+  lgs.forEach(b => b.classList.toggle('on', b.dataset.logo === lg));
+  const p = P.find(x => x[0] === pal);
+  if (p) document.getElementById('palnote').textContent = p[1] + ' ' + p[2] + ': ' + p[3];
+  for (const it of items) {
+    const f = it.querySelector('iframe'), a = it.querySelector('.open');
+    if (!window.BUNDLE || near.has(f)) load(f, sty, pal, lg);
+    if (a) a.href = f.dataset.src + query(sty, pal, lg);
+  }
+  if (sty) put(STY, sty);
+  if (pal) put(PAL, pal);
+  if (lg) put(LG, lg);
+}
+stys.forEach(b => b.addEventListener('click', () => { sty = b.dataset.sty; paint(); }));
+pals.forEach(b => b.addEventListener('click', () => { pal = b.dataset.pal; paint(); }));
+lgs.forEach(b => b.addEventListener('click', () => { lg = b.dataset.logo; paint(); }));
+// Конструктор Oleg (site_first.py): человек, стиль, имя и подпись во всех рамках через ?o=, ?n= и ?t=. В файле одной
+// страницей картинок других людей нет, там строки не видно
+const O = window.BUNDLE ? null : DATA.oleg, OK = DATA.key + '-oleg';
+const ost = O ? Object.assign({ person: O.persons[0].key, style: 'photo', name: O.name, title: O.title }, get(OK, {})) : null;
+const operson = () => O.persons.find(x => x.key === ost.person) || O.persons[0];
+const ofirst = p => (O.styles.find(([k]) => p.src[k]) || ['photo'])[0];   // у новых людей есть только игрушка
+function oq() {
+  if (!O) return '';
+  const p = operson(), src = p.src[ost.style] || p.src[ofirst(p)], q = new URLSearchParams();
+  if (src !== O.persons[0].src.photo) q.set('o', src);
+  if (ost.name !== O.name) q.set('n', ost.name);
+  if (ost.title !== O.title) q.set('t', ost.title);
+  return q.toString();
+}
+function obtn(text, on, pick) {
+  const b = document.createElement('button');
+  b.type = 'button'; b.className = on ? 'on' : ''; b.onclick = () => { pick(); opaint(); paint(); };
+  if (typeof text === 'string') b.textContent = text; else b.append(text);
+  return b;
+}
+function opaint() {
+  const p = operson();
+  if (!p.src[ost.style]) ost.style = ofirst(p);
+  document.getElementById('who').replaceChildren(...O.persons.map(x => {
+    const i = document.createElement('img');
+    i.src = O.pic + (x.src[ost.style] || x.src[ofirst(x)]) + '.webp'; i.alt = x.name;
+    const b = obtn(i, x.key === p.key, () => { ost.person = x.key; });
+    b.title = x.name;
+    return b;
+  }));
+  document.getElementById('osty').replaceChildren(...O.styles.map(([k, n]) => {
+    const b = obtn(n, k === ost.style, () => { ost.style = k; });
+    b.disabled = !p.src[k];
+    return b;
+  }));
+  put(OK, ost);
+}
+if (O) {
+  let wait;
+  for (const [id, k] of [['oname', 'name'], ['otitle', 'title']]) {
+    const box = document.getElementById(id);
+    box.value = ost[k];
+    box.addEventListener('input', () => { ost[k] = box.value; put(OK, ost); clearTimeout(wait); wait = setTimeout(paint, 400); });
+  }
+  opaint();
+} else if (DATA.oleg) document.querySelector('.tools .oleg').hidden = true;
+if (S.length || P.length || G.length || O) paint();
+if (window.BUNDLE) {
+  const io = new IntersectionObserver(es => es.forEach(x => {
+    const f = x.target.querySelector('iframe');
+    if (x.isIntersecting) { near.add(f); load(f, sty, pal, lg); } else { near.delete(f); f.removeAttribute('srcdoc'); }
+  }), { rootMargin: '600px 0px' });
+  items.forEach(it => io.observe(it.querySelector('.screen')));
+}
+const boxes = [...document.querySelectorAll('.cap input')], out = document.getElementById('sel');
+function show() { const v = boxes.filter(b => b.checked).map(b => b.value); out.textContent = v.length ? v.join(', ') : 'пока ничего'; put(KEY, v); }
+const chosen = get(KEY, []);
+boxes.forEach(b => { b.checked = chosen.includes(b.value); b.addEventListener('change', show); });
+show();
+document.getElementById('copy').addEventListener('click', () => {
+  const code = (S.find(x => x[0] === sty) || [])[1], pcode = (P.find(x => x[0] === pal) || [])[1], btn = document.getElementById('copy');
+  const gname = (G.find(x => x[0] === lg) || [])[1];
+  const text = DATA.prefix + ': ' + out.textContent + (code ? ', стиль ' + code : '') + (pcode ? ', цвет ' + pcode : '')
+    + (G.length > 1 && gname ? ', логотип ' + gname : '')
+    + (O ? ', Oleg: ' + operson().name + ', ' + O.styles.find(x => x[0] === ost.style)[1] + (ost.name !== O.name ? ', имя «' + ost.name + '»' : '')
+      + (ost.title !== O.title ? ', подпись «' + ost.title + '»' : '') : '');
+  const done = () => { btn.textContent = 'Скопировано'; };
+  if (navigator.clipboard) navigator.clipboard.writeText(text).then(done, () => fallback(text, done)); else fallback(text, done);
+});
+function fallback(text, done) {
+  const ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select();
+  try { document.execCommand('copy'); done(); } catch (e) {} ta.remove();
+}
+</script>
+</body></html>

@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ширина контейнера</title><meta name="robots" content="noindex"><style>
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: #f4f4f2; color: #111; font: 400 15px/1.45 system-ui, -apple-system, "Segoe UI", Arial, sans-serif; }
+a { color: inherit; }
+h1, h2, p { margin: 0; }
+.wrap { width: min(1600px, 100% - 2 * clamp(12px, 3vw, 48px)); margin-inline: auto; }
+.top { padding-block: 32px 18px; }
+.top h1 { font-size: 30px; line-height: 1.1; }
+.top p { margin-top: 8px; max-width: 900px; color: #555; }
+.tools { position: sticky; top: 0; z-index: 5; padding-block: 10px; background: #f4f4f2; border-bottom: 1px solid #dedcd6; }
+.tools .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 22px; }
+.tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+.tabs button { padding: 7px 12px; font: inherit; font-weight: 600; color: #111; background: #fff; border: 1px solid #d9d8d3;
+  border-radius: 6px; cursor: pointer; }
+.tabs button.on { color: #fff; background: #111; border-color: #111; }
+.tools label { display: flex; align-items: center; gap: 6px; cursor: pointer; }
+.tools input { width: 17px; height: 17px; }
+.grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px 20px; margin-top: 26px; }
+.item { display: grid; grid-row: span 4; grid-template-rows: subgrid; row-gap: 0; min-width: 0; }
+.cap { display: flex; flex-wrap: wrap; align-items: center; align-content: start; gap: 2px 10px; cursor: pointer; }
+.cap input { width: 18px; height: 18px; margin: 0; }
+.cap span { color: #666; }
+.num { margin: 4px 0 10px; color: #666; }
+.screen { position: relative; overflow: hidden; background: #fff; border: 1px solid #d9d8d3; border-radius: 8px; }
+.screen iframe { position: absolute; top: 0; left: 0; border: 0; transform-origin: 0 0; }
+.edge { position: absolute; top: 0; bottom: 0; border-left: 1px dashed #2b59ff; pointer-events: none; }
+.edge.l { left: var(--m, 0); }
+.edge.r { right: var(--m, 0); }
+.noedges .edge { display: none; }
+.item:has(input:checked) .screen { outline: 3px solid #111; outline-offset: 3px; }
+.open { justify-self: start; margin-top: 8px; color: #555; }
+h2 { margin: 48px 0 6px; font-size: 22px; }
+.sub { margin-bottom: 12px; color: #666; }
+.scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid #dedcd6; }
+th, td { padding: 10px 12px; text-align: left; white-space: nowrap; border-bottom: 1px solid #ebe9e4; }
+th { font-weight: 600; }
+td span { color: #777; }
+.bar { position: sticky; bottom: 0; z-index: 5; display: flex; align-items: center; gap: 12px; margin-top: 36px;
+  padding: 12px clamp(12px, 3vw, 48px); background: #111; color: #fff; }
+.bar button { padding: 8px 14px; font: inherit; font-weight: 600; border: 0; border-radius: 6px; background: #fff; cursor: pointer; }
+@media (max-width: 699px) {
+  .tools { position: static; }
+  .tabs { flex-wrap: nowrap; max-width: 100%; overflow-x: auto; }
+  .tabs button { flex: none; }
+}
+/* рамки устройств рядом: это доска сравнения вариантов, а не плитки на сайте */
+@media (min-width: 560px) {
+  .grid[data-dev="phone"] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .grid[data-dev="tablet"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 900px) {
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid[data-dev="tablet"] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (min-width: 1100px) { .grid[data-dev="phone"] { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+</style></head>
+<body>
+<header class="top wrap"><h1>Ширина контейнера</h1>
+<p>Выбран Р6, 22 ноября: контент во всю ширину, как у Patreon, поля от 20 до 48 px. Остальные варианты остались для
+сравнения. Устройство выбирается сверху, пунктир показывает края контента. Ширины сняты с сайтов, отмеченных на листе
+референсов, их замер внизу страницы.</p></header>
+<div class="tools"><div class="wrap"><div class="tabs"><button type="button" data-dev="phone">Телефон 390</button><button type="button" data-dev="tablet">Планшет 820</button><button type="button" data-dev="laptop">Ноутбук 1440</button><button type="button" data-dev="desktop">Монитор 1920</button><button type="button" data-dev="wide">Большой монитор 2560</button></div>
+<label><input type="checkbox" id="full"> Вся страница</label><label><input type="checkbox" id="edges" checked> Края контента</label></div></div>
+<main class="wrap">
+<div class="grid" data-dev="desktop"><article class="item" data-code="Р1">
+<label class="cap"><input type="checkbox" value="Р1"><b>Р1. Узкий</b><span>1120 px, как у Skool и Skillbox</span></label>
+<p class="num">контент 1120 px, по бокам по 400 px</p>
+<div class="screen"><iframe src="r1/index.html" title="Р1"></iframe><i class="edge l"></i><i class="edge r"></i></div>
+<a class="open" href="r1/index.html" target="_blank">Открыть отдельно</a>
+</article><article class="item" data-code="Р2">
+<label class="cap"><input type="checkbox" value="Р2"><b>Р2. Средний</b><span>1280 px, как у lava.top и ChatPlace</span></label>
+<p class="num">контент 1280 px, по бокам по 320 px</p>
+<div class="screen"><iframe src="r2/index.html" title="Р2"></iframe><i class="edge l"></i><i class="edge r"></i></div>
+<a class="open" href="r2/index.html" target="_blank">Открыть отдельно</a>
+</article><article class="item" data-code="Р3">
+<label class="cap"><input type="checkbox" value="Р3"><b>Р3. Прежний</b><span>1312 px, так было до выбора, как у Whop, Salebot и Replit</span></label>
+<p class="num">контент 1312 px, по бокам по 304 px</p>
+<div class="screen"><iframe src="r3/index.html" title="Р3"></iframe><i class="edge l"></i><i class="edge r"></i></div>
+<a class="open" href="r3/index.html" target="_blank">Открыть отдельно</a>
+</article><article class="item" data-code="Р4">
+<label class="cap"><input type="checkbox" value="Р4"><b>Р4. Широкий</b><span>1440 px, как у Практикума и Podia</span></label>
+<p class="num">контент 1440 px, по бокам по 240 px</p>
+<div class="screen"><iframe src="r4/index.html" title="Р4"></iframe><i class="edge l"></i><i class="edge r"></i></div>
+<a class="open" href="r4/index.html" target="_blank">Открыть отдельно</a>
+</article><article class="item" data-code="Р5">
+<label class="cap"><input type="checkbox" value="Р5"><b>Р5. Очень широкий</b><span>1560 px, как у Tony Robbins</span></label>
+<p class="num">контент 1560 px, по бокам по 180 px</p>
+<div class="screen"><iframe src="r5/index.html" title="Р5"></iframe><i class="edge l"></i><i class="edge r"></i></div>
+<a class="open" href="r5/index.html" target="_blank">Открыть отдельно</a>
+</article><article class="item" data-code="Р6">
+<label class="cap"><input type="checkbox" value="Р6"><b>Р6. Во всю ширину</b><span>без предела, выбран, так сейчас в макете, как у Patreon</span></label>
+<p class="num">контент 1824 px, по бокам по 48 px</p>
+<div class="screen"><iframe src="r6/index.html" title="Р6"></iframe><i class="edge l"></i><i class="edge r"></i></div>
+<a class="open" href="r6/index.html" target="_blank">Открыть отдельно</a>
+</article></div>
+<h2>По устройствам</h2><p class="sub">Ширина контента и поле с каждой стороны, в пикселях.</p><div class="scroll"><table><tr><th></th><th>Телефон 390</th><th>Планшет 820</th><th>Ноутбук 1440</th><th>Монитор 1920</th><th>Большой монитор 2560</th></tr><tr><th>Р1. Узкий</th><td><b>358</b> <span>по 16</span></td><td><b>754</b> <span>по 33</span></td><td><b>1120</b> <span>по 160</span></td><td><b>1120</b> <span>по 400</span></td><td><b>1120</b> <span>по 720</span></td></tr><tr><th>Р2. Средний</th><td><b>358</b> <span>по 16</span></td><td><b>754</b> <span>по 33</span></td><td><b>1280</b> <span>по 80</span></td><td><b>1280</b> <span>по 320</span></td><td><b>1280</b> <span>по 640</span></td></tr><tr><th>Р3. Прежний</th><td><b>358</b> <span>по 16</span></td><td><b>754</b> <span>по 33</span></td><td><b>1312</b> <span>по 64</span></td><td><b>1312</b> <span>по 304</span></td><td><b>1312</b> <span>по 624</span></td></tr><tr><th>Р4. Широкий</th><td><b>342</b> <span>по 24</span></td><td><b>754</b> <span>по 33</span></td><td><b>1325</b> <span>по 58</span></td><td><b>1440</b> <span>по 240</span></td><td><b>1440</b> <span>по 560</span></td></tr><tr><th>Р5. Очень широкий</th><td><b>350</b> <span>по 20</span></td><td><b>771</b> <span>по 25</span></td><td><b>1354</b> <span>по 43</span></td><td><b>1560</b> <span>по 180</span></td><td><b>1560</b> <span>по 500</span></td></tr><tr><th>Р6. Во всю ширину</th><td><b>350</b> <span>по 20</span></td><td><b>779</b> <span>по 21</span></td><td><b>1368</b> <span>по 36</span></td><td><b>1824</b> <span>по 48</span></td><td><b>2464</b> <span>по 48</span></td></tr></table></div>
+<h2>У референсов</h2><p class="sub">Замер 22 ноября по кадрам сайтов на телефоне и мониторе.</p><div class="scroll"><table><tr><th>Сайт</th><th>Контент на мониторе 1920</th><th>Поле на телефоне</th><th>Вариант</th></tr><tr><th>Skool</th><td><b>1085</b></td><td>13</td><td>Р1</td></tr><tr><th>Skillbox</th><td><b>1168</b></td><td>16</td><td>Р1</td></tr><tr><th>lava.top</th><td><b>1250</b>, шапка во всю ширину</td><td>16</td><td>Р2</td></tr><tr><th>ChatPlace</th><td><b>1280</b></td><td>16</td><td>Р2</td></tr><tr><th>Whop</th><td><b>1320</b></td><td>16</td><td>Р3</td></tr><tr><th>Salebot</th><td><b>1340</b></td><td>12</td><td>Р3</td></tr><tr><th>Replit</th><td><b>1348</b></td><td>24</td><td>Р3</td></tr><tr><th>Яндекс Практикум</th><td><b>1428</b></td><td>24</td><td>Р4</td></tr><tr><th>Podia</th><td><b>1440</b>, шапка во всю ширину</td><td>24</td><td>Р4</td></tr><tr><th>Tony Robbins</th><td><b>1560</b></td><td>20</td><td>Р5</td></tr><tr><th>Patreon</th><td>во всю ширину, поля 48 px</td><td>20</td><td>Р6</td></tr></table></div>
+</main>
+<div class="bar">Выбрано: <b id="sel">пока ничего</b><button type="button" id="copy">Скопировать код</button></div>
+<script>const DATA = {"dev": {"phone": [390, 844], "tablet": [820, 1180], "laptop": [1440, 900], "desktop": [1920, 1080], "wide": [2560, 1440]}, "shown": "desktop", "num": {"Р1": {"phone": [358, 16], "tablet": [754, 33], "laptop": [1120, 160], "desktop": [1120, 400], "wide": [1120, 720]}, "Р2": {"phone": [358, 16], "tablet": [754, 33], "laptop": [1280, 80], "desktop": [1280, 320], "wide": [1280, 640]}, "Р3": {"phone": [358, 16], "tablet": [754, 33], "laptop": [1312, 64], "desktop": [1312, 304], "wide": [1312, 624]}, "Р4": {"phone": [342, 24], "tablet": [754, 33], "laptop": [1325, 58], "desktop": [1440, 240], "wide": [1440, 560]}, "Р5": {"phone": [350, 20], "tablet": [771, 25], "laptop": [1354, 43], "desktop": [1560, 180], "wide": [1560, 500]}, "Р6": {"phone": [350, 20], "tablet": [779, 21], "laptop": [1368, 36], "desktop": [1824, 48], "wide": [2464, 48]}}};
+const D = DATA.dev, N = DATA.num, VIEW = 'containers-view', KEY = 'containers-chosen';
+const grid = document.querySelector('.grid'), items = [...grid.querySelectorAll('.item')];
+const tabs = [...document.querySelectorAll('.tabs button')];
+const full = document.getElementById('full'), edges = document.getElementById('edges'), heights = new Map();
+function get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (e) { return d; } }
+function put(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+const view = get(VIEW, {});
+let dev = D[view.dev] ? view.dev : DATA.shown;
+full.checked = !!view.full; edges.checked = view.edges !== false;
+function fit() {
+  const [w, h] = D[dev];
+  grid.dataset.dev = dev;
+  document.body.classList.toggle('noedges', !edges.checked);
+  tabs.forEach(t => t.classList.toggle('on', t.dataset.dev === dev));
+  for (const it of items) {
+    const box = it.querySelector('.screen'), f = box.querySelector('iframe'), [c, m] = N[it.dataset.code][dev];
+    const s = box.clientWidth / w, hh = full.checked ? (heights.get(f.contentWindow) || h) : h;
+    f.style.width = w + 'px'; f.style.height = hh + 'px'; f.style.transform = 'scale(' + s + ')';
+    box.style.height = Math.round(hh * s) + 'px'; box.style.setProperty('--m', m * s + 'px');
+    it.querySelector('.num').textContent = 'контент ' + c + ' px, по бокам по ' + m + ' px';
+  }
+  put(VIEW, { dev, full: full.checked, edges: edges.checked });
+}
+tabs.forEach(t => t.addEventListener('click', () => { dev = t.dataset.dev; fit(); }));
+full.addEventListener('change', fit); edges.addEventListener('change', fit);
+addEventListener('resize', fit);
+addEventListener('message', ev => { if (ev.data && ev.data.h) { heights.set(ev.source, ev.data.h); if (full.checked) fit(); } });
+fit();
+
+const boxes = [...document.querySelectorAll('.cap input')], out = document.getElementById('sel');
+function show() { const v = boxes.filter(b => b.checked).map(b => b.value); out.textContent = v.length ? v.join(', ') : 'пока ничего'; put(KEY, v); }
+const chosen = get(KEY, []);
+boxes.forEach(b => { b.checked = chosen.includes(b.value); b.addEventListener('change', show); });
+show();
+document.getElementById('copy').addEventListener('click', () => {
+  const text = 'Контейнер: ' + out.textContent, btn = document.getElementById('copy');
+  const done = () => { btn.textContent = 'Скопировано'; };
+  if (navigator.clipboard) navigator.clipboard.writeText(text).then(done, () => fallback(text, done)); else fallback(text, done);
+});
+function fallback(text, done) {
+  const ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select();
+  try { document.execCommand('copy'); done(); } catch (e) {} ta.remove();
+}
+</script>
+</body></html>

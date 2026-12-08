@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Вариации сайта</title><meta name="robots" content="noindex"><style>@font-face { font-family: "Inter Tight"; font-weight: 400 700; font-display: swap; src: url(../../src/site/fonts/inter-tight-cyrillic.woff2) format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: "Inter Tight"; font-weight: 400 700; font-display: swap; src: url(../../src/site/fonts/inter-tight-latin-ext.woff2) format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Inter Tight"; font-weight: 400 700; font-display: swap; src: url(../../src/site/fonts/inter-tight-latin.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: #f4f4f2; color: #111; font: 400 15px/1.45 system-ui, -apple-system, "Segoe UI", Arial, sans-serif; }
+img { display: block; max-width: 100%; }
+a { color: inherit; }
+p, h1, h2, h3, ul { margin: 0; }
+ul { padding: 0; list-style: none; }
+.wrap { width: min(1440px, 100%); margin-inline: auto; padding-inline: clamp(12px, 3vw, 48px); }
+.top { padding-block: 32px 8px; }
+.top h1 { font-size: 30px; line-height: 1.1; }
+.top p { margin-top: 8px; max-width: 900px; color: #555; }
+.top nav { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 14px; font-weight: 600; }
+h2.sec { margin: 40px 0 14px; font-size: 22px; }
+.grid2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 22px; }
+.stack { display: grid; grid-template-columns: minmax(0, 1fr); gap: 26px; }
+.item { min-width: 0; }
+.item .pv { border: 1px solid #dedcd6; border-radius: 8px; overflow: hidden; }
+.cap { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin-top: 10px; cursor: pointer; }
+.cap input { width: 18px; height: 18px; }
+.cap span { color: #666; }
+.item:has(input:checked) .pv { outline: 3px solid #111; outline-offset: 3px; }
+.sw { display: flex; gap: 6px; margin-top: 6px; }
+.sw i { width: 22px; height: 22px; border-radius: 4px; border: 1px solid rgba(0, 0, 0, .15); }
+.bar { position: sticky; bottom: 0; z-index: 5; display: flex; align-items: center; gap: 12px; margin-top: 36px;
+  padding: 12px clamp(12px, 3vw, 48px); background: #111; color: #fff; }
+.bar button { padding: 8px 14px; font: inherit; font-weight: 600; border: 0; border-radius: 6px; background: #fff; cursor: pointer; }
+
+/* ---------- мини-сайт: токены «Белого и розового», цвета задаёт палитра ---------- */
+.pv { color: var(--ink); background: var(--bg); font: 400 16px/1.5 "Inter Tight", system-ui, sans-serif; font-variant-numeric: lining-nums; }
+.pv .in { padding: 22px clamp(18px, 3vw, 40px) 36px; }
+.pv .nav { display: flex; align-items: center; gap: 22px; font-size: 14px; }
+.pv .nav b { margin-right: auto; font-size: 19px; font-weight: 600; letter-spacing: -0.03em; }
+.pv .nav span { color: var(--sub); }
+.pv .h1 { font-size: clamp(38px, 5.6vw, 92px); font-weight: 400; line-height: .96; letter-spacing: -0.055em; }
+.pv.pal .h1 { font-size: clamp(32px, 3.6vw, 58px); }
+.pv .h1.mid { font-size: clamp(34px, 4.4vw, 68px); }
+.pv .h1.huge { margin-top: 36px; font-size: clamp(44px, 8.4vw, 150px); line-height: .92; }
+.pv em { font-style: normal; color: var(--accent); }
+.pv.mark em { color: inherit; background: var(--accent); padding: 0 .08em; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.pv.under em { color: inherit; text-decoration: underline; text-decoration-thickness: .07em; text-underline-offset: .09em; }
+.pv .lead { max-width: 36ch; margin-top: 16px; font-size: 18px; line-height: 1.4; color: var(--sub); }
+.pv .ask { display: flex; align-items: center; gap: 10px; max-width: 560px; margin-top: 22px; padding: 6px 6px 6px 18px;
+  background: var(--card); border: 1px solid var(--line); border-radius: 999px; font-size: 15px; }
+.pv .ask span { flex: 1; }
+.pv .ask.wide { max-width: 720px; margin-inline: auto; padding: 10px 10px 10px 22px; font-size: 17px; }
+.pv .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.pv .chip { padding: 5px 12px; font-size: 13px; background: var(--bg); border: 1px solid var(--line); border-radius: 999px; }
+.pv .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 42px; padding: 0 18px; font-size: 14px;
+  font-weight: 600; color: var(--btn-ink); background: var(--btn); border-radius: 999px; text-decoration: none; white-space: nowrap; }
+.pv .btn.sm { min-height: 34px; padding: 0 14px; font-size: 13px; }
+.pv .btn.ghost { color: var(--ink); background: transparent; border: 1px solid var(--line); }
+.pv .btn.pink { color: #101010; background: var(--accent); }
+.pv .ph { width: 100%; object-fit: cover; filter: grayscale(1) contrast(1.05); }
+.pv.color .ph { filter: none; }
+.pv .ph.round { height: 100%; min-height: 300px; border-top-left-radius: 50%; object-position: 50% 20%; }
+
+/* первый экран */
+.pv .e1 { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 28px; align-items: end; margin-top: 30px; }
+.pv .e2 { max-width: 860px; margin: 48px auto 32px; text-align: center; }
+.pv .e2 .lead, .pv .e2 .ask { margin-inline: auto; }
+.pv .e2 .chips { justify-content: center; }
+.pv .strip { height: 300px; object-position: 50% 30%; }
+.pv .e3 { position: relative; min-height: 560px; display: flex; color: #fff; }
+.pv .e3 .bgimg { position: absolute; inset: 0; height: 100%; }
+.pv .e3::after { content: ""; position: absolute; inset: 0; background: rgba(0, 0, 0, .45); }
+.pv .e3 .in { position: relative; z-index: 1; display: flex; flex-direction: column; width: 100%; }
+.pv .e3 .nav span { color: rgba(255, 255, 255, .8); }
+.pv .e3 .nav .btn { color: #101010; background: #fff; }
+.pv .e3-text { margin-top: auto; }
+.pv .e3 em { color: #fff; }
+.pv .e3 .lead { color: rgba(255, 255, 255, .85); }
+.pv .e3 .ask { color: #101010; background: #fff; border-color: #fff; }
+.pv .e4 { margin: 48px auto 30px; text-align: center; }
+.pv .e4 .chips { justify-content: center; }
+.pv .e4-cards { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr); gap: 12px; }
+.pv .mini .ph { aspect-ratio: 4 / 3; border-radius: 10px; }
+.pv .mini h3 { margin-top: 8px; font-size: 15px; font-weight: 500; }
+.pv .mini p { display: none; }
+.pv .e5 { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 28px; align-items: center; margin-top: 30px; }
+.pv .collage { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: 190px 190px; gap: 10px; }
+.pv .collage .c1 { grid-row: span 2; height: 100%; border-radius: 10px; object-position: 50% 20%; }
+.pv .collage .c2, .pv .collage .c3 { height: 100%; border-radius: 10px; }
+.pv .e6 { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 28px; align-items: end; margin-top: 24px; }
+.pv .e6-side { display: grid; grid-template-columns: 120px auto; gap: 14px; align-items: center; }
+.pv .e6-side .ph { height: 120px; border-radius: 10px; }
+.pv .e6-side b { display: block; font-size: 34px; font-weight: 400; letter-spacing: -0.04em; }
+
+/* цифры */
+.pv .nums { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr); gap: 18px; margin-top: 26px;
+  padding-block: 20px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.pv .nums b { display: block; font-size: clamp(28px, 3.4vw, 52px); font-weight: 400; line-height: 1; letter-spacing: -0.045em; }
+.pv .nums span { display: block; margin-top: 6px; font-size: 14px; color: var(--sub); }
+.pv.pal .nums b { font-size: clamp(24px, 2.4vw, 36px); }
+.pv .nums.boxes { border: 0; padding: 0; }
+.pv .nums.boxes > div { padding: 22px; background: var(--card); border-radius: 10px; }
+.pv .nums.band { padding: 28px; background: var(--soft); border: 0; border-radius: 10px; }
+.pv .ch4 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px; align-items: center; }
+.pv .ch4 b { display: block; font-size: clamp(56px, 9vw, 140px); font-weight: 400; line-height: .9; letter-spacing: -0.06em; }
+.pv .ch4 p { margin-top: 12px; font-size: 18px; color: var(--sub); }
+.pv .ch4 .ph { height: 320px; border-radius: 10px; }
+
+/* карточки */
+.pv .k1 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr); gap: 14px; }
+.pv .card .ph { aspect-ratio: 4 / 3; border-radius: 10px; }
+.pv .card h3 { margin-top: 12px; font-size: 20px; font-weight: 400; letter-spacing: -0.02em; }
+.pv .card p { margin-top: 4px; color: var(--sub); }
+.pv .k2 { display: grid; }
+.pv .rowcard { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 18px; align-items: center; padding-block: 12px;
+  border-bottom: 1px solid var(--line); }
+.pv .rowcard .ph { height: 100px; border-radius: 10px; }
+.pv .rowcard h3 { font-size: 20px; font-weight: 400; letter-spacing: -0.02em; }
+.pv .rowcard p { margin-top: 4px; color: var(--sub); }
+.pv .k3 { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); grid-template-rows: auto auto; gap: 14px; }
+.pv .k3 .big { grid-row: span 2; }
+.pv .k3 .big .ph { aspect-ratio: auto; height: 420px; }
+.pv .k3 .big h3 { font-size: 30px; }
+.pv .k3 .card:not(.big) .ph { aspect-ratio: 16 / 9; }
+.pv .k4 { display: flex; gap: 14px; overflow-x: auto; padding-bottom: 8px; }
+.pv .k4 .card { flex: 0 0 300px; }
+
+/* шаги */
+.pv .s1 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr); gap: 22px; }
+.pv .s1 b, .pv .s3 b { display: block; font-size: 64px; font-weight: 400; line-height: 1; letter-spacing: -0.05em; color: var(--accent); }
+.pv .s1 h3, .pv .s3 h3 { margin-top: 10px; font-size: 22px; font-weight: 400; letter-spacing: -0.02em; }
+.pv .s1 p, .pv .s3 p { margin-top: 6px; color: var(--sub); }
+.pv .s2 { display: grid; gap: 12px; max-width: 760px; }
+.pv .s2 p { max-width: 520px; padding: 14px 18px; border-radius: 18px; font-size: 16px; }
+.pv .s2 .me { justify-self: end; color: var(--btn-ink); background: var(--btn); border-bottom-right-radius: 6px; }
+.pv .s2 .ai { background: var(--card); border-bottom-left-radius: 6px; }
+.pv .s2 .acts { display: flex; flex-wrap: wrap; gap: 8px; }
+.pv .s3 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; align-items: center; }
+.pv .s3 > div > div { display: grid; grid-template-columns: 70px minmax(0, 1fr); column-gap: 14px; padding-block: 14px;
+  border-bottom: 1px solid var(--line); }
+.pv .s3 b { grid-row: span 2; font-size: 44px; }
+.pv .s3 h3 { margin-top: 0; }
+.pv .s3 .ph { height: 380px; border-radius: 10px; object-position: 50% 30%; }
+
+/* акция и цены */
+.pv .promo { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px; margin-top: 24px;
+  padding: 30px; background: var(--soft); border-radius: 10px; }
+.pv .promo b { max-width: 24ch; font-size: clamp(24px, 3vw, 44px); font-weight: 400; line-height: 1.04; letter-spacing: -0.04em; }
+.pv.pal .promo b { font-size: clamp(20px, 2vw, 30px); }
+.pv .promo.dark { color: #fff; background: #101010; }
+.pv .plans { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr); gap: 12px; }
+.pv .plan { display: flex; flex-direction: column; padding: 22px; background: var(--card); border-radius: 10px; }
+.pv .plan.main { color: #fff; background: #101010; }
+.pv .plan.main .btn { color: #101010; background: var(--accent); }
+.pv .plan h3 { font-size: 18px; font-weight: 500; }
+.pv .price { margin-top: 10px; font-size: 44px; line-height: 1; letter-spacing: -0.04em; }
+.pv .price span { font-size: 14px; letter-spacing: 0; opacity: .7; }
+.pv .plan ul { margin: 14px 0 18px; display: grid; gap: 6px; font-size: 14px; }
+.pv .plan .btn { margin-top: auto; }
+
+/* вопросы */
+.pv .faq1 { max-width: 860px; }
+.pv .faq1 details { padding-block: 16px; border-bottom: 1px solid var(--line); }
+.pv .faq1 summary { font-size: 22px; letter-spacing: -0.02em; cursor: pointer; }
+.pv .faq1 p { margin-top: 8px; color: var(--sub); }
+.pv .faq2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 40px; }
+.pv .faq2 div { padding-block: 18px; border-top: 1px solid var(--line); }
+.pv .faq2 h3 { font-size: 22px; font-weight: 400; letter-spacing: -0.02em; }
+.pv .faq2 p { margin-top: 6px; color: var(--sub); }
+
+@media (max-width: 900px) {
+  .grid2 { grid-template-columns: minmax(0, 1fr); }
+  .pv .e1, .pv .e5, .pv .e6, .pv .ch4, .pv .k3, .pv .s3, .pv .faq2 { grid-template-columns: minmax(0, 1fr); }
+  .pv .nums, .pv .k1, .pv .s1, .pv .plans, .pv .e4-cards { grid-template-columns: minmax(0, 1fr); }
+  .pv .nav span { display: none; }
+  .pv .rowcard { grid-template-columns: 96px minmax(0, 1fr); }
+  .pv .rowcard .ph { height: 72px; }
+}
+</style></head>
+<body>
+<header class="top wrap"><h1>Вариации сайта</h1>
+<p>32 вариантов на токенах «Белого и розового»: 10 палитр, потом первый экран и каждый блок по-разному.
+Блоки показаны на выбранной розовой палитре, тексты из концепции, цифры живые. У каждого варианта свой код.</p>
+<nav><a href="#colors">Цвета</a> <a href="#Э1">Первый экран</a> <a href="#Ч1">Цифры</a> <a href="#К1">Карточки решений</a> <a href="#Ш1">Как это работает</a> <a href="#А1">Акция и цены</a> <a href="#В1">Вопросы</a></nav></header>
+<main class="wrap"><h2 class="sec" id="colors">Цвета</h2><div class="grid2"><article class="item">
+<div class="pv pal" style="--bg:#ffffff;--ink:#101010;--sub:#6b6b6b;--card:#f6f5f2;--line:#e8e7e3;--accent:#f562d8;--soft:#fde6f7;--btn:#101010;--btn-ink:#ffffff"><div class="in"><div class="nav"><b>thebotshub</b><span>Решения</span><span>Цены</span><span>Вопросы</span><a class="btn sm">Войти</a></div>
+  <div class="e1"><div class="text"><p class="h1">Все правки<br><em>одним промптом</em></p><p class="lead">Для экспертов и авторов: бот, оплата, доступы и рассылки меняются одним сообщением</p><div class="ask"><span>Подними цену клуба до 2&nbsp;990&nbsp;₽ с&nbsp;1&nbsp;декабря</span><a class="btn">Отправить</a></div><div class="chips"><span class="chip">Поднять цену</span><span class="chip">Перенести старт</span><span class="chip">Новый тариф</span><span class="chip">Гайд по кодовому слову</span></div></div><img class="ph round" src="../../src/site/img/author.jpg" alt="" loading="lazy"></div>
+  <div class="nums"><div><b>13</b><span>ботов работают на наших сервисах</span></div><div><b>469 000+</b><span>человек в их базах</span></div><div><b>18 600+</b><span>оплат с ноября 2025 года</span></div></div>
+  <div class="promo"><b>Бесплатно, пока в базе меньше 100 человек</b><a class="btn">Начать бесплатно</a></div>
+</div></div>
+<label class="cap"><input type="checkbox" value="Ц1"><b>Ц1. Розовый</b><span>выбранный, как у lava.top</span></label>
+<p class="sw"><i style="background:#ffffff" title="#ffffff"></i><i style="background:#101010" title="#101010"></i><i style="background:#f562d8" title="#f562d8"></i><i style="background:#fde6f7" title="#fde6f7"></i><i style="background:#101010" title="#101010"></i></p>
+</article><article class="item">
+<div class="pv color pal" style="--bg:#ffffff;--ink:#101010;--sub:#6b6b6b;--card:#f6f5f2;--line:#e8e7e3;--accent:#ff4a1c;--soft:#ffe7de;--btn:#101010;--btn-ink:#ffffff"><div class="in"><div class="nav"><b>thebotshub</b><span>Решения</span><span>Цены</span><span>Вопросы</span><a class="btn sm">Войти</a></div>
+  <div class="e1"><div class="text"><p class="h1">Все правки<br><em>одним промптом</em></p><p class="lead">Для экспертов и авторов: бот, оплата, доступы и рассылки меняются одним сообщением</p><div class="ask"><span>Подними цену клуба до 2&nbsp;990&nbsp;₽ с&nbsp;1&nbsp;декабря</span><a class="btn">Отправить</a></div><div class="chips"><span class="chip">Поднять цену</span><span class="chip">Перенести старт</span><span class="chip">Новый тариф</span><span class="chip">Гайд по кодовому слову</span></div></div><img class="ph round" src="../../src/site/img/author.jpg" alt="" loading="lazy"></div>
+  <div class="nums"><div><b>13</b><span>ботов работают на наших сервисах</span></div><div><b>469 000+</b><span>человек в их базах</span></div><div><b>18 600+</b><span>оплат с ноября 2025 года</span></div></div>
+  <div class="promo"><b>Бесплатно, пока в базе меньше 100 человек</b><a class="btn">Начать бесплатно</a></div>
+</div></div>
+<label class="cap"><input type="checkbox" value="Ц2"><b>Ц2. Оранжевый</b><span>как кнопки Whop и Replit, фото цветные</span></label>
+<p class="sw"><i style="background:#ffffff" title="#ffffff"></i><i style="background:#101010" title="#101010"></i><i style="background:#ff4a1c" title="#ff4a1c"></i><i style="background:#ffe7de" title="#ffe7de"></i><i style="background:#101010" title="#101010"></i></p>
+</article><article class="item">
+<div class="pv pal" style="--bg:#ffffff;--ink:#0e1526;--sub:#5d6472;--card:#f3f5fa;--line:#e3e7ef;--accent:#2b59ff;--soft:#e4eaff;--btn:#2b59ff;--btn-ink:#ffffff"><div class="in"><div class="nav"><b>thebotshub</b><span>Решения</span><span>Цены</span><span>Вопросы</span><a class="btn sm">Войти</a></div>
+  <div class="e1"><div class="text"><p class="h1">Все правки<br><em>одним промптом</em></p><p class="lead">Для экспертов и авторов: бот, оплата, доступы и рассылки меняются одним сообщением</p><div class="ask"><span>Подними цену клуба до 2&nbsp;990&nbsp;₽ с&nbsp;1&nbsp;декабря</span><a class="btn">Отправить</a></div><div class="chips"><span class="chip">Поднять цену</span><span class="chip">Перенести старт</span><span class="chip">Новый тариф</span><span class="chip">Гайд по кодовому слову</span></div></div><img class="ph round" src="../../src/site/img/author.jpg" alt="" loading="lazy"></div>
+  <div class="nums"><div><b>13</b><span>ботов работают на наших сервисах</span></div><div><b>469 000+</b><span>человек в их базах</span></div><div><b>18 600+</b><span>оплат с ноября 2025 года</span></div></div>
+  <div class="promo"><b>Бесплатно, пока в базе меньше 100 человек</b><a class="btn">Начать бесплатно</a></div>
+</div></div>
+<label class="cap"><input type="checkbox" value="Ц3"><b>Ц3. Электрик</b><span>синий, как у Salebot и Skillbox</span></label>
+<p class="sw"><i style="background:#ffffff" title="#ffffff"></i><i style="background:#0e1526" title="#0e1526"></i><i style="background:#2b59ff" title="#2b59ff"></i><i style="background:#e4eaff" title="#e4eaff"></i><i style="background:#2b59ff" title="#2b59ff"></i></p>
+</article><article class="item">
+<div class="pv pal" style="--bg:#ffffff;--ink:#101010;--sub:#6b6b6b;--card:#f3f6f4;--line:#e3e9e5;--accent:#0a9b6b;--soft:#dcf3ea;--btn:#101010;--btn-ink:#ffffff"><div class="in"><div class="nav"><b>thebotshub</b><span>Решения</span><span>Цены</span><span>Вопросы</span><a class="btn sm">Войти</a></div>
+  <div class="e1"><div class="text"><p class="h1">Все правки<br><em>одним промптом</em></p><p class="lead">Для экспертов и авторов: бот, оплата, доступы и рассылки меняются одним сообщением</p><div class="ask"><span>Подними цену клуба до 2&nbsp;990&nbsp;₽ с&nbsp;1&nbsp;декабря</span><a class="btn">Отправить</a></div><div class="chips"><span class="chip">Поднять цену</span><span class="chip">Перенести старт</span><span class="chip">Новый тариф</span><span class="chip">Гайд по кодовому слову</span></div></div><img class="ph round" src="../../src/site/img/author.jpg" alt="" loading="lazy"></div>
+  <div class="nums"><div><b>13</b><span>ботов работают на наших сервисах</span></div><div><b>469 000+</b><span>человек в их базах</span></div><div><b>18 600+</b><span>оплат с ноября 2025 года</span></div></div>
+  <div class="promo"><b>Бесплатно, пока в базе меньше 100 человек</b><a class="btn">Начать бесплатно</a></div>
+</div></div>
+<label class="cap"><input type="checkbox" value="Ц4"><b>Ц4. Изумруд</b><span>спокойный зелёный</span></label>
+<p class="sw"><i style="background:#ffffff" title="#ffffff"></i><i style="background:#101010" title="#101010"></i><i style="background:#0a9b6b" title="#0a9b6b"></i><i style="background:#dcf3ea" title="#dcf3ea"></i><i style="background:#101010" title="#101010"></i></p>
+</article><article class="item">
+<div class="pv mark pal" style="--bg:#ffffff;--ink:#101010;--sub:#6b6b6b;--card:#f6f5f2;--line:#e8e7e3;--accent:#c6f432;--soft:#f1fcd2;--btn:#101010;--btn-ink:#ffffff"><div class="in"><div class="nav"><b>thebotshub</b><span>Решения</span><span>Цены</span><span>Вопросы</span><a class="btn sm">Войти</a></div>
+  <div class="e1"><div class="text"><p class="h1">Все правки<br><em>одним промптом</em></p><p class="lead">Для экспертов и авторов: бот, оплата, доступы и рассылки меняются одним сообщением</p><div class="ask"><span>Подними цену клуба до 2&nbsp;990&nbsp;₽ с&nbsp;1&nbsp;декабря</span><a class="btn">Отправить</a></div><div class="chips"><span class="chip">Поднять цену</span><span class="chip">Перенести старт</span><span class="chip">Новый тариф</span><span class="chip">Гайд по кодовому слову</span></div></div><img class="ph round" src="../../src/site/img/author.jpg" alt="" loading="lazy"></div>
+  <div class="nums"><div><b>13</b><span>ботов работают на наших сервисах</span></div><div><b>469 000+</b><span>человек в их базах</span></div><div><b>18 600+</b><span>оплат с ноября 2025 года</span></div></div>
+  <div class="promo"><b>Бесплатно, пока в базе меньше 100 человек</b><a class="btn">Начать бесплатно</a></div>
+</div></div>
+<label class="cap"><input type="checkbox" value="Ц5"><b>Ц5. Лайм маркером</b><span>лайм под главными словами, как у ChatPlace</span></label>
+<p class="sw"><i style="background:#ffffff" title="#ffffff"></i><i style="background:#101010" title="#101010"></i><i style="background:#c6f432" title="#c6f432"></i><i style="background:#f1fcd2" title="#f1fcd2"></i><i style="background:#101010" title="#101010"></i></p>
+</article><article class="item">
+<div class="pv mark pal" style="--bg:#fbf7ee;--ink:#1b1a18;--sub:#6e6a60;--card:#f3ecdc;--line:#e9dfca;--accent:#f2b632;--soft:#f8e7b9;--btn:#1b1a18;--btn-ink:#ffffff"><div class="in"><div class="nav"><b>thebotshub</b><span>Решения</span><span>Цены</span><span>Вопросы</span><a class="btn sm">Войти</a></div>
+  <div class="e1"><div class="text"><p class="h1">Все правки<br><em>одним промптом</em></p><p class="lead">Для экспертов и авторов: бот, оплата, доступы и рассылки меняются одним сообщением</p><div class="ask"><span>Подними цену клуба до 2&nbsp;990&nbsp;₽ с&nbsp;1&nbsp;декабря</span><a class="btn">Отправить</a></div><div class="chips"><span class="chip">Поднять цену</span><span class="chip">Перенести старт</span><span class="chip">Новый тариф</span><span class="chip">Гайд по кодовому слову</span></div></div><img class="ph round" src="../../src/site/img/author.jpg" alt="" loading="lazy"></div>
+  <div class="nums"><div><b>13</b><span>ботов работают на наших сервисах</span></div><div><b>469 000+</b><span>человек в их базах</span></div><div><b>18 600+</b><span>оплат с ноября 2025 года</span></div></div>
+  <div class="promo"><b>Бесплатно, пока в базе меньше 100 человек</b><a class="btn">Начать бесплатно</a></div>
+</div></div>
+<label class="cap"><input type="checkbox" value="Ц6"><b>Ц6. Горчичный на креме</b><span>как жёлтые полосы Podia</span></label>
+<p class="sw"><i style="background:#fbf7ee" title="#fbf7ee"></i><i style="background:#1b1a18" title="#1b1a18"></i><i style="background:#f2b632" title="#f2b632"></i><i style="background:#f8e7b9" title="#f8e7b9"></i><i style="background:#1b1a18" title="#1b1a18"></i></p>
+</article><article class="item">
+<div class="pv pal" style="--bg:#f7f1e8;--ink:#1d1a17;--sub:#6f665c;--card:#efe6d8;--line:#e4d8c5;--accent:#8c1d3f;--soft:#f1dbe2;--btn:#8c1d3f;--btn-ink:#ffffff"><div class="in"><div class="nav"><b>thebotshub</b><span>Решения</span><span>Цены</span><span>Вопросы</span><a class="btn sm">Войти</a></div>
+  <div class="e1"><div class="text"><p class="h1">Все правки<br><em>одним промптом</em></p><p class="lead">Для экспертов и авторов: бот, оплата, доступы и рассылки меняются одним сообщением</p><div class="ask"><span>Подними цену клуба до 2&nbsp;990&nbsp;₽ с&nbsp;1&nbsp;декабря</span><a class="btn">Отправить</a></div><div class="chips"><span class="chip">Поднять цену</span><span class="chip">Перенести старт</span><span class="chip">Новый тариф</span><span class="chip">Гайд по кодовому слову</span></div></div><img class="ph round" src="../../src/site/img/author.jpg" alt="" loading="lazy"></div>
+  <div class="nums"><div><b>13</b><span>ботов работают на наших сервисах</span></div><div><b>469 000+</b><span>человек в их базах</span></div><div><b>18 600+</b><span>оплат с ноября 2025 года</span></div></div>
+  <div class="promo"><b>Бесплатно, пока в базе меньше 100 человек</b><a class="btn">Начать бесплатно</a></div>
+</div></div>
+<label class="cap"><input type="checkbox" value="Ц7"><b>Ц7. Бордо на креме</b><span>тёплый и дорогой</span></label>
+<p class="sw"><i style="background:#f7f1e8" title="#f7f1e8"></i><i style="background:#1d1a17" title="#1d1a17"></i><i style="background:#8c1d3f" title="#8c1d3f"></i><i style="background:#f1dbe2" title="#f1dbe2"></i><i style="background:#8c1d3f" title="#8c1d3f"></i></p>
+</article><article class="item">
+<div class="pv color pal" style="--bg:#ffffff;--ink:#101010;--sub:#6b6b6b;--card:#f6f5f2;--line:#e8e7e3;--accent:#ff5a5f;--soft:#ffe3e4;--btn:#101010;--btn-ink:#ffffff"><div class="in"><div class="nav"><b>thebotshub</b><span>Решения</span><span>Цены</span><span>Вопросы</span><a class="btn sm">Войти</a></div>
+  <div class="e1"><div class="text"><p class="h1">Все правки<br><em>одним промптом</em></p><p class="lead">Для экспертов и авторов: бот, оплата, доступы и рассылки меняются одним сообщением</p><div class="ask"><span>Подними цену клуба до 2&nbsp;990&nbsp;₽ с&nbsp;1&nbsp;декабря</span><a class="btn">Отправить</a></div><div class="chips"><span class="chip">Поднять цену</span><span class="chip">Перенести старт</span><span class="chip">Новый тариф</span><span class="chip">Гайд по кодовому слову</span></div></div><img class="ph round" src="../../src/site/img/author.jpg" alt="" loading="lazy"></div>
+  <div class="nums"><div><b>13</b><span>ботов работают на наших сервисах</span></div><div><b>469 000+</b><span>человек в их базах</span></div><div><b>18 600+</b><span>оплат с ноября 2025 года</span></div></div>
+  <div class="promo"><b>Бесплатно, пока в базе меньше 100 человек</b><a class="btn">Начать бесплатно</a></div>
+</div></div>
+<label class="cap"><input type="checkbox" value="Ц8"><b>Ц8. Коралл</b><span>тёплый красный, фото цветные</span></label>
+<p class="sw"><i style="background:#ffffff" title="#ffffff"></i><i style="background:#101010" title="#101010"></i><i style="background:#ff5a5f" title="#ff5a5f"></i><i style="background:#ffe3e4" title="#ffe3e4"></i><i style="background:#101010" title="#101010"></i></p>
+</article><article class="item">
+<div class="pv under pal" style="--bg:#ffffff;--ink:#101010;--sub:#6b6b6b;--card:#f4f4f4;--line:#e6e6e6;--accent:#101010;--soft:#efefef;--btn:#101010;--btn-ink:#ffffff"><div class="in"><div class="nav"><b>thebotshub</b><span>Решения</span><span>Цены</span><span>Вопросы</span><a class="btn sm">Войти</a></div>
+  <div class="e1"><div class="text"><p class="h1">Все правки<br><em>одним промптом</em></p><p class="lead">Для экспертов и авторов: бот, оплата, доступы и рассылки меняются одним сообщением</p><div class="ask"><span>Подними цену клуба до 2&nbsp;990&nbsp;₽ с&nbsp;1&nbsp;декабря</span><a class="btn">Отправить</a></div><div class="chips"><span class="chip">Поднять цену</span><span class="chip">Перенести старт</span><span class="chip">Новый тариф</span><span class="chip">Гайд по кодовому слову</span></div></div><img class="ph round" src="../../src/site/img/author.jpg" alt="" loading="lazy"></div>
+  <div class="nums"><div><b>13</b><span>ботов работают на наших сервисах</span></div><div><b>469 000+</b><span>человек в их базах</span></div><div><b>18 600+</b><span>оплат с ноября 2025 года</span></div></div>
+  <div class="promo"><b>Бесплатно, пока в базе меньше 100 человек</b><a class="btn">Начать бесплатно</a></div>
+</div></div>
+<label class="cap"><input type="checkbox" value="Ц9"><b>Ц9. Чёрно-белый</b><span>без цвета, главные слова подчёркнуты</span></label>
+<p class="sw"><i style="background:#ffffff" title="#ffffff"></i><i style="background:#101010" title="#101010"></i><i style="background:#101010" title="#101010"></i><i style="background:#efefef" title="#efefef"></i><i style="background:#101010" title="#101010"></i></p>
+</article><article class="item">
+<div class="pv pal" style="--bg:#0e0e0e;--ink:#f5f5f5;--sub:#a3a3a3;--card:#1a1a1a;--line:#2a2a2a;--accent:#f562d8;--soft:#3a1533;--btn:#f5f5f5;--btn-ink:#0e0e0e"><div class="in"><div class="nav"><b>thebotshub</b><span>Решения</span><span>Цены</span><span>Вопросы</span><a class="btn sm">Войти</a></div>
+  <div class="e1"><div class="text"><p class="h1">Все правки<br><em>одним промптом</em></p><p class="lead">Для экспертов и авторов: бот, оплата, доступы и рассылки меняются одним сообщением</p><div class="ask"><span>Подними цену клуба до 2&nbsp;990&nbsp;₽ с&nbsp;1&nbsp;декабря</span><a class="btn">Отправить</a></div><div class="chips"><span class="chip">Поднять цену</span><span class="chip">Перенести старт</span><span class="chip">Новый тариф</span><span class="chip">Гайд по кодовому слову</span></div></div><img class="ph round" src="../../src/site/img/author.jpg" alt="" loading="lazy"></div>
+  <div class="nums"><div><b>13</b><span>ботов работают на наших сервисах</span></div><div><b>469 000+</b><span>человек в их базах</span></div><div><b>18 600+</b><span>оплат с ноября 2025 года</span></div></div>
+  <div class="promo"><b>Бесплатно, пока в базе меньше 100 человек</b><a class="btn">Начать бесплатно</a></div>
+</div></div>
+<label class="cap"><input type="checkbox" value="Ц10"><b>Ц10. Ночной розовый</b><span>тот же розовый на тёмном</span></label>
+<p class="sw"><i style="background:#0e0e0e" title="#0e0e0e"></i><i style="background:#f5f5f5" title="#f5f5f5"></i><i style="background:#f562d8" title="#f562d8"></i><i style="background:#3a1533" title="#3a1533"></i><i style="background:#f5f5f5" title="#f5f5f5"></i></p>
+</article></div><h2 class="sec" id="Э1">Первый экран</h2><div class="stack"><article class="item wide">
+<div class="pv" style="--bg:#ffffff;--ink:#101010;--sub:#6b6b6b;--card:#f6f5f2;--line:#e8e7e3;--accent:#f562d8;--soft:#fde6f7;--btn:#101010;--btn-ink:#ffffff"><div class="in"><div class="nav"><b>thebotshub</b><span>Решения</span><span>Цены</span><span>Вопросы</span><a class="btn sm">Войти</a></div><div class="e1"><div class="text"><p class="h1">Все правки<br><em>одним промптом</em></p><p class="lead">Для экспертов и авторов: бот, оплата, доступы и рассылки меняются одним сообщением</p><div class="ask"><span>Подними цену клуба до 2&nbsp;990&nbsp;₽ с&nbsp;1&nbsp;декабря</span><a class="btn">Отправить</a></div><div class="chips"><span class="chip">Поднять цену</span><span class="chip">Перенести старт</span><span class="chip">Новый тариф</span><span class="chip">Гайд по кодовому слову</span></div></div><img class="ph round" src="../../src/site/img/author.jpg" alt="" loading="lazy"></div></div></div>
+<label class="cap"><input type="checkbox" value="Э1"><b>Э1. Текст слева, фото справа</b><span>как у lava.top</span></label>
+</article><article class="item wide">
+<div class="pv" style="--bg:#ffffff;--ink:#101010;--sub:#6b6b6b;--card:#f6f5f2;--line:#e8e7e3;--accent:#f562d8;--soft:#fde6f7;--btn:#101010;--btn-ink:#ffffff"><div class="in"><div class="nav"><b>thebotshub</b><span>Решения</span><span>Цены</span><span>Вопросы</span><a class="btn sm">Войти</a></div><div class="e2"><p class="h1">Все правки<br><em>одним промптом</em></p><p class="lead">Для экспертов и авторов: бот, оплата, доступы и рассылки меняются одним сообщением</p><div class="ask"><span>Подними цену клуба до 2&nbsp;990&nbsp;₽ с&nbsp;1&nbsp;декабря</span><a class="btn">Отправить</a></div><div class="chips"><span class="chip">Поднять цену</span><span class="chip">Перенести старт</span><span class="chip">Новый тариф</span><span class="chip">Гайд по кодовому слову</span></div></div></div><img class="ph strip" src="../../src/site/img/launch.jpg" alt="" loading="lazy"></div>
+<label class="cap"><input type="checkbox" value="Э2"><b>Э2. Всё по центру, фото полосой</b><span>как у Podia</span></label>
+</article><article class="item wide">
+<div class="pv" style="--bg:#ffffff;--ink:#101010;--sub:#6b6b6b;--card:#f6f5f2;--line:#e8e7e3;--accent:#f562d8;--soft:#fde6f7;--btn:#101010;--btn-ink:#ffffff"><div class="e3"><img class="ph bgimg" src="../../src/site/img/launch.jpg" alt="" loading="lazy"><div class="in"><div class="nav"><b>thebotshub</b><span>Решения</span><span>Цены</span><span>Вопросы</span><a class="btn sm">Войти</a></div><div class="e3-text"><p class="h1">Все правки<br><em>одним промптом</em></p><p class="lead">Для экспертов и авторов: бот, оплата, доступы и рассылки меняются одним сообщением</p><div class="ask"><span>Подними цену клуба до 2&nbsp;990&nbsp;₽ с&nbsp;1&nbsp;декабря</span><a class="btn">Отправить</a></div></div></div></div></div>
+<label class="cap"><input type="checkbox" value="Э3"><b>Э3. Фото во весь экран</b><span>как у Patreon и Whop</span></label>
+</article><article class="item wide">
+<div class="pv" style="--bg:#ffffff;--ink:#101010;--sub:#6b6b6b;--card:#f6f5f2;--line:#e8e7e3;--accent:#f562d8;--soft:#fde6f7;--btn:#101010;--btn-ink:#ffffff"><div class="in"><div class="nav"><b>thebotshub</b><span>Решения</span><span>Цены</span><span>Вопросы</span><a class="btn sm">Войти</a></div><div class="e4"><p class="h1 mid">Все правки<br><em>одним промптом</em></p><div class="ask wide"><span>Подними цену клуба до 2&nbsp;990&nbsp;₽ с&nbsp;1&nbsp;декабря</span><a class="btn">Отправить</a></div><div class="chips"><span class="chip">Поднять цену</span><span class="chip">Перенести старт</span><span class="chip">Новый тариф</span><span class="chip">Гайд по кодовому слову</span></div></div><div class="e4-cards"><div class="mini"><img class="ph" src="../../src/site/img/renew.jpg" alt="" loading="lazy"><div><h3>Подписка с продлением</h3><p>Напоминает продлить, а кто не продлил, удаляет</p></div></div><div class="mini"><img class="ph" src="../../src/site/img/guide.jpg" alt="" loading="lazy"><div><h3>Гайд по кодовому слову</h3><p>По кодовому слову бот сразу присылает гайд</p></div></div><div class="mini"><img class="ph" src="../../src/site/img/answers.jpg" alt="" loading="lazy"><div><h3>Ответы на вопросы о курсе</h3><p>Отвечает на вопросы о курсе за минуту, даже ночью</p></div></div><div class="mini"><img class="ph" src="../../src/site/img/access.jpg" alt="" loading="lazy"><div><h3>Доступ после оплаты</h3><p>Оплата сразу открывает доступ в канал или на курс</p></div></div></div></div></div>
+<label class="cap"><input type="checkbox" value="Э4"><b>Э4. Поле промпта в центре, решения ниже</b><span>как у Replit и Skool</span></label>
+</article><article class="item wide">
+<div class="pv" style="--bg:#ffffff;--ink:#101010;--sub:#6b6b6b;--card:#f6f5f2;--line:#e8e7e3;--accent:#f562d8;--soft:#fde6f7;--btn:#101010;--btn-ink:#ffffff"><div class="in"><div class="nav"><b>thebotshub</b><span>Решения</span><span>Цены</span><span>Вопросы</span><a class="btn sm">Войти</a></div><div class="e5"><div class="text"><p class="h1">Все правки<br><em>одним промптом</em></p><p class="lead">Для экспертов и авторов: бот, оплата, доступы и рассылки меняются одним сообщением</p><div class="ask"><span>Подними цену клуба до 2&nbsp;990&nbsp;₽ с&nbsp;1&nbsp;декабря</span><a class="btn">Отправить</a></div><div class="chips"><span class="chip">Поднять цену</span><span class="chip">Перенести старт</span><span class="chip">Новый тариф</span><span class="chip">Гайд по кодовому слову</span></div></div><div class="collage"><img class="ph c1" src="../../src/site/img/author.jpg" alt="" loading="lazy"><img class="ph c2" src="../../src/site/img/renew.jpg" alt="" loading="lazy"><img class="ph c3" src="../../src/site/img/answers.jpg" alt="" loading="lazy"></div></div></div></div>
+<label class="cap"><input type="checkbox" value="Э5"><b>Э5. Текст слева, коллаж из фото справа</b><span>как коллаж Podia</span></label>
+</article><article class="item wide">
+<div class="pv" style="--bg:#ffffff;--ink:#101010;--sub:#6b6b6b;--card:#f6f5f2;--line:#e8e7e3;--accent:#f562d8;--soft:#fde6f7;--btn:#101010;--btn-ink:#ffffff"><div class="in"><div class="nav"><b>thebotshub</b><span>Решения</span><span>Цены</span><span>Вопросы</span><a class="btn sm">Войти</a></div><p class="h1 huge">Все правки <em>одним промптом</em></p><div class="e6"><div><p class="lead">Для экспертов и авторов: бот, оплата, доступы и рассылки меняются одним сообщением</p><div class="ask"><span>Подними цену клуба до 2&nbsp;990&nbsp;₽ с&nbsp;1&nbsp;декабря</span><a class="btn">Отправить</a></div></div><div class="e6-side"><img class="ph" src="../../src/site/img/report.jpg" alt="" loading="lazy"><p><b>18 600+</b> оплат с ноября 2025 года</p></div></div></div></div>
+<label class="cap"><input type="checkbox" value="Э6"><b>Э6. Заголовок во всю ширину</b><span>как у редакционных сайтов</span></label>
+</article></div><h2 class="sec" id="Ч1">Цифры</h2><div class="stack"><article class="item wide">
+<div class="pv" style="--bg:#ffffff;--ink:#101010;--sub:#6b6b6b;--card:#f6f5f2;--line:#e8e7e3;--accent:#f562d8;--soft:#fde6f7;--btn:#101010;--btn-ink:#ffffff"><div class="in"><div class="nums"><div><b>13</b><span>ботов работают на наших сервисах</span></div><div><b>469 000+</b><span>человек в их базах</span></div><div><b>18 600+</b><span>оплат с ноября 2025 года</span></div></div></div></div>
+<label class="cap"><input type="checkbox" value="Ч1"><b>Ч1. Цифры строкой между линиями</b><span>как у Podia</span></label>
+</article><article class="item wide">
+<div class="pv" style="--bg:#ffffff;--ink:#101010;--sub:#6b6b6b;--card:#f6f5f2;--line:#e8e7e3;--accent:#f562d8;--soft:#fde6f7;--btn:#101010;--btn-ink:#ffffff"><div class="in"><div class="nums boxes"><div><b>13</b><span>ботов работают на наших сервисах</span></div><div><b>469 000+</b><span>человек в их базах</span></div><div><b>18 600+</b><span>оплат с ноября 2025 года</span></div></div></div></div>
+<label class="cap"><input type="checkbox" value="Ч2"><b>Ч2. Цифры в серых карточках</b><span>как у Salebot</span></label>
+</article><article class="item wide">
+<div class="pv" style="--bg:#ffffff;--ink:#101010;--sub:#6b6b6b;--card:#f6f5f2;--line:#e8e7e3;--accent:#f562d8;--soft:#fde6f7;--btn:#101010;--btn-ink:#ffffff"><div class="in"><div class="nums band"><div><b>13</b><span>ботов работают на наших сервисах</span></div><div><b>469 000+</b><span>человек в их базах</span></div><div><b>18 600+</b><span>оплат с ноября 2025 года</span></div></div></div></div>
+<label class="cap"><input type="checkbox" value="Ч3"><b>Ч3. Цифры на розовой полосе</b><span>акцентом</span></label>
+</article><article class="item wide">
+<div class="pv" style="--bg:#ffffff;--ink:#101010;--sub:#6b6b6b;--card:#f6f5f2;--line:#e8e7e3;--accent:#f562d8;--soft:#fde6f7;--btn:#101010;--btn-ink:#ffffff"><div class="in"><div class="ch4"><div><b>18 600+</b><p>оплат с ноября 2025 года прошли через наши сервисы</p></div><img class="ph" src="../../src/site/img/renew.jpg" alt="" loading="lazy"></div></div></div>
+<label class="cap"><input type="checkbox" value="Ч4"><b>Ч4. Одна большая цифра и фото</b><span>с человеком</span></label>
+</article></div><h2 class="sec" id="К1">Карточки решений</h2><div class="stack"><article class="item wide">
+<div class="pv" style="--bg:#ffffff;--ink:#101010;--sub:#6b6b6b;--card:#f6f5f2;--line:#e8e7e3;--accent:#f562d8;--soft:#fde6f7;--btn:#101010;--btn-ink:#ffffff"><div class="in"><div class="k1"><div class="card"><img class="ph" src="../../src/site/img/renew.jpg" alt="" loading="lazy"><div><h3>Подписка с продлением</h3><p>Напоминает продлить, а кто не продлил, удаляет</p></div></div><div class="card"><img class="ph" src="../../src/site/img/guide.jpg" alt="" loading="lazy"><div><h3>Гайд по кодовому слову</h3><p>По кодовому слову бот сразу присылает гайд</p></div></div><div class="card"><img class="ph" src="../../src/site/img/answers.jpg" alt="" loading="lazy"><div><h3>Ответы на вопросы о курсе</h3><p>Отвечает на вопросы о курсе за минуту, даже ночью</p></div></div></div></div></div>
+<label class="cap"><input type="checkbox" value="К1"><b>К1. Три карточки с фото сверху</b><span>как у Skool</span></label>
+</article><article class="item wide">
+<div class="pv" style="--bg:#ffffff;--ink:#101010;--sub:#6b6b6b;--card:#f6f5f2;--line:#e8e7e3;--accent:#f562d8;--soft:#fde6f7;--btn:#101010;--btn-ink:#ffffff"><div class="in"><div class="k2"><div class="rowcard"><img class="ph" src="../../src/site/img/renew.jpg" alt="" loading="lazy"><div><h3>Подписка с продлением</h3><p>Напоминает продлить, а кто не продлил, удаляет</p></div></div><div class="rowcard"><img class="ph" src="../../src/site/img/guide.jpg" alt="" loading="lazy"><div><h3>Гайд по кодовому слову</h3><p>По кодовому слову бот сразу присылает гайд</p></div></div><div class="rowcard"><img class="ph" src="../../src/site/img/answers.jpg" alt="" loading="lazy"><div><h3>Ответы на вопросы о курсе</h3><p>Отвечает на вопросы о курсе за минуту, даже ночью</p></div></div><div class="rowcard"><img class="ph" src="../../src/site/img/access.jpg" alt="" loading="lazy"><div><h3>Доступ после оплаты</h3><p>Оплата сразу открывает доступ в канал или на курс</p></div></div></div></div></div>
+<label class="cap"><input type="checkbox" value="К2"><b>К2. Список строк с фото слева</b><span>спокойно и плотно</span></label>
+</article><article class="item wide">
+<div class="pv" style="--bg:#ffffff;--ink:#101010;--sub:#6b6b6b;--card:#f6f5f2;--line:#e8e7e3;--accent:#f562d8;--soft:#fde6f7;--btn:#101010;--btn-ink:#ffffff"><div class="in"><div class="k3"><div class="card big"><img class="ph" src="../../src/site/img/renew.jpg" alt="" loading="lazy"><div><h3>Подписка с продлением</h3><p>Напоминает продлить, а кто не продлил, удаляет</p></div></div><div class="card"><img class="ph" src="../../src/site/img/guide.jpg" alt="" loading="lazy"><div><h3>Гайд по кодовому слову</h3><p>По кодовому слову бот сразу присылает гайд</p></div></div><div class="card"><img class="ph" src="../../src/site/img/answers.jpg" alt="" loading="lazy"><div><h3>Ответы на вопросы о курсе</h3><p>Отвечает на вопросы о курсе за минуту, даже ночью</p></div></div></div></div></div>
+<label class="cap"><input type="checkbox" value="К3"><b>К3. Одна большая и две маленькие</b><span>главное решение крупно</span></label>
+</article><article class="item wide">
+<div class="pv" style="--bg:#ffffff;--ink:#101010;--sub:#6b6b6b;--card:#f6f5f2;--line:#e8e7e3;--accent:#f562d8;--soft:#fde6f7;--btn:#101010;--btn-ink:#ffffff"><div class="in"><div class="k4"><div class="card"><img class="ph" src="../../src/site/img/renew.jpg" alt="" loading="lazy"><div><h3>Подписка с продлением</h3><p>Напоминает продлить, а кто не продлил, удаляет</p></div></div><div class="card"><img class="ph" src="../../src/site/img/guide.jpg" alt="" loading="lazy"><div><h3>Гайд по кодовому слову</h3><p>По кодовому слову бот сразу присылает гайд</p></div></div><div class="card"><img class="ph" src="../../src/site/img/answers.jpg" alt="" loading="lazy"><div><h3>Ответы на вопросы о курсе</h3><p>Отвечает на вопросы о курсе за минуту, даже ночью</p></div></div><div class="card"><img class="ph" src="../../src/site/img/access.jpg" alt="" loading="lazy"><div><h3>Доступ после оплаты</h3><p>Оплата сразу открывает доступ в канал или на курс</p></div></div><div class="card"><img class="ph" src="../../src/site/img/report.jpg" alt="" loading="lazy"><div><h3>Сводка каждое утро</h3><p>Цифры за вчера приходят в 9:00 сами</p></div></div></div></div></div>
+<label class="cap"><input type="checkbox" value="К4"><b>К4. Лента карточек</b><span>листается вбок, как подборки</span></label>
+</article></div><h2 class="sec" id="Ш1">Как это работает</h2><div class="stack"><article class="item wide">
+<div class="pv" style="--bg:#ffffff;--ink:#101010;--sub:#6b6b6b;--card:#f6f5f2;--line:#e8e7e3;--accent:#f562d8;--soft:#fde6f7;--btn:#101010;--btn-ink:#ffffff"><div class="in"><div class="s1"><div><b>1</b><h3>Пишете одно сообщение</h3><p>«Подними цену клуба до 2 990 ₽ с 1 декабря»</p></div><div><b>2</b><h3>AI-сотрудник показывает, что поменяет</h3><p>Бот, кнопку оплаты, страницу тарифов и рассылку</p></div><div><b>3</b><h3>Нажимаете «Принять»</h3><p>Автотест проходит тестовую оплату, и правка выходит везде</p></div></div></div></div>
+<label class="cap"><input type="checkbox" value="Ш1"><b>Ш1. Три шага в ряд</b><span>с большими номерами</span></label>
+</article><article class="item wide">
+<div class="pv" style="--bg:#ffffff;--ink:#101010;--sub:#6b6b6b;--card:#f6f5f2;--line:#e8e7e3;--accent:#f562d8;--soft:#fde6f7;--btn:#101010;--btn-ink:#ffffff"><div class="in"><div class="s2"><p class="me">Подними цену клуба до 2&nbsp;990&nbsp;₽ с&nbsp;1&nbsp;декабря, кто уже внутри, тем оставь 1&nbsp;990&nbsp;₽</p><p class="ai">Поменяю в пяти местах: бот, кнопка оплаты, страница тарифов, напоминания и рассылка с анонсом. У 212 участников цена останется прежней.</p><div class="acts"><a class="btn">Принять</a><a class="btn ghost">Показать рассылку</a><a class="btn ghost">Верни как было</a></div></div></div></div>
+<label class="cap"><input type="checkbox" value="Ш2"><b>Ш2. Переписка с AI-сотрудником</b><span>как в Telegram</span></label>
+</article><article class="item wide">
+<div class="pv" style="--bg:#ffffff;--ink:#101010;--sub:#6b6b6b;--card:#f6f5f2;--line:#e8e7e3;--accent:#f562d8;--soft:#fde6f7;--btn:#101010;--btn-ink:#ffffff"><div class="in"><div class="s3"><div><div><b>1</b><h3>Пишете одно сообщение</h3><p>«Подними цену клуба до 2 990 ₽ с 1 декабря»</p></div><div><b>2</b><h3>AI-сотрудник показывает, что поменяет</h3><p>Бот, кнопку оплаты, страницу тарифов и рассылку</p></div><div><b>3</b><h3>Нажимаете «Принять»</h3><p>Автотест проходит тестовую оплату, и правка выходит везде</p></div></div><img class="ph" src="../../src/site/img/launch.jpg" alt="" loading="lazy"></div></div></div>
+<label class="cap"><input type="checkbox" value="Ш3"><b>Ш3. Шаги списком и фото</b><span>текст слева, человек справа</span></label>
+</article></div><h2 class="sec" id="А1">Акция и цены</h2><div class="stack"><article class="item wide">
+<div class="pv" style="--bg:#ffffff;--ink:#101010;--sub:#6b6b6b;--card:#f6f5f2;--line:#e8e7e3;--accent:#f562d8;--soft:#fde6f7;--btn:#101010;--btn-ink:#ffffff"><div class="in"><div class="promo"><b>Бесплатно, пока в базе меньше 100 человек</b><a class="btn">Начать бесплатно</a></div></div></div>
+<label class="cap"><input type="checkbox" value="А1"><b>А1. Акция на розовой полосе</b><span>выбранная</span></label>
+</article><article class="item wide">
+<div class="pv" style="--bg:#ffffff;--ink:#101010;--sub:#6b6b6b;--card:#f6f5f2;--line:#e8e7e3;--accent:#f562d8;--soft:#fde6f7;--btn:#101010;--btn-ink:#ffffff"><div class="in"><div class="promo dark"><b>Бесплатно, пока в базе меньше 100 человек</b><a class="btn pink">Начать бесплатно</a></div></div></div>
+<label class="cap"><input type="checkbox" value="А2"><b>А2. Акция на чёрном</b><span>контрастно</span></label>
+</article><article class="item wide">
+<div class="pv" style="--bg:#ffffff;--ink:#101010;--sub:#6b6b6b;--card:#f6f5f2;--line:#e8e7e3;--accent:#f562d8;--soft:#fde6f7;--btn:#101010;--btn-ink:#ffffff"><div class="in"><div class="plans"><div class="plan"><h3>Бесплатно</h3><p class="price">$0 <span>без срока</span></p><ul><li>1 проект до 100 человек в базе</li><li>3 млн токенов на старт</li><li>подпись thebotshub в сообщениях</li></ul><a class="btn">Начать бесплатно</a></div><div class="plan"><h3>Один проект</h3><p class="price">$20 <span>в месяц</span></p><ul><li>людей без лимита</li><li>5 млн токенов в месяц</li><li>оператор в рабочем чате</li><li>без нашей подписи</li></ul><a class="btn">Выбрать в Telegram</a></div><div class="plan main"><h3>Три проекта</h3><p class="price">$50 <span>в месяц</span></p><ul><li>людей без лимита</li><li>15 млн токенов в месяц</li><li>оператор в рабочем чате</li><li>без нашей подписи</li></ul><a class="btn">Выбрать в Telegram</a></div><div class="plan"><h3>Десять проектов</h3><p class="price">$100 <span>в месяц</span></p><ul><li>людей без лимита</li><li>30 млн токенов в месяц</li><li>оператор в рабочем чате</li><li>без нашей подписи</li></ul><a class="btn">Выбрать в Telegram</a></div></div></div></div>
+<label class="cap"><input type="checkbox" value="А3"><b>А3. Тарифы колонками</b><span>все четыре сразу</span></label>
+</article></div><h2 class="sec" id="В1">Вопросы</h2><div class="stack"><article class="item wide">
+<div class="pv" style="--bg:#ffffff;--ink:#101010;--sub:#6b6b6b;--card:#f6f5f2;--line:#e8e7e3;--accent:#f562d8;--soft:#fde6f7;--btn:#101010;--btn-ink:#ffffff"><div class="in"><div class="faq1"><details open><summary>Нужно ли разбираться в технике?</summary><p>Нет. Проект собирает AI Technical Director, а правки вы пишете сами одним сообщением.</p></details><details><summary>Сколько стоит?</summary><p>Бесплатно, пока в базе меньше 100 человек. Дальше от $20 в месяц.</p></details><details><summary>Что если правка что-то сломала?</summary><p>Пишете «верни как было», и проект возвращается целиком.</p></details><details><summary>Где это работает?</summary><p>Сейчас в Telegram с кассой lava.top. Следом Instagram, email и Stripe.</p></details></div></div></div>
+<label class="cap"><input type="checkbox" value="В1"><b>В1. Вопросы раскрывашками</b><span>одна колонка</span></label>
+</article><article class="item wide">
+<div class="pv" style="--bg:#ffffff;--ink:#101010;--sub:#6b6b6b;--card:#f6f5f2;--line:#e8e7e3;--accent:#f562d8;--soft:#fde6f7;--btn:#101010;--btn-ink:#ffffff"><div class="in"><div class="faq2"><div><h3>Нужно ли разбираться в технике?</h3><p>Нет. Проект собирает AI Technical Director, а правки вы пишете сами одним сообщением.</p></div><div><h3>Сколько стоит?</h3><p>Бесплатно, пока в базе меньше 100 человек. Дальше от $20 в месяц.</p></div><div><h3>Что если правка что-то сломала?</h3><p>Пишете «верни как было», и проект возвращается целиком.</p></div><div><h3>Где это работает?</h3><p>Сейчас в Telegram с кассой lava.top. Следом Instagram, email и Stripe.</p></div></div></div></div>
+<label class="cap"><input type="checkbox" value="В2"><b>В2. Вопросы в две колонки</b><span>всё видно сразу</span></label>
+</article></div></main>
+<div class="bar">Выбрано: <b id="sel">пока ничего</b><button type="button" id="copy">Скопировать коды</button></div>
+<script>
+const boxes = [...document.querySelectorAll('.cap input')], out = document.getElementById('sel');
+const KEY = 'variants-chosen';
+function load() { try { return JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) { return []; } }
+function save(v) { try { localStorage.setItem(KEY, JSON.stringify(v)); } catch (e) {} }
+function show() { const v = boxes.filter(b => b.checked).map(b => b.value); out.textContent = v.length ? v.join(', ') : 'пока ничего'; save(v); }
+const chosen = load();
+boxes.forEach(b => { b.checked = chosen.includes(b.value); b.addEventListener('change', show); });
+show();
+document.getElementById('copy').addEventListener('click', () => {
+  const text = 'Вариации: ' + out.textContent, btn = document.getElementById('copy');
+  const done = () => { btn.textContent = 'Скопировано'; };
+  if (navigator.clipboard) navigator.clipboard.writeText(text).then(done, () => fallback(text, done)); else fallback(text, done);
+});
+function fallback(text, done) {
+  const ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select();
+  try { document.execCommand('copy'); done(); } catch (e) {} ta.remove();
+}
+</script>
+</body></html>

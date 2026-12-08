@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ru" data-pal="gum"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Блок Б2. Три шага</title><meta name="robots" content="noindex">
+<link rel="stylesheet" href="../../../src/site/tokens.css"><style>*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 var(--text)/1.5 var(--font); font-variant-numeric: lining-nums;
+  -webkit-font-smoothing: antialiased; --accent-text: var(--accent-ink, var(--accent)); }
+img { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+h2, h3, p, ul, ol, figure, dl { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+.blk { padding-block: var(--section); }
+.wrap { width: min(var(--wrap), 100% - var(--gutter) * 2); margin-inline: auto; }
+.grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 112px); }
+.h2 { font-size: clamp(36px, 5.4vw, 88px); font-weight: 400; line-height: .98; letter-spacing: -0.035em; }
+.h3 { font-size: clamp(20px, 1.7vw, 28px); font-weight: 500; line-height: 1.15; letter-spacing: -0.015em; }
+.lede { max-width: 32em; margin-top: clamp(18px, 2vw, 28px); font-size: clamp(18px, 1.6vw, 26px); line-height: 1.35; letter-spacing: -0.01em; color: var(--sub); }
+.sub { color: var(--sub); }
+.head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 32px; }
+.head .more { padding-bottom: .4em; text-decoration: underline; text-underline-offset: 4px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: .6em; min-height: 56px; padding: 0 1.5em; font-size: 17px;
+  font-weight: 600; color: var(--on-btn, #fff); background: var(--btn, var(--ink)); border-radius: var(--r-btn); white-space: nowrap; }
+.btn.sm { min-height: 36px; padding: 0 14px; font-size: 14px; }
+.btn.ghost { color: var(--ink); background: none; box-shadow: inset 0 0 0 1.5px var(--ink); }
+.card { background: var(--card); border-radius: var(--r-card); --accent-text: var(--accent-ink, var(--accent)); }
+.tag { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; font-size: 15px; background: var(--bg); border: 1px solid var(--line); border-radius: 999px; --accent-text: var(--accent-ink, var(--accent)); }
+.mk { background: linear-gradient(transparent 62%, var(--accent) 62%, var(--accent) 92%, transparent 92%); -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.u { text-decoration: underline; text-decoration-thickness: .06em; text-underline-offset: .12em; }
+.pearl-bg { background: radial-gradient(50% 60% at 85% 80%, rgb(255 200 235 / .8) 0%, transparent 70%), linear-gradient(115deg, #fbf3ff 0%, #e7f0ff 28%, #fff4e6 52%, #ffe6f4 76%, #eef9ff 100%); }
+.icon { flex: none; }
+.lg { flex: none; display: block; background: var(--surface, #fff); border-radius: 24%; box-shadow: 0 0 0 1px rgb(0 0 0 / .07); --accent-text: var(--accent-ink, var(--accent)); }
+.ava { display: grid; place-items: center; flex: none; width: 44px; height: 44px; font-size: 18px; font-weight: 600; color: var(--on-dark, #fff);
+  background: var(--dark, var(--ink)); border-radius: 50%; --accent-text: var(--accent); }
+.nw { white-space: nowrap; }
+.chat { display: grid; gap: 12px; }
+.msg { justify-self: start; max-width: 88%; padding: 12px 16px; font-size: 16px; line-height: 1.45; border-radius: 18px; }
+.msg.me { justify-self: end; background: var(--accent); border-bottom-right-radius: 6px; --bg: var(--a-bg, #fff); --card: var(--a-card, #f6f5f2); --ink: var(--a-ink, #101010); --sub: var(--a-sub, #6b6b6b); --line: var(--a-line, #e8e7e3); --chip-line: var(--a-chip, #d9d8d3); --surface: var(--a-surface, #fff); --accent-soft: var(--a-soft, #ffe3e4); --btn: var(--a-btn, var(--a-ink, #101010)); --on-btn: var(--a-on-btn, #fff); --accent-ink: var(--a-text, var(--accent)); --accent-text: var(--accent-ink); color: var(--a-color, currentColor); }
+.msg.ai { background: var(--bg); border-bottom-left-radius: 6px; --accent-text: var(--accent-ink, var(--accent)); }
+.msg b { display: block; margin-bottom: 4px; font-size: 13px; font-weight: 600; }
+.msg .acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.sys { justify-self: center; font-size: 13px; color: var(--sub); }
+@media (max-width: 860px) { .grid { grid-template-columns: minmax(0, 1fr); } .msg { max-width: 94%; font-size: 15px; } }
+.b2 .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(24px, 3vw, 48px); margin-top: clamp(40px, 5vw, 80px); }
+.b2 li { padding-top: 20px; border-top: 1.5px solid var(--ink); }
+.b2 .n { display: block; margin-bottom: clamp(16px, 2vw, 32px); font-size: clamp(80px, 10vw, 168px); line-height: .8; letter-spacing: -0.05em; }
+.b2 li p { margin-top: 10px; }
+@media (max-width: 860px) { .b2 .steps { grid-template-columns: minmax(0, 1fr); gap: 28px; } .b2 .n { font-size: 72px; } }</style><style>:root[data-pal="gum"] { --bg: #ffffff; --card: #fff3fb; --ink: #000000; --sub: #545454; --line: #f3dcec; --chip-line: #e6c7dc; --accent: #ff90e8; --accent-soft: #ffc900; --on-accent: #000000; --accent-ink: #c4008c; --accent-text: var(--accent-ink); --a-bg: #ffffff; --a-card: #fff3fb; --a-ink: #000000; --a-sub: #545454; --a-line: #f3dcec; --a-chip: #e6c7dc; --a-surface: #ffffff; --a-soft: #ffc900; --a-color: #000000; --a-text: #c4008c; }
+:root[data-pal="gum"] .gv.bg-coral h1 em { text-decoration: underline; text-decoration-thickness: .06em; text-underline-offset: .12em; }
+:root[data-pal="gum"] .gv:not(.bg-ink):not(.bg-coral) h1 em { color: inherit; text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: .5em; text-underline-offset: -.36em; text-decoration-skip-ink: none; }</style><script>(() => { if (parent === window) return;
+  const send = () => parent.postMessage({ blockH: Math.ceil(document.body.getBoundingClientRect().height) }, '*');
+  addEventListener('DOMContentLoaded', () => { send(); if (window.ResizeObserver) new ResizeObserver(send).observe(document.body); });
+  addEventListener('load', send); })();</script></head>
+<body>
+<div class="page"><section class="blk b2"><div class="wrap"><h2 class="h2">Как это работает</h2><ol class="steps"><li><span class="n">1</span><h3 class="h3">Пишете задачу</h3><p class="sub">Текстом или голосом, как ассистенту: «подними цену клуба до 2 990 ₽ с 1 декабря».</p></li><li><span class="n">2</span><h3 class="h3">Смотрите список</h3><p class="sub">AI Technical Director показывает, что поменяет и где: бот, тарифы, напоминания, ответы и рассылку.</p></li><li><span class="n">3</span><h3 class="h3">Нажимаете «Принять»</h3><p class="sub">Автотест проходит тестовую оплату, и правка выходит к людям сразу во всех местах.</p></li></ol></div></section></div>
+</body></html>

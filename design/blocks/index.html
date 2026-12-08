@@ -1,0 +1,506 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Блоки сайта</title><meta name="robots" content="noindex"><style>
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: #f4f4f2; color: #111; font: 400 15px/1.45 system-ui, -apple-system, "Segoe UI", Arial, sans-serif; }
+a { color: inherit; }
+h1, p { margin: 0; }
+.wrap { width: min(1600px, 100% - 2 * clamp(12px, 3vw, 48px)); margin-inline: auto; }
+.top { padding-block: 32px 18px; }
+.top h1 { font-size: 30px; line-height: 1.1; }
+.top p { margin-top: 8px; max-width: 920px; color: #555; }
+.tools { position: sticky; top: 0; z-index: 5; padding-block: 10px; background: #f4f4f2; border-bottom: 1px solid #dedcd6; }
+.tools .wrap { display: flex; flex-wrap: wrap; gap: 6px; }
+.tools button { padding: 7px 12px; font: inherit; font-weight: 600; color: #111; background: #fff; border: 1px solid #d9d8d3;
+  border-radius: 6px; cursor: pointer; }
+.tools button.on { color: #fff; background: #111; border-color: #111; }
+.grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px 20px; margin-top: 26px; }
+.item { display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: 0; min-width: 0; }
+.cap { display: flex; flex-wrap: wrap; align-items: center; align-content: start; gap: 2px 10px; margin-bottom: 10px; cursor: pointer; }
+.cap input { width: 18px; height: 18px; margin: 0; }
+.cap span { color: #666; }
+.screen { position: relative; overflow: hidden; background: #fff; border: 1px solid #d9d8d3; border-radius: 8px; }
+.screen iframe { position: absolute; top: 0; left: 0; border: 0; transform-origin: 0 0; }
+.item:has(input:checked) .screen { outline: 3px solid #111; outline-offset: 3px; }
+.open { justify-self: start; margin-top: 8px; color: #555; }
+.grp { grid-column: 1 / -1; margin: 16px 0 -16px; font-size: 22px; line-height: 1.2; }
+.tools .sep { width: 1px; margin: 4px 6px; background: #d9d8d3; }
+.tools .lbl { flex: none; align-self: center; margin-right: 2px; font-size: 14px; color: #555; }
+.tools .oleg, .tools .who, .tools .osty { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.tools .oleg { margin-top: 6px; }
+.tools .who { gap: 4px; }
+.tools .who button { padding: 2px; line-height: 0; border-radius: 50%; }
+.tools .who img { width: 32px; height: 32px; object-fit: cover; object-position: 50% 0; background: #ececea; border-radius: 50%; }
+.tools .who button.on { outline: 2px solid #111; outline-offset: 1px; }
+.tools button:disabled { color: #b5b5b0; cursor: default; }
+.tools .oleg input { width: 170px; padding: 7px 10px; font: inherit; color: #111; background: #fff; border: 1px solid #d9d8d3;
+  border-radius: 8px; }
+.tools .pals { margin-top: 6px; }
+.tools .sw { display: inline-flex; margin-right: 8px; vertical-align: -2px; border: 1px solid #d9d8d3; border-radius: 3px; overflow: hidden; }
+.tools .sw b { width: 8px; height: 14px; }
+.tools .palnote { margin-top: 8px; font-size: 14px; color: #555; }
+/* на телефоне кнопки в одну строку с прокруткой вбок, иначе панель закрывает треть экрана */
+@media (max-width: 700px) {
+  .tools .wrap { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .tools button, .tools input, .tools .who, .tools .osty { flex: none; }
+  .tools .oleg, .tools .who, .tools .osty { flex-wrap: nowrap; }
+  .tools .oleg { overflow-x: auto; scrollbar-width: none; }
+}
+.bar { position: sticky; bottom: 0; z-index: 5; display: flex; align-items: center; gap: 12px; margin-top: 36px;
+  padding: 12px clamp(12px, 3vw, 48px); background: #111; color: #fff; }
+.bar button { padding: 8px 14px; font: inherit; font-weight: 600; border: 0; border-radius: 6px; background: #fff; cursor: pointer; }
+/* телефоны рядом: это доска сравнения вариантов, а не плитки на сайте */
+@media (min-width: 700px) { .grid[data-dev="phone"] { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1100px) { .grid[data-dev="phone"] { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+</style></head>
+<body>
+<header class="top wrap"><h1>Блоки сайта</h1>
+<p>Первым выбранный экран: Г75 «Зачёркнутое» на перламутре, без объектов. Ниже 75 вариантов блоков, которые идут после него, по порядку главной из концепции: как это работает, что можно создать, без ограничений, мини-приложение и свой бот, виджеты в Telegram, оплата и гарантия, оператор, цифры, кейсы авторов, сравнение, каналы и подключения, интеграции, одна система, авторам, цены, вопросы, финал и подвал, а в конце ещё три о том, что отличает продукт. Блоки с Б41 добавлены следом: мини-приложение и свой бот, кейсы авторов с их соцсетями и интеграции с логотипами сервисов. Вечером того же дня ещё: платформы СНГ, где есть API или MCP, виджеты в Telegram, решения без ограничений, оператор на подхвате, три способа платить и все сервисы одной системой с управлением из чата. Имена авторов стоят для выбора, на сайт они пойдут только с согласия авторов. Стиль выбранного экрана, тексты из концепции, цифры живые. Рамка показывает блок целиком. Понравившиеся отмечаются галочкой, коды копируются кнопкой внизу.</p><p><a href="../first/index.html">Первые экраны</a></p></header>
+<div class="tools"><div class="wrap"><button type="button" data-dev="phone">Телефон 390×844</button><button type="button" data-dev="laptop">Ноутбук 1440×900</button><button type="button" data-dev="desktop">Монитор 1920×1080</button></div></div>
+<main class="wrap"><div class="grid" data-dev="laptop"><h2 class="grp">Выбранный первый экран</h2><article class="item">
+<label class="cap"><input type="checkbox" value="Г75"><b>Г75. Зачёркнутое на перламутре</b><span>выбран 23 ноября, без объектов</span></label>
+<div class="screen"><iframe src="g75/index.html" data-src="g75/index.html" title="Г75"></iframe></div>
+<a class="open" href="g75/index.html" target="_blank">Открыть отдельно</a>
+</article><h2 class="grp">Как это работает</h2><article class="item">
+<label class="cap"><input type="checkbox" value="Б1"><b>Б1. Рабочий чат</b><span>слева мысль, справа переписка: просьба, список правок, «Принять», готово</span></label>
+<div class="screen"><iframe src="b1/index.html" data-src="b1/index.html" title="Б1"></iframe></div>
+<a class="open" href="b1/index.html" target="_blank">Открыть отдельно</a>
+</article><article class="item">
+<label class="cap"><input type="checkbox" value="Б2"><b>Б2. Три шага</b><span>крупные цифры 1, 2, 3 и по фразе под каждой</span></label>
+<div class="screen"><iframe src="b2/index.html" data-src="b2/index.html" title="Б2"></iframe></div>
+<a class="open" href="b2/index.html" target="_blank">Открыть отдельно</a>
+</article><article class="item">
+<label class="cap"><input type="checkbox" value="Б3"><b>Б3. Пять мест</b><span>просьба розовым облаком, под ней пять мест, куда расходится правка</span></label>
+<div class="screen"><iframe src="b3/index.html" data-src="b3/index.html" title="Б3"></iframe></div>
+<a class="open" href="b3/index.html" target="_blank">Открыть отдельно</a>
+</article><article class="item">
+<label class="cap"><input type="checkbox" value="Б4"><b>Б4. Путь правки</b><span>мысль слева, справа пять шагов по линии: от сообщения до правки у людей</span></label>
+<div class="screen"><iframe src="b4/index.html" data-src="b4/index.html" title="Б4"></iframe></div>
+<a class="open" href="b4/index.html" target="_blank">Открыть отдельно</a>
+</article><h2 class="grp">Что можно создать</h2><article class="item">
+<label class="cap"><input type="checkbox" value="Б5"><b>Б5. Решения с фото</b><span>восемь карточек каталога с фото и последняя «своё решение»</span></label>
+<div class="screen"><iframe src="b5/index.html" data-src="b5/index.html" title="Б5"></iframe></div>
+<a class="open" href="b5/index.html" target="_blank">Открыть отдельно</a>
+</article><article class="item">
+<label class="cap"><input type="checkbox" value="Б6"><b>Б6. Что можно написать</b><span>промпты авторов и что по каждому меняется, строками, из концепции</span></label>
+<div class="screen"><iframe src="b6/index.html" data-src="b6/index.html" title="Б6"></iframe></div>
+<a class="open" href="b6/index.html" target="_blank">Открыть отдельно</a>
+</article><article class="item">
+<label class="cap"><input type="checkbox" value="Б7"><b>Б7. Плитки</b><span>сетка разного размера: большая плитка подписки с сообщением бота, сводка в 9:00 на чёрном</span></label>
+<div class="screen"><iframe src="b7/index.html" data-src="b7/index.html" title="Б7"></iframe></div>
+<a class="open" href="b7/index.html" target="_blank">Открыть отдельно</a>
+</article><article class="item">
+<label class="cap"><input type="checkbox" value="Б8"><b>Б8. Путь подписчика</b><span>шесть шагов от кодового слова до продления, всё это собирается и правится</span></label>
+<div class="screen"><iframe src="b8/index.html" data-src="b8/index.html" title="Б8"></iframe></div>
+<a class="open" href="b8/index.html" target="_blank">Открыть отдельно</a>
+</article><h2 class="grp">Без ограничений</h2><article class="item">
+<label class="cap"><input type="checkbox" value="Б63"><b>Б63. Ограничений нет</b><span>шесть сложных решений карточками: что это и из каких частей собрано</span></label>
+<div class="screen"><iframe src="b63/index.html" data-src="b63/index.html" title="Б63"></iframe></div>
+<a class="open" href="b63/index.html" target="_blank">Открыть отдельно</a>
+</article><article class="item">
+<label class="cap"><input type="checkbox" value="Б64"><b>Б64. Сложное одним сообщением</b><span>слева мысль, справа переписка: просьба собрать марафон, план из восьми частей, «Принять», проверка тестовым участником</span></label>
+<div class="screen"><iframe src="b64/index.html" data-src="b64/index.html" title="Б64"></iframe></div>
+<a class="open" href="b64/index.html" target="_blank">Открыть отдельно</a>
+</article><h2 class="grp">Поможем выбрать</h2><article class="item">
+<label class="cap"><input type="checkbox" value="Б72"><b>Б72. Подскажем, с чего начать</b><span>слева мысль и что подскажем, справа переписка: автор описал проект, AI предлагает кассу, связки и готовое решение, кнопки «Взять готовое» и «Собрать своё»</span></label>
+<div class="screen"><iframe src="b72/index.html" data-src="b72/index.html" title="Б72"></iframe></div>
+<a class="open" href="b72/index.html" target="_blank">Открыть отдельно</a>
+</article><article class="item">
+<label class="cap"><input type="checkbox" value="Б73"><b>Б73. Готовое или своё</b><span>сверху три строки помощи, ниже две половины: готовые решения каталога на перламутре и своё под задачу на чёрном</span></label>
+<div class="screen"><iframe src="b73/index.html" data-src="b73/index.html" title="Б73"></iframe></div>
+<a class="open" href="b73/index.html" target="_blank">Открыть отдельно</a>
+</article><h2 class="grp">Мини-приложение и свой бот</h2><article class="item">
+<label class="cap"><input type="checkbox" value="Б41"><b>Б41. Мини-приложение в Telegram</b><span>слева что это и что внутри, справа телефон: клуб с тарифами и кнопкой оплаты</span></label>
+<div class="screen"><iframe src="b41/index.html" data-src="b41/index.html" title="Б41"></iframe></div>
+<a class="open" href="b41/index.html" target="_blank">Открыть отдельно</a>
+</article><article class="item">
+<label class="cap"><input type="checkbox" value="Б42"><b>Б42. Экраны мини-приложения</b><span>пять экранов кусочками интерфейса: тарифы, уроки, эфир, мой доступ, гайды; шестая плитка «свой экран»</span></label>
+<div class="screen"><iframe src="b42/index.html" data-src="b42/index.html" title="Б42"></iframe></div>
+<a class="open" href="b42/index.html" target="_blank">Открыть отдельно</a>
+</article><article class="item">
+<label class="cap"><input type="checkbox" value="Б43"><b>Б43. Бот и приложение из одной карточки</b><span>в боте разговор, в приложении экраны, в центре карточка проекта с правкой цены</span></label>
+<div class="screen"><iframe src="b43/index.html" data-src="b43/index.html" title="Б43"></iframe></div>
+<a class="open" href="b43/index.html" target="_blank">Открыть отдельно</a>
+</article><article class="item">
+<label class="cap"><input type="checkbox" value="Б44"><b>Б44. Свой бот на ваше имя</b><span>карточка бота в Telegram: имя, описание, кнопка «Открыть», команды; рядом что в нём ваше</span></label>
+<div class="screen"><iframe src="b44/index.html" data-src="b44/index.html" title="Б44"></iframe></div>
+<a class="open" href="b44/index.html" target="_blank">Открыть отдельно</a>
+</article><article class="item">
+<label class="cap"><input type="checkbox" value="Б45"><b>Б45. Из чего собран бот</b><span>телефон с перепиской бота, на ней цифры от 1 до 5, рядом что это и что правится сообщением</span></label>
+<div class="screen"><iframe src="b45/index.html" data-src="b45/index.html" title="Б45"></iframe></div>
+<a class="open" href="b45/index.html" target="_blank">Открыть отдельно</a>
+</article><article class="item">
+<label class="cap"><input type="checkbox" value="Б46"><b>Б46. Где живёт бот</b><span>мессенджеры с логотипами и готовностью: Telegram сейчас крупно, дальше Instagram, почта, WhatsApp, веб-чат, MAX, ВКонтакте</span></label>
+<div class="screen"><iframe src="b46/index.html" data-src="b46/index.html" title="Б46"></iframe></div>
+<a class="open" href="b46/index.html" target="_blank">Открыть отдельно</a>
+</article><article class="item">
+<label class="cap"><input type="checkbox" value="Б47"><b>Б47. Свой, а не шаблон</b><span>слева бот из конструктора зачёркнутыми строками, справа ваш бот на чёрном</span></label>
+<div class="screen"><iframe src="b47/index.html" data-src="b47/index.html" title="Б47"></iframe></div>
+<a class="open" href="b47/index.html" target="_blank">Открыть отдельно</a>
+</article><h2 class="grp">Виджеты в Telegram</h2><article class="item">
+<label class="cap"><input type="checkbox" value="Б61"><b>Б61. Виджет в переписке</b><span>слева что это, справа телефон: в чате с ботом виджет с тарифами и кнопкой оплаты, после него доступ открыт</span></label>
+<div class="screen"><iframe src="b61/index.html" data-src="b61/index.html" title="Б61"></iframe></div>
+<a class="open" href="b61/index.html" target="_blank">Открыть отдельно</a>
+</article><article class="item">
+<label class="cap"><input type="checkbox" value="Б62"><b>Б62. Какие бывают виджеты</b><span>четыре карточки с виджетами: касса, отсчёт до эфира, прогресс курса, опрос</span></label>
+<div class="screen"><iframe src="b62/index.html" data-src="b62/index.html" title="Б62"></iframe></div>
+<a class="open" href="b62/index.html" target="_blank">Открыть отдельно</a>
+</article><h2 class="grp">Оплата и гарантия</h2><article class="item">
+<label class="cap"><input type="checkbox" value="Б9"><b>Б9. Круг оплаты</b><span>оплата, доступ, напоминание, продление по кругу, в центре сверка каждые 15 минут</span></label>
+<div class="screen"><iframe src="b9/index.html" data-src="b9/index.html" title="Б9"></iframe></div>
+<a class="open" href="b9/index.html" target="_blank">Открыть отдельно</a>
+</article><article class="item">
+<label class="cap"><input type="checkbox" value="Б10"><b>Б10. Гарантия на перламутре</b><span>гарантия крупно на градиенте первого экрана</span></label>
+<div class="screen"><iframe src="b10/index.html" data-src="b10/index.html" title="Б10"></iframe></div>
+<a class="open" href="b10/index.html" target="_blank">Открыть отдельно</a>
+</article><article class="item">
+<label class="cap"><input type="checkbox" value="Б11"><b>Б11. Лента оплат</b><span>слева «Деньги не теряются», справа лента событий: оплата, продление, удаление, сверка</span></label>
+<div class="screen"><iframe src="b11/index.html" data-src="b11/index.html" title="Б11"></iframe></div>
+<a class="open" href="b11/index.html" target="_blank">Открыть отдельно</a>
+</article><article class="item">
+<label class="cap"><input type="checkbox" value="Б12"><b>Б12. Строки доверия</b><span>три короткие гарантии в ряд: деньги, база, процент</span></label>
+<div class="screen"><iframe src="b12/index.html" data-src="b12/index.html" title="Б12"></iframe></div>
+<a class="open" href="b12/index.html" target="_blank">Открыть отдельно</a>
+</article><h2 class="grp">Оператор</h2><article class="item">
+<label class="cap"><input type="checkbox" value="Б65"><b>Б65. Оператор в рабочем чате</b><span>слева мысль, справа переписка: AI зовёт оператора, тот собирает процесс в GetCourse, тестовая оплата прошла</span></label>
+<div class="screen"><iframe src="b65/index.html" data-src="b65/index.html" title="Б65"></iframe></div>
+<a class="open" href="b65/index.html" target="_blank">Открыть отдельно</a>
+</article><article class="item">
+<label class="cap"><input type="checkbox" value="Б66"><b>Б66. Человек на подхвате</b><span>три шага крупными цифрами: AI делает сам, не вышло, зовёт оператора, оператор доводит</span></label>
+<div class="screen"><iframe src="b66/index.html" data-src="b66/index.html" title="Б66"></iframe></div>
+<a class="open" href="b66/index.html" target="_blank">Открыть отдельно</a>
+</article><h2 class="grp">Цифры</h2><article class="item">
+<label class="cap"><input type="checkbox" value="Б13"><b>Б13. Три цифры</b><span>боты, люди в базах и оплаты крупно в три колонки</span></label>
+<div class="screen"><iframe src="b13/index.html" data-src="b13/index.html" title="Б13"></iframe></div>
+<a class="open" href="b13/index.html" target="_blank">Открыть отдельно</a>
+</article><article class="item">
+<label class="cap"><input type="checkbox" value="Б14"><b>Б14. Цифра-плакат</b><span>469 000+ во всю ширину, под ней две другие цифры строкой</span></label>
+<div class="screen"><iframe src="b14/index.html" data-src="b14/index.html" title="Б14"></iframe></div>
+<a class="open" href="b14/index.html" target="_blank">Открыть отдельно</a>
+</article><article class="item">
+<label class="cap"><input type="checkbox" value="Б15"><b>Б15. Цифры на перламутре</b><span>три цифры на градиенте и форматы проектов метками</span></label>
+<div class="screen"><iframe src="b15/index.html" data-src="b15/index.html" title="Б15"></iframe></div>
+<a class="open" href="b15/index.html" target="_blank">Открыть отдельно</a>
+</article><h2 class="grp">Кейсы авторов</h2><article class="item">
+<label class="cap"><input type="checkbox" value="Б48"><b>Б48. Карточки авторов</b><span>шесть карточек: аватар, соцсети с подписчиками, что собрали и живая цифра</span></label>
+<div class="screen"><iframe src="b48/index.html" data-src="b48/index.html" title="Б48"></iframe></div>
+<a class="open" href="b48/index.html" target="_blank">Открыть отдельно</a>
+</article><article class="item">
+<label class="cap"><input type="checkbox" value="Б49"><b>Б49. Из соцсети в бот</b><span>строками: соцсеть автора с подписчиками, стрелка, что собрали, стрелка, живая цифра</span></label>
+<div class="screen"><iframe src="b49/index.html" data-src="b49/index.html" title="Б49"></iframe></div>
+<a class="open" href="b49/index.html" target="_blank">Открыть отдельно</a>
+</article><article class="item">
+<label class="cap"><input type="checkbox" value="Б50"><b>Б50. Профиль автора</b><span>вкладки с авторами; профиль как в соцсети, рядом что собрали и три живые цифры</span></label>
+<div class="screen"><iframe src="b50/index.html" data-src="b50/index.html" title="Б50"></iframe></div>
+<a class="open" href="b50/index.html" target="_blank">Открыть отдельно</a>
+</article><article class="item">
+<label class="cap"><input type="checkbox" value="Б51"><b>Б51. Лента обложек</b><span>вертикальные обложки, как у рилсов: автор, живая цифра, соцсеть с подписчиками; лента листается вбок</span></label>
+<div class="screen"><iframe src="b51/index.html" data-src="b51/index.html" title="Б51"></iframe></div>
+<a class="open" href="b51/index.html" target="_blank">Открыть отдельно</a>
+</article><article class="item">
+<label class="cap"><input type="checkbox" value="Б52"><b>Б52. Таблица кейсов</b><span>строками: автор и соцсети, что собрали, люди в базе, оплаты; на телефоне карточками</span></label>
+<div class="screen"><iframe src="b52/index.html" data-src="b52/index.html" title="Б52"></iframe></div>
+<a class="open" href="b52/index.html" target="_blank">Открыть отдельно</a>
+</article><article class="item">
+<label class="cap"><input type="checkbox" value="Б74"><b>Б74. Живые истории</b><span>шесть историй карточками: автор, дата, что было и что сделали, живая цифра и логотипы сервисов</span></label>
+<div class="screen"><iframe src="b74/index.html" data-src="b74/index.html" title="Б74"></iframe></div>
+<a class="open" href="b74/index.html" target="_blank">Открыть отдельно</a>
+</article><article class="item">
+<label class="cap"><input type="checkbox" value="Б75"><b>Б75. История Виктории Бриус</b><span>слева профиль: аватар, соцсети и три живые цифры, справа история клуба по датам: старт, СБП, «Моя подписка», база, марафон</span></label>
+<div class="screen"><iframe src="b75/index.html" data-src="b75/index.html" title="Б75"></iframe></div>
+<a class="open" href="b75/index.html" target="_blank">Открыть отдельно</a>
+</article><h2 class="grp">Сравнение</h2><article class="item">
+<label class="cap"><input type="checkbox" value="Б16"><b>Б16. Таблица</b><span>конструктор ботов, ChatGPT и AI Technical Director по пяти строкам, наша колонка розовая</span></label>
+<div class="screen"><iframe src="b16/index.html" data-src="b16/index.html" title="Б16"></iframe></div>
+<a class="open" href="b16/index.html" target="_blank">Открыть отдельно</a>
+</article><article class="item">
+<label class="cap"><input type="checkbox" value="Б17"><b>Б17. Три карточки</b><span>конструктор и ChatGPT светлыми карточками, AI Technical Director чёрной</span></label>
+<div class="screen"><iframe src="b17/index.html" data-src="b17/index.html" title="Б17"></iframe></div>
+<a class="open" href="b17/index.html" target="_blank">Открыть отдельно</a>
+</article><article class="item">
+<label class="cap"><input type="checkbox" value="Б18"><b>Б18. Четыре кабинета и одно сообщение</b><span>слева правка вручную по четырём кабинетам, справа одно сообщение</span></label>
+<div class="screen"><iframe src="b18/index.html" data-src="b18/index.html" title="Б18"></iframe></div>
+<a class="open" href="b18/index.html" target="_blank">Открыть отдельно</a>
+</article><h2 class="grp">Каналы и подключения</h2><article class="item">
+<label class="cap"><input type="checkbox" value="Б19"><b>Б19. Сейчас, следом, по запросу</b><span>сервисы метками в три строки по готовности</span></label>
+<div class="screen"><iframe src="b19/index.html" data-src="b19/index.html" title="Б19"></iframe></div>
+<a class="open" href="b19/index.html" target="_blank">Открыть отдельно</a>
+</article><article class="item">
+<label class="cap"><input type="checkbox" value="Б20"><b>Б20. Дорожка каналов</b><span>пять каналов по линии: Telegram сейчас, дальше Instagram, email, WhatsApp, веб-чат</span></label>
+<div class="screen"><iframe src="b20/index.html" data-src="b20/index.html" title="Б20"></iframe></div>
+<a class="open" href="b20/index.html" target="_blank">Открыть отдельно</a>
+</article><article class="item">
+<label class="cap"><input type="checkbox" value="Б21"><b>Б21. Ваши сервисы в правке</b><span>две колонки: что AI меняет сам по API и что присылает готовым текстом</span></label>
+<div class="screen"><iframe src="b21/index.html" data-src="b21/index.html" title="Б21"></iframe></div>
+<a class="open" href="b21/index.html" target="_blank">Открыть отдельно</a>
+</article><article class="item">
+<label class="cap"><input type="checkbox" value="Б22"><b>Б22. Переезд</b><span>Salebot, BotHelp и Tribute стрелкой в ваш бот, честно про автосписания</span></label>
+<div class="screen"><iframe src="b22/index.html" data-src="b22/index.html" title="Б22"></iframe></div>
+<a class="open" href="b22/index.html" target="_blank">Открыть отдельно</a>
+</article><h2 class="grp">Интеграции</h2><article class="item">
+<label class="cap"><input type="checkbox" value="Б53"><b>Б53. Стена логотипов</b><span>сервисы с логотипами по группам: мессенджеры, оплата, школы и таблицы, задачи, переезд; что работает сейчас, отмечено</span></label>
+<div class="screen"><iframe src="b53/index.html" data-src="b53/index.html" title="Б53"></iframe></div>
+<a class="open" href="b53/index.html" target="_blank">Открыть отдельно</a>
+</article><article class="item">
+<label class="cap"><input type="checkbox" value="Б54"><b>Б54. Бегущая строка</b><span>мысль по центру, ниже две ленты логотипов едут навстречу, кнопка «Спросить про свой сервис»</span></label>
+<div class="screen"><iframe src="b54/index.html" data-src="b54/index.html" title="Б54"></iframe></div>
+<a class="open" href="b54/index.html" target="_blank">Открыть отдельно</a>
+</article><article class="item">
+<label class="cap"><input type="checkbox" value="Б55"><b>Б55. Орбита</b><span>в центре правка в рабочем чате, вокруг двумя кругами логотипы сервисов</span></label>
+<div class="screen"><iframe src="b55/index.html" data-src="b55/index.html" title="Б55"></iframe></div>
+<a class="open" href="b55/index.html" target="_blank">Открыть отдельно</a>
+</article><article class="item">
+<label class="cap"><input type="checkbox" value="Б56"><b>Б56. Что меняет в сервисах</b><span>таблица с логотипами: что AI меняет сам по API и что присылает готовым текстом</span></label>
+<div class="screen"><iframe src="b56/index.html" data-src="b56/index.html" title="Б56"></iframe></div>
+<a class="open" href="b56/index.html" target="_blank">Открыть отдельно</a>
+</article><article class="item">
+<label class="cap"><input type="checkbox" value="Б57"><b>Б57. Кнопкой или ключом</b><span>слева какие сервисы входят кнопкой, а какие ключом, справа переписка: вход, ключ убран, тестовая оплата</span></label>
+<div class="screen"><iframe src="b57/index.html" data-src="b57/index.html" title="Б57"></iframe></div>
+<a class="open" href="b57/index.html" target="_blank">Открыть отдельно</a>
+</article><article class="item">
+<label class="cap"><input type="checkbox" value="Б58"><b>Б58. Оплата из любой страны</b><span>три колонки касс с логотипами: карты России, зарубежные карты, звёзды и крипта; что работает сейчас</span></label>
+<div class="screen"><iframe src="b58/index.html" data-src="b58/index.html" title="Б58"></iframe></div>
+<a class="open" href="b58/index.html" target="_blank">Открыть отдельно</a>
+</article><article class="item">
+<label class="cap"><input type="checkbox" value="Б59"><b>Б59. Платформы СНГ: API и MCP</b><span>таблица по группам: школы, эфиры, сайты, рассылки, CRM, кассы, конструкторы; логотип, что открывает API или MCP, метки API и MCP</span></label>
+<div class="screen"><iframe src="b59/index.html" data-src="b59/index.html" title="Б59"></iframe></div>
+<a class="open" href="b59/index.html" target="_blank">Открыть отдельно</a>
+</article><article class="item">
+<label class="cap"><input type="checkbox" value="Б60"><b>Б60. Платформы СНГ карточками</b><span>карточки групп с логотипами и метками API и MCP, сверху сколько платформ и у скольких свой MCP</span></label>
+<div class="screen"><iframe src="b60/index.html" data-src="b60/index.html" title="Б60"></iframe></div>
+<a class="open" href="b60/index.html" target="_blank">Открыть отдельно</a>
+</article><h2 class="grp">Одна система</h2><article class="item">
+<label class="cap"><input type="checkbox" value="Б70"><b>Б70. Всё в одной системе</b><span>слева мессенджеры, справа кассы, платформы и таблицы, провода сходятся к проекту в центре, в нём рабочий чат с правкой</span></label>
+<div class="screen"><iframe src="b70/index.html" data-src="b70/index.html" title="Б70"></iframe></div>
+<a class="open" href="b70/index.html" target="_blank">Открыть отдельно</a>
+</article><article class="item">
+<label class="cap"><input type="checkbox" value="Б71"><b>Б71. Пульт в чате</b><span>три переписки рядом: отчёт по оплатам, перенос эфира, сделки в CRM; под каждой сервисы, которых коснулась правка</span></label>
+<div class="screen"><iframe src="b71/index.html" data-src="b71/index.html" title="Б71"></iframe></div>
+<a class="open" href="b71/index.html" target="_blank">Открыть отдельно</a>
+</article><h2 class="grp">Авторам</h2><article class="item">
+<label class="cap"><input type="checkbox" value="Б23"><b>Б23. Четыре карточки</b><span>эксперт, автор канала или клуба, автор гайдов, команда: что продают и что правят</span></label>
+<div class="screen"><iframe src="b23/index.html" data-src="b23/index.html" title="Б23"></iframe></div>
+<a class="open" href="b23/index.html" target="_blank">Открыть отдельно</a>
+</article><article class="item">
+<label class="cap"><input type="checkbox" value="Б24"><b>Б24. Вкладки с промптами</b><span>кнопки по типам авторов, под ними их промпты и что поменяется</span></label>
+<div class="screen"><iframe src="b24/index.html" data-src="b24/index.html" title="Б24"></iframe></div>
+<a class="open" href="b24/index.html" target="_blank">Открыть отдельно</a>
+</article><article class="item">
+<label class="cap"><input type="checkbox" value="Б25"><b>Б25. Фото</b><span>четыре фото людей с подписью внизу: кто и что правит</span></label>
+<div class="screen"><iframe src="b25/index.html" data-src="b25/index.html" title="Б25"></iframe></div>
+<a class="open" href="b25/index.html" target="_blank">Открыть отдельно</a>
+</article><h2 class="grp">Цены</h2><article class="item">
+<label class="cap"><input type="checkbox" value="Б26"><b>Б26. Четыре тарифа</b><span>карточки $0, $20, $50, $100, тариф за $20 чёрный</span></label>
+<div class="screen"><iframe src="b26/index.html" data-src="b26/index.html" title="Б26"></iframe></div>
+<a class="open" href="b26/index.html" target="_blank">Открыть отдельно</a>
+</article><article class="item">
+<label class="cap"><input type="checkbox" value="Б27"><b>Б27. Переключатель</b><span>слева бесплатный старт, справа кнопки 1, 3 и 10 проектов меняют цену</span></label>
+<div class="screen"><iframe src="b27/index.html" data-src="b27/index.html" title="Б27"></iframe></div>
+<a class="open" href="b27/index.html" target="_blank">Открыть отдельно</a>
+</article><article class="item">
+<label class="cap"><input type="checkbox" value="Б28"><b>Б28. Бесплатно крупно</b><span>$0 во всю ширину, платные тарифы строкой ниже</span></label>
+<div class="screen"><iframe src="b28/index.html" data-src="b28/index.html" title="Б28"></iframe></div>
+<a class="open" href="b28/index.html" target="_blank">Открыть отдельно</a>
+</article><article class="item">
+<label class="cap"><input type="checkbox" value="Б29"><b>Б29. Таблица тарифов</b><span>строки «что входит», колонки тарифов, на телефоне прокручивается внутри</span></label>
+<div class="screen"><iframe src="b29/index.html" data-src="b29/index.html" title="Б29"></iframe></div>
+<a class="open" href="b29/index.html" target="_blank">Открыть отдельно</a>
+</article><article class="item">
+<label class="cap"><input type="checkbox" value="Б67"><b>Б67. Три способа платить</b><span>подписка, токены и сборка под ключ тремя карточками, подписка чёрная; цены из модели экономики</span></label>
+<div class="screen"><iframe src="b67/index.html" data-src="b67/index.html" title="Б67"></iframe></div>
+<a class="open" href="b67/index.html" target="_blank">Открыть отдельно</a>
+</article><article class="item">
+<label class="cap"><input type="checkbox" value="Б68"><b>Б68. Под ключ</b><span>слева что входит в сборку, справа решения строками с ценой; дальше правки по тарифу</span></label>
+<div class="screen"><iframe src="b68/index.html" data-src="b68/index.html" title="Б68"></iframe></div>
+<a class="open" href="b68/index.html" target="_blank">Открыть отдельно</a>
+</article><article class="item">
+<label class="cap"><input type="checkbox" value="Б69"><b>Б69. Сколько стоит техническая часть</b><span>полосы по цене за год: подрядчик, процент с продаж, конструктор, мы под ключ и на тарифе; наша полоса розовая</span></label>
+<div class="screen"><iframe src="b69/index.html" data-src="b69/index.html" title="Б69"></iframe></div>
+<a class="open" href="b69/index.html" target="_blank">Открыть отдельно</a>
+</article><h2 class="grp">Вопросы</h2><article class="item">
+<label class="cap"><input type="checkbox" value="Б30"><b>Б30. Раскрывающийся список</b><span>вопросы строками, ответ открывается по нажатию, первый открыт</span></label>
+<div class="screen"><iframe src="b30/index.html" data-src="b30/index.html" title="Б30"></iframe></div>
+<a class="open" href="b30/index.html" target="_blank">Открыть отдельно</a>
+</article><article class="item">
+<label class="cap"><input type="checkbox" value="Б31"><b>Б31. Две колонки</b><span>все ответы видны сразу, вопросы в две колонки</span></label>
+<div class="screen"><iframe src="b31/index.html" data-src="b31/index.html" title="Б31"></iframe></div>
+<a class="open" href="b31/index.html" target="_blank">Открыть отдельно</a>
+</article><article class="item">
+<label class="cap"><input type="checkbox" value="Б32"><b>Б32. Вопросы перепиской</b><span>вопрос автора справа, ответ AI Technical Director слева, как в рабочем чате</span></label>
+<div class="screen"><iframe src="b32/index.html" data-src="b32/index.html" title="Б32"></iframe></div>
+<a class="open" href="b32/index.html" target="_blank">Открыть отдельно</a>
+</article><h2 class="grp">Финал</h2><article class="item">
+<label class="cap"><input type="checkbox" value="Б33"><b>Б33. Поле промпта</b><span>«С чего начнём?», поле с первой просьбой, подсказки и кнопка</span></label>
+<div class="screen"><iframe src="b33/index.html" data-src="b33/index.html" title="Б33"></iframe></div>
+<a class="open" href="b33/index.html" target="_blank">Открыть отдельно</a>
+</article><article class="item">
+<label class="cap"><input type="checkbox" value="Б34"><b>Б34. Главная мысль на перламутре</b><span>мысль первого экрана ещё раз, строка и кнопка</span></label>
+<div class="screen"><iframe src="b34/index.html" data-src="b34/index.html" title="Б34"></iframe></div>
+<a class="open" href="b34/index.html" target="_blank">Открыть отдельно</a>
+</article><article class="item">
+<label class="cap"><input type="checkbox" value="Б35"><b>Б35. Чёрный финал</b><span>чёрная полоса: первый проект бесплатно, белая кнопка, гарантия строкой</span></label>
+<div class="screen"><iframe src="b35/index.html" data-src="b35/index.html" title="Б35"></iframe></div>
+<a class="open" href="b35/index.html" target="_blank">Открыть отдельно</a>
+</article><h2 class="grp">Подвал</h2><article class="item">
+<label class="cap"><input type="checkbox" value="Б36"><b>Б36. Подвал колонками</b><span>логотип с фразой и три колонки ссылок, ниже строка о базе</span></label>
+<div class="screen"><iframe src="b36/index.html" data-src="b36/index.html" title="Б36"></iframe></div>
+<a class="open" href="b36/index.html" target="_blank">Открыть отдельно</a>
+</article><article class="item">
+<label class="cap"><input type="checkbox" value="Б37"><b>Б37. Крупный логотип</b><span>ссылки строкой сверху, внизу логотип во всю ширину</span></label>
+<div class="screen"><iframe src="b37/index.html" data-src="b37/index.html" title="Б37"></iframe></div>
+<a class="open" href="b37/index.html" target="_blank">Открыть отдельно</a>
+</article><h2 class="grp">Ещё</h2><article class="item">
+<label class="cap"><input type="checkbox" value="Б38"><b>Б38. Верни как было</b><span>слева мысль, справа версии проекта с кнопкой «Вернуть»</span></label>
+<div class="screen"><iframe src="b38/index.html" data-src="b38/index.html" title="Б38"></iframe></div>
+<a class="open" href="b38/index.html" target="_blank">Открыть отдельно</a>
+</article><article class="item">
+<label class="cap"><input type="checkbox" value="Б39"><b>Б39. Без кабинета</b><span>зачёркнутые кабинет, схема и панель, как на первом экране, ниже «Всё в переписке»</span></label>
+<div class="screen"><iframe src="b39/index.html" data-src="b39/index.html" title="Б39"></iframe></div>
+<a class="open" href="b39/index.html" target="_blank">Открыть отдельно</a>
+</article><article class="item">
+<label class="cap"><input type="checkbox" value="Б40"><b>Б40. Решения авторов</b><span>своё работающее решение в каталог: AI убирает базу и ключи, с подписок коллег процент</span></label>
+<div class="screen"><iframe src="b40/index.html" data-src="b40/index.html" title="Б40"></iframe></div>
+<a class="open" href="b40/index.html" target="_blank">Открыть отдельно</a>
+</article></div></main>
+<div class="bar">Выбрано: <b id="sel">пока ничего</b><button type="button" id="copy">Скопировать коды</button></div>
+<script>const DATA = {"dev": {"phone": [390, 844], "laptop": [1440, 900], "desktop": [1920, 1080]}, "shown": "laptop", "key": "blocks", "prefix": "Блоки", "styles": [], "palettes": [], "logos": [], "oleg": null, "tall": true};
+const D = DATA.dev, grid = document.querySelector('.grid'), items = [...grid.querySelectorAll('.item')];
+const tabs = [...document.querySelectorAll('.tools button[data-dev]')], VIEW = DATA.key + '-view', KEY = DATA.key + '-chosen';
+function get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (e) { return d; } }
+function put(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+let dev = D[get(VIEW, '')] ? get(VIEW, '') : DATA.shown;
+function fit() {
+  const [w, h] = D[dev];
+  grid.dataset.dev = dev;
+  tabs.forEach(t => t.classList.toggle('on', t.dataset.dev === dev));
+  for (const it of items) {
+    const box = it.querySelector('.screen'), f = box.querySelector('iframe'), s = box.clientWidth / w;
+    const hh = DATA.tall && +it.dataset.h ? +it.dataset.h : h;   // блок сообщил свою высоту (site_blocks.py)
+    f.style.width = w + 'px'; f.style.height = hh + 'px'; f.style.transform = 'scale(' + s + ')';
+    box.style.height = Math.round(hh * s) + 'px';
+  }
+  put(VIEW, dev);
+}
+tabs.forEach(t => t.addEventListener('click', () => { dev = t.dataset.dev; fit(); }));
+addEventListener('resize', fit);
+fit();
+// Блоки разной высоты (DATA.tall): страница варианта присылает высоту содержимого, рамка растёт под неё
+if (DATA.tall) addEventListener('message', ev => {
+  const h = ev.data && ev.data.blockH, it = h && items.find(x => x.querySelector('iframe').contentWindow === ev.source);
+  if (it && +it.dataset.h !== h) { it.dataset.h = h; fit(); }
+});
+// Рамка грузит страницу варианта. В странице одним файлом (site_bundle.py) варианты лежат в BUNDLE и идут через srcdoc
+function load(f, sty, pal, lg) {
+  if (window.BUNDLE) { const doc = BUNDLE.page(f.dataset.src, sty, pal, lg); if (f.srcdoc !== doc) f.srcdoc = doc; return; }
+  const url = f.dataset.src + query(sty, pal, lg);
+  if (f.getAttribute('src') !== url) f.setAttribute('src', url);
+}
+// Логотип по умолчанию уже стоит в странице варианта, ?l= нужен только другому
+function query(sty, pal, lg) {
+  const q = [sty && 's=' + sty, pal && 'c=' + pal, lg && lg !== (G[0] || [])[0] && 'l=' + lg, oq()].filter(Boolean).join('&');
+  return q ? '?' + q : '';
+}
+// Стиль иллюстраций, если он есть: рамки получают адрес с ?s=<стиль>, выбор помнится и идёт в скопированный текст
+const S = DATA.styles || [], stys = [...document.querySelectorAll('.tools button[data-sty]')], STY = DATA.key + '-style';
+let sty = S.some(x => x[0] === get(STY, '')) ? get(STY, '') : (S[0] || [])[0];
+// Палитра, если она есть (site_colors.py): рамки получают ?c=<ключ>, имя и о чём она видно под кнопками
+const P = DATA.palettes || [], pals = [...document.querySelectorAll('.tools button[data-pal]')], PAL = DATA.key + '-pal';
+let pal = P.some(x => x[0] === get(PAL, '')) ? get(PAL, '') : (P[0] || [])[0];
+// Логотип, если вариантов несколько (site_first.py): рамки получают ?l=<ключ>, выбор помнится и идёт в скопированный текст
+const G = DATA.logos || [], lgs = [...document.querySelectorAll('.tools button[data-logo]')], LG = DATA.key + '-logo';
+let lg = G.some(x => x[0] === get(LG, '')) ? get(LG, '') : (G[0] || [])[0];
+// Все рамки разом телефон не тянет, поэтому в странице одним файлом живут только рамки у экрана, дальние выгружаются
+const near = new Set();
+function paint() {
+  stys.forEach(b => b.classList.toggle('on', b.dataset.sty === sty));
+  pals.forEach(b => b.classList.toggle('on', b.dataset.pal === pal));
+  lgs.forEach(b => b.classList.toggle('on', b.dataset.logo === lg));
+  const p = P.find(x => x[0] === pal);
+  if (p) document.getElementById('palnote').textContent = p[1] + ' ' + p[2] + ': ' + p[3];
+  for (const it of items) {
+    const f = it.querySelector('iframe'), a = it.querySelector('.open');
+    if (!window.BUNDLE || near.has(f)) load(f, sty, pal, lg);
+    if (a) a.href = f.dataset.src + query(sty, pal, lg);
+  }
+  if (sty) put(STY, sty);
+  if (pal) put(PAL, pal);
+  if (lg) put(LG, lg);
+}
+stys.forEach(b => b.addEventListener('click', () => { sty = b.dataset.sty; paint(); }));
+pals.forEach(b => b.addEventListener('click', () => { pal = b.dataset.pal; paint(); }));
+lgs.forEach(b => b.addEventListener('click', () => { lg = b.dataset.logo; paint(); }));
+// Конструктор Oleg (site_first.py): человек, стиль, имя и подпись во всех рамках через ?o=, ?n= и ?t=. В файле одной
+// страницей картинок других людей нет, там строки не видно
+const O = window.BUNDLE ? null : DATA.oleg, OK = DATA.key + '-oleg';
+const ost = O ? Object.assign({ person: O.persons[0].key, style: 'photo', name: O.name, title: O.title }, get(OK, {})) : null;
+const operson = () => O.persons.find(x => x.key === ost.person) || O.persons[0];
+const ofirst = p => (O.styles.find(([k]) => p.src[k]) || ['photo'])[0];   // у новых людей есть только игрушка
+function oq() {
+  if (!O) return '';
+  const p = operson(), src = p.src[ost.style] || p.src[ofirst(p)], q = new URLSearchParams();
+  if (src !== O.persons[0].src.photo) q.set('o', src);
+  if (ost.name !== O.name) q.set('n', ost.name);
+  if (ost.title !== O.title) q.set('t', ost.title);
+  return q.toString();
+}
+function obtn(text, on, pick) {
+  const b = document.createElement('button');
+  b.type = 'button'; b.className = on ? 'on' : ''; b.onclick = () => { pick(); opaint(); paint(); };
+  if (typeof text === 'string') b.textContent = text; else b.append(text);
+  return b;
+}
+function opaint() {
+  const p = operson();
+  if (!p.src[ost.style]) ost.style = ofirst(p);
+  document.getElementById('who').replaceChildren(...O.persons.map(x => {
+    const i = document.createElement('img');
+    i.src = O.pic + (x.src[ost.style] || x.src[ofirst(x)]) + '.webp'; i.alt = x.name;
+    const b = obtn(i, x.key === p.key, () => { ost.person = x.key; });
+    b.title = x.name;
+    return b;
+  }));
+  document.getElementById('osty').replaceChildren(...O.styles.map(([k, n]) => {
+    const b = obtn(n, k === ost.style, () => { ost.style = k; });
+    b.disabled = !p.src[k];
+    return b;
+  }));
+  put(OK, ost);
+}
+if (O) {
+  let wait;
+  for (const [id, k] of [['oname', 'name'], ['otitle', 'title']]) {
+    const box = document.getElementById(id);
+    box.value = ost[k];
+    box.addEventListener('input', () => { ost[k] = box.value; put(OK, ost); clearTimeout(wait); wait = setTimeout(paint, 400); });
+  }
+  opaint();
+} else if (DATA.oleg) document.querySelector('.tools .oleg').hidden = true;
+if (S.length || P.length || G.length || O) paint();
+if (window.BUNDLE) {
+  const io = new IntersectionObserver(es => es.forEach(x => {
+    const f = x.target.querySelector('iframe');
+    if (x.isIntersecting) { near.add(f); load(f, sty, pal, lg); } else { near.delete(f); f.removeAttribute('srcdoc'); }
+  }), { rootMargin: '600px 0px' });
+  items.forEach(it => io.observe(it.querySelector('.screen')));
+}
+const boxes = [...document.querySelectorAll('.cap input')], out = document.getElementById('sel');
+function show() { const v = boxes.filter(b => b.checked).map(b => b.value); out.textContent = v.length ? v.join(', ') : 'пока ничего'; put(KEY, v); }
+const chosen = get(KEY, []);
+boxes.forEach(b => { b.checked = chosen.includes(b.value); b.addEventListener('change', show); });
+show();
+document.getElementById('copy').addEventListener('click', () => {
+  const code = (S.find(x => x[0] === sty) || [])[1], pcode = (P.find(x => x[0] === pal) || [])[1], btn = document.getElementById('copy');
+  const gname = (G.find(x => x[0] === lg) || [])[1];
+  const text = DATA.prefix + ': ' + out.textContent + (code ? ', стиль ' + code : '') + (pcode ? ', цвет ' + pcode : '')
+    + (G.length > 1 && gname ? ', логотип ' + gname : '')
+    + (O ? ', Oleg: ' + operson().name + ', ' + O.styles.find(x => x[0] === ost.style)[1] + (ost.name !== O.name ? ', имя «' + ost.name + '»' : '')
+      + (ost.title !== O.title ? ', подпись «' + ost.title + '»' : '') : '');
+  const done = () => { btn.textContent = 'Скопировано'; };
+  if (navigator.clipboard) navigator.clipboard.writeText(text).then(done, () => fallback(text, done)); else fallback(text, done);
+});
+function fallback(text, done) {
+  const ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select();
+  try { document.execCommand('copy'); done(); } catch (e) {} ta.remove();
+}
+</script>
+</body></html>

@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Макет сайта</title><meta name="robots" content="noindex">
+<link rel="stylesheet" href="../../src/site/tokens.css"><style>
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 var(--text)/1.5 var(--font); font-variant-numeric: lining-nums; }
+img { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+h1, h2, h3, p { margin: 0; }
+.wrap { width: min(var(--wrap), 100% - var(--gutter) * 2); margin-inline: auto; }   /* --wrap: ширина контента без полей */
+.note { padding: 8px var(--gutter); font: 13px/1.4 system-ui, sans-serif; color: #555; background: #f4f4f2; }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: 0 24px; font-size: 15px;
+  font-weight: 600; color: #fff; background: var(--ink); border-radius: var(--r-btn); white-space: nowrap; }
+.btn.sm { min-height: 40px; padding: 0 18px; }
+.icon { flex: none; }
+
+.nav { display: flex; align-items: center; gap: 28px; padding-block: 22px; font-size: 15px; }
+.nav .logo { margin-right: auto; font-size: 22px; font-weight: 600; letter-spacing: -0.03em; }
+.nav .link { color: var(--sub); }
+
+/* первый экран на всю высоту окна: шапка сверху, содержимое по центру оставшегося места */
+.first { display: flex; flex-direction: column; min-height: 100vh; min-height: 100svh; }
+.hero { flex: 1; display: flex; flex-direction: column; justify-content: center; padding-block: clamp(24px, 6vh, 72px); text-align: center; }
+.hero h1 { font-size: clamp(44px, 6.4vw, 104px); font-weight: 400; line-height: var(--h1-lh); letter-spacing: var(--h1-ls); }
+.hero em { font-style: normal; color: var(--accent); }
+.lead { max-width: 40ch; margin: 22px auto 0; font-size: var(--lead); line-height: 1.4; color: var(--sub); }
+.ask { display: flex; align-items: center; gap: 12px; width: 100%; max-width: 760px; margin: 34px auto 0; padding: 10px 10px 10px 26px;
+  font-size: 18px; text-align: left; background: var(--card); border: 1px solid var(--line); border-radius: var(--r-field); }
+.ask span { flex: 1; }
+.chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 14px; }
+.chip { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px 6px 10px; font-size: 14px; background: var(--bg);
+  border: 1px solid var(--chip-line); border-radius: var(--r-btn); }
+.chip .icon { color: var(--accent); }
+.minis { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr); gap: 16px;
+  padding-block: clamp(24px, 3vw, 48px) var(--section); }
+.mini img, .card img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--r-card); }
+.mini h3 { margin-top: 12px; font-size: 18px; font-weight: 500; letter-spacing: -0.01em; }
+.mini p { margin-top: 4px; font-size: 15px; color: var(--sub); }
+
+.stats { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr); gap: 16px; padding-bottom: var(--section); }
+.stats div { padding: 30px; background: var(--card); border-radius: var(--r-card); }
+.stats .icon { display: block; margin-bottom: 22px; color: var(--accent); }
+.stats b { display: block; font-size: clamp(40px, 4.6vw, 68px); font-weight: 400; line-height: 1; letter-spacing: -0.045em; }
+.stats span { display: block; margin-top: 10px; color: var(--sub); }
+
+.more { padding-bottom: var(--section); }
+.head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px 24px; margin-bottom: 28px; }
+h2 { font-size: var(--h2); font-weight: 400; line-height: 1; letter-spacing: var(--h2-ls); }
+.head a { color: var(--sub); text-decoration: underline; text-underline-offset: 4px; }
+.cards { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
+.card h3 { margin-top: 14px; font-size: 24px; font-weight: 400; letter-spacing: -0.02em; }
+.card p { margin-top: 6px; color: var(--sub); }
+
+.promo { display: flex; flex-wrap: wrap; align-items: center; gap: 24px;
+  padding: clamp(32px, 4vw, 56px); background: var(--accent-soft); border-radius: var(--r-card); }
+.promo .mark { display: grid; place-items: center; width: 80px; height: 80px; color: var(--accent); background: var(--bg);
+  border-radius: var(--r-card); }
+.promo b { max-width: 22ch; margin-right: auto; font-size: clamp(30px, 3.8vw, 58px); font-weight: 400; line-height: 1.02;
+  letter-spacing: -0.04em; }
+
+.faq { padding-block: var(--section); }
+.faq h2 { margin-bottom: 28px; }
+.qa { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 48px; }
+.qa div { padding-block: 24px; border-top: 1px solid var(--line); }
+.qa h3 { font-size: 24px; font-weight: 400; letter-spacing: -0.02em; }
+.qa p { max-width: 60ch; margin-top: 8px; color: var(--sub); }
+
+.foot { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px; padding-block: 32px 48px; font-size: 15px;
+  color: var(--sub); border-top: 1px solid var(--line); }
+.foot .logo { margin-right: auto; font-size: 20px; font-weight: 600; letter-spacing: -0.03em; color: var(--ink); }
+
+@media (max-width: 860px) {
+  .nav .link { display: none; }
+  .minis { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .stats, .cards, .qa { grid-template-columns: minmax(0, 1fr); }
+  .ask { flex-direction: column; align-items: stretch; padding: 16px; }
+}
+</style></head>
+<body>
+<div class="first">
+<p class="note">Макет нового сайта из вариаций Ц8, Э4, Ч2, К1, А1, В2, Р6, И27. Тексты черновые, наполнение следующим шагом.</p>
+<header class="nav wrap"><a class="logo" href="#">thebotshub</a><a class="link" href="#more">Решения</a>
+  <a class="link" href="#price">Цены</a><a class="link" href="#faq">Вопросы</a><a class="btn sm" href="#">Войти</a></header>
+<section class="hero wrap">
+  <h1>Все правки<br><em>одним промптом</em></h1>
+  <p class="lead">Для экспертов и авторов: бот, оплата, доступы и рассылки меняются одним сообщением</p>
+  <div class="ask"><span>Подними цену клуба до 2&nbsp;990&nbsp;₽ с&nbsp;1&nbsp;декабря</span><a class="btn" href="#">Отправить</a></div>
+  <div class="chips"><a class="chip" href="#"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><path d="M6 2h6v2H6zM4 4h2v2H4zm8 0h2v2h-2zm-8 8h2v2H4zm8 0h2v2h-2zm-6 2h6v2H6zM2 6h2v6H2zm12 0h2v6h-2z"/><path d="M14 8h4v2h-4zm-4 10h2v2h-2zm8-8h2v2h-2zm-6 10h2v2h-2zm6-2h2v2h-2z"/><path d="M12 20h6v2h-6zm-4-6h2v4H8zm12-2h2v6h-2zM7 6h4v2H7z"/><path d="M9 6h2v6H9zm6 8h2v4h-2zm-1-2h3v2h-3z"/></g></svg>Поднять цену</a><a class="chip" href="#"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M5 4h14v2H5zm0 16h14v2H5zM3 10h2v10H3zm0-4h2v2H3zm16 0h2v2h-2zm0 4h2v10h-2zM3 8h18v2H3zm12-6h2v2h-2zM7 2h2v2H7z"/></svg>Перенести старт</a><a class="chip" href="#"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M4 4h16v2H4zm0 14h16v2H4zM2 6h2v12H2zm18 0h2v12h-2zM4 8h16v4H4zm2 6h6v2H6z"/></svg>Новый тариф</a><a class="chip" href="#"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M2 3h9v2H2zM0 19h11v2H0zM13 3h9v2h-9zm0 16h11v2H13zM11 5h2v18h-2zM0 5h2v14H0zm22 0h2v14h-2zm-7 2h5v2h-5zm0 4h5v2h-5zm0 4h2v2h-2z"/></svg>Гайд по кодовому слову</a></div>
+</section>
+</div>
+<main>
+<section class="minis wrap"><a class="mini" href="#"><img src="../../src/site/img/renew.jpg" alt="" loading="lazy"><h3>Подписка с продлением</h3><p>Напоминает продлить, а кто не продлил, удаляет</p></a><a class="mini" href="#"><img src="../../src/site/img/guide.jpg" alt="" loading="lazy"><h3>Гайд по кодовому слову</h3><p>По кодовому слову бот сразу присылает гайд</p></a><a class="mini" href="#"><img src="../../src/site/img/answers.jpg" alt="" loading="lazy"><h3>Ответы на вопросы о курсе</h3><p>Отвечает на вопросы о курсе за минуту, даже ночью</p></a><a class="mini" href="#"><img src="../../src/site/img/access.jpg" alt="" loading="lazy"><h3>Доступ после оплаты</h3><p>Оплата сразу открывает доступ в канал или на курс</p></a></section>
+<section class="stats wrap"><div><svg class="icon" viewBox="0 0 24 24" width="36" height="36" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M5 7h14v2H5zm0 12h14v2H5zM3 9h2v10H3zm16 0h2v10h-2zM1 13h2v2H1zm20 0h2v2h-2zM11 5h2v2h-2zM7 3h4v2H7zm1 9h2v4H8zm6 0h2v4h-2z"/></svg><b>13</b><span>ботов работают на наших сервисах</span></div><div><svg class="icon" viewBox="0 0 24 24" width="36" height="36" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M5 2h6v2H5zm10 0h4v2h-4zM5 10h6v2H5zm10 0h4v2h-4zm4-6h2v6h-2zm-8 0h2v6h-2zM3 4h2v6H3zM0 18h2v4H0zm14 0h2v4h-2zm8 0h2v4h-2zM4 14h8v2H4zm12 0h4v2h-4zM2 16h2v2H2zm10 0h2v2h-2zm8 0h2v2h-2z"/></svg><b>469 000+</b><span>человек в их базах</span></div><div><svg class="icon" viewBox="0 0 24 24" width="36" height="36" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><path d="M6 2h6v2H6zM4 4h2v2H4zm8 0h2v2h-2zm-8 8h2v2H4zm8 0h2v2h-2zm-6 2h6v2H6zM2 6h2v6H2zm12 0h2v6h-2z"/><path d="M14 8h4v2h-4zm-4 10h2v2h-2zm8-8h2v2h-2zm-6 10h2v2h-2zm6-2h2v2h-2z"/><path d="M12 20h6v2h-6zm-4-6h2v4H8zm12-2h2v6h-2zM7 6h4v2H7z"/><path d="M9 6h2v6H9zm6 8h2v4h-2zm-1-2h3v2h-3z"/></g></svg><b>18 600+</b><span>оплат с ноября 2025 года</span></div></section>
+<section class="more wrap" id="more">
+  <div class="head"><h2>Готовые решения</h2><a href="#">Весь каталог</a></div>
+  <div class="cards"><a class="card" href="#"><img src="../../src/site/img/launch.jpg" alt="" loading="lazy"><h3>Запуск с тарифами</h3><p>Тарифы с разной ценой и своим доступом</p></a><a class="card" href="#"><img src="../../src/site/img/broadcast.jpg" alt="" loading="lazy"><h3>Рассылки по базе</h3><p>Рассылку пишете словами, а отправляете сами</p></a><a class="card" href="#"><img src="../../src/site/img/report.jpg" alt="" loading="lazy"><h3>Сводка каждое утро</h3><p>Цифры за вчера приходят в 9:00 сами</p></a></div>
+</section>
+<section class="wrap" id="price"><div class="promo"><i class="mark"><svg class="icon" viewBox="0 0 24 24" width="48" height="48" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M4 6h16v2H4zM2 8h2v4H2zm2 4h16v2H4zm16-4h2v4h-2zM6 4h2v2H6zm2-2h3v2H8zm3 2h2v2h-2zm2-2h3v2h-3zm3 2h2v2h-2zM4 14h2v6H4zm2 6h12v2H6zm12-6h2v6h-2zm-7-6h2v4h-2zm0 6h2v6h-2z"/></svg></i><b>Бесплатно, пока в базе меньше 100 человек</b><a class="btn" href="#">Начать бесплатно</a></div></section>
+<section class="faq wrap" id="faq"><h2>Вопросы</h2><div class="qa"><div><h3>Нужно ли разбираться в технике?</h3><p>Нет. Проект собирает AI Technical Director, а правки вы пишете сами одним сообщением.</p></div><div><h3>Сколько стоит?</h3><p>Бесплатно, пока в базе меньше 100 человек. Дальше от $20 в месяц.</p></div><div><h3>Что если правка что-то сломала?</h3><p>Пишете «верни как было», и проект возвращается целиком.</p></div><div><h3>Где это работает?</h3><p>Сейчас в Telegram с кассой lava.top. Следом Instagram, email и Stripe.</p></div></div></section>
+</main>
+<footer class="foot wrap"><a class="logo" href="#">thebotshub</a><a href="#more">Решения</a><a href="#price">Цены</a>
+  <a href="#faq">Вопросы</a><a href="#">Написать в Telegram</a></footer>
+</body></html>

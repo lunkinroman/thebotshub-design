@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Токены сайта</title><meta name="robots" content="noindex"><style>@font-face { font-family: "Onest"; font-style: normal; font-weight: 100 900; font-display: swap; src: url(../../src/site/fonts/onest-cyrillic.woff2) format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: "Onest"; font-style: normal; font-weight: 100 900; font-display: swap; src: url(../../src/site/fonts/onest-latin-ext.woff2) format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Onest"; font-style: normal; font-weight: 100 900; font-display: swap; src: url(../../src/site/fonts/onest-latin.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Inter Tight"; font-style: normal; font-weight: 400 700; font-display: swap; src: url(../../src/site/fonts/inter-tight-cyrillic.woff2) format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: "Inter Tight"; font-style: normal; font-weight: 400 700; font-display: swap; src: url(../../src/site/fonts/inter-tight-latin-ext.woff2) format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Inter Tight"; font-style: normal; font-weight: 400 700; font-display: swap; src: url(../../src/site/fonts/inter-tight-latin.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Golos Text"; font-style: normal; font-weight: 400 700; font-display: swap; src: url(../../src/site/fonts/golos-cyrillic.woff2) format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: "Golos Text"; font-style: normal; font-weight: 400 700; font-display: swap; src: url(../../src/site/fonts/golos-latin-ext.woff2) format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Golos Text"; font-style: normal; font-weight: 400 700; font-display: swap; src: url(../../src/site/fonts/golos-latin.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Unbounded"; font-style: normal; font-weight: 200 900; font-display: swap; src: url(../../src/site/fonts/unbounded-cyrillic.woff2) format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: "Unbounded"; font-style: normal; font-weight: 200 900; font-display: swap; src: url(../../src/site/fonts/unbounded-latin-ext.woff2) format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Unbounded"; font-style: normal; font-weight: 200 900; font-display: swap; src: url(../../src/site/fonts/unbounded-latin.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: #fff; color: #111; font: 400 16px/1.5 system-ui, -apple-system, "Segoe UI", Arial, sans-serif; }
+img { display: block; max-width: 100%; }
+a { color: inherit; }
+p, h1, h2, h3, ul { margin: 0; }
+ul { padding: 0; list-style: none; }
+.wrap { width: min(1440px, 100%); margin-inline: auto; padding-inline: clamp(16px, 4vw, 64px); }
+
+/* ---------- страница выбора ---------- */
+.top { padding-block: 40px 32px; }
+.top h1 { font-size: clamp(28px, 4vw, 40px); line-height: 1.1; letter-spacing: -0.02em; }
+.top > p { margin-top: 10px; max-width: 820px; color: #555; }
+.top nav { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 18px; font-weight: 600; }
+.var { border-top: 1px solid #e5e5e5; }
+.meta { padding-block: 36px 28px; }
+.meta h2 { font-size: 28px; line-height: 1.15; }
+.meta > p { margin-top: 8px; max-width: 820px; color: #444; }
+.refs { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 18px; }
+.refs a { width: 220px; text-decoration: none; font-size: 14px; color: #333; }
+.refs img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; border: 1px solid #e5e5e5;
+  border-radius: 6px; margin-bottom: 6px; }
+.spec { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 40px; padding-block: 32px 48px; }
+.spec h3 { font-size: 14px; color: #777; margin-bottom: 10px; }
+.spec h3.later { margin-top: 20px; }
+.sw { display: flex; flex-wrap: wrap; gap: 10px 26px; }
+.sw li, .fo li { display: grid; grid-template-columns: 40px auto; grid-template-rows: auto auto; column-gap: 10px; align-items: center; }
+.sw i { grid-row: span 2; width: 40px; height: 30px; border-radius: 6px; border: 1px solid rgba(0, 0, 0, .12); }
+.sw b, .fo b, .fm b { font-weight: 600; }
+.sw code { grid-column: 2; font: 12px/1.3 ui-monospace, Menlo, monospace; color: #666; }
+.fo li { padding-block: 4px; }
+.fo .ty { grid-row: span 2; font-size: 30px; line-height: 1; color: #111; }
+.fo small, .fm small { color: #666; font-size: 13px; line-height: 1.35; }
+.fo small { grid-column: 2; }
+.fm li { padding-block: 3px; }
+.fm small { margin-left: 8px; }
+
+.rest { border-top: 1px solid #e5e5e5; }
+.rest summary { padding-block: 28px; font-size: 20px; font-weight: 600; cursor: pointer; }
+
+/* ---------- мини-сайт: общий, токены и раскладку первого экрана задаёт вариант ---------- */
+.v { color: var(--ink); background: var(--bg); font: 400 17px/1.5 var(--text); font-variant-numeric: lining-nums; padding-bottom: 72px; }
+.pv-top { display: flex; align-items: center; gap: 28px; padding-block: 22px; font-size: 15px; }
+.pv-top span { color: var(--sub); }
+.pv-logo { margin-right: auto; font: 600 22px/1 var(--head); letter-spacing: -0.03em; }
+.pv-h1 { font: var(--head-w) var(--h1)/var(--h1-lh) var(--head); letter-spacing: var(--h1-ls); }
+.pv-h1 em { font-style: normal; }
+.pv-lead { max-width: 34ch; margin-top: 22px; font-size: 20px; line-height: 1.4; color: var(--sub); }
+.pv-ask { display: flex; align-items: center; gap: 12px; max-width: 640px; margin-top: 32px; padding: 8px 8px 8px 20px;
+  background: var(--field); border: 1px solid var(--field-line); border-radius: var(--r-field); }
+.pv-ask p { flex: 1; }
+.pv-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.chip { padding: 7px 14px; font-size: 14px; color: var(--chip-ink); background: var(--chip); border: 1px solid var(--chip-line);
+  border-radius: 999px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 22px; font-size: 15px;
+  font-weight: 600; color: var(--btn-ink); background: var(--btn); border-radius: var(--r-btn); text-decoration: none;
+  white-space: nowrap; cursor: pointer; }
+.btn.sm { min-height: 40px; padding: 0 18px; }
+.pv-stats { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr); gap: 24px; margin-top: 56px;
+  padding-block: 32px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.stat b { display: block; font: var(--head-w) clamp(40px, 4.6vw, 64px)/1 var(--head); letter-spacing: -0.04em; }
+.stat span { display: block; margin-top: 8px; color: var(--sub); }
+.pv-cards { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr); gap: 16px; margin-top: 56px; }
+.card { background: var(--card); border-radius: var(--r-card); padding: 12px 12px 22px; }
+.card img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: calc(var(--r-card) - 2px); }
+.card h3 { margin-top: 16px; font: var(--head-w) 24px/1.15 var(--head); letter-spacing: -0.02em; }
+.card p { margin-top: 6px; color: var(--sub); }
+.pv-promo { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; margin-top: 56px;
+  padding: 44px 40px; color: var(--promo-ink); background: var(--promo); border-radius: var(--r-card); }
+.pv-promo b { max-width: 22ch; font: var(--head-w) clamp(30px, 3.6vw, 52px)/1.04 var(--head); letter-spacing: -0.035em; }
+.pv-promo .btn { color: var(--promo-btn-ink); background: var(--promo-btn); }
+
+@media (max-width: 860px) {
+  .spec { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .pv-stats, .pv-cards { grid-template-columns: minmax(0, 1fr); }
+  .pv-top span { display: none; }
+  .pv-ask { flex-direction: column; align-items: stretch; padding: 16px; }
+}
+
+.v-kino { --bg: #000; --card: #141414; --ink: #eee; --sub: #a1a1a1; --line: rgba(255, 255, 255, .14);
+  --head: "Onest", system-ui, sans-serif; --head-w: 400; --text: "Onest", system-ui, sans-serif;
+  --h1: clamp(48px, 7.2vw, 108px); --h1-lh: .98; --h1-ls: -0.045em;
+  --btn: #fa4616; --btn-ink: #fff; --r-btn: 6px; --r-card: 8px; --r-field: 8px;
+  --field: #141414; --field-line: rgba(255, 255, 255, .2); --chip: transparent; --chip-ink: #eee; --chip-line: rgba(255, 255, 255, .3);
+  --promo: #fa4616; --promo-ink: #fff; --promo-btn: #fff; --promo-btn-ink: #000; }
+.v-kino .pv-hero { position: relative; display: flex; flex-direction: column; min-height: 780px; color: #fff; }
+.v-kino .pv-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+.v-kino .pv-hero::after { content: ""; position: absolute; inset: 0; background: rgba(0, 0, 0, .52); }
+.v-kino .pv-top, .v-kino .pv-text { position: relative; z-index: 1; }
+.v-kino .pv-in { position: static; margin-top: auto; padding-bottom: 56px; }
+.v-kino .pv-top span { color: rgba(255, 255, 255, .8); }
+.v-kino .pv-lead { color: rgba(255, 255, 255, .82); }
+.v-kino .pv-ask { background: rgba(0, 0, 0, .55); }
+
+.v-pink { --bg: #fff; --card: #f6f5f2; --ink: #101010; --sub: #6b6b6b; --line: #e8e7e3; --pink: #f562d8;
+  --head: "Inter Tight", system-ui, sans-serif; --head-w: 400; --text: "Inter Tight", system-ui, sans-serif;
+  --h1: clamp(48px, 7.4vw, 112px); --h1-lh: .96; --h1-ls: -0.055em;
+  --btn: #101010; --btn-ink: #fff; --r-btn: 999px; --r-card: 10px; --r-field: 999px;
+  --field: #f6f5f2; --field-line: #e8e7e3; --chip: #fff; --chip-ink: #101010; --chip-line: #d9d8d3;
+  --promo: #fde6f7; --promo-ink: #101010; --promo-btn: #101010; --promo-btn-ink: #fff; }
+.v-pink em { color: var(--pink); }
+.v-pink .pv-in { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 40px; align-items: end;
+  padding-block: 56px 40px; }
+.v-pink .pv-photo { grid-column: 2; grid-row: 1; width: 100%; height: 600px; object-fit: cover; object-position: 50% 20%;
+  filter: grayscale(1) contrast(1.05); border-top-left-radius: 50%; }
+.v-pink .pv-text { grid-column: 1; grid-row: 1; padding-bottom: 8px; }
+.v-pink .card { padding: 0; background: transparent; }
+
+.v-bright { --bg: #faf6f1; --card: #fff; --ink: #1d1d1f; --sub: #6e6a64; --line: #e8e1d8;
+  --head: "Golos Text", system-ui, sans-serif; --head-w: 500; --text: "Golos Text", system-ui, sans-serif;
+  --h1: clamp(44px, 6.4vw, 92px); --h1-lh: 1; --h1-ls: -0.04em;
+  --btn: #ff3c00; --btn-ink: #fff; --r-btn: 10px; --r-card: 16px; --r-field: 16px;
+  --field: #fff; --field-line: #e8e1d8; --chip: #fff; --chip-ink: #1d1d1f; --chip-line: #e1d9ce;
+  --promo: #5f0c43; --promo-ink: #beff53; --promo-btn: #beff53; --promo-btn-ink: #1d1d1f; }
+.v-bright .pv-in { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 40px; align-items: center;
+  padding-block: 64px 56px; }
+.v-bright .pv-photo { width: 100%; height: 500px; object-fit: cover; border-radius: 16px; }
+.v-bright .pv-stats { padding: 40px; color: #fff; background: #6890fc; border: 0; border-radius: 16px; }
+.v-bright .pv-stats span { color: rgba(255, 255, 255, .85); }
+.v-bright .pv-promo b { max-width: 26ch; font: 700 clamp(26px, 2.8vw, 40px)/1.12 "Unbounded", system-ui, sans-serif;
+  letter-spacing: -0.02em; }
+.v-bright .card { background: #fff; padding: 12px 12px 20px; border: 1px solid var(--line); }
+.v-bright .card h3, .v-bright .card p { padding-inline: 8px; }
+
+@media (max-width: 860px) {
+  .v-pink .pv-in, .v-bright .pv-in { grid-template-columns: minmax(0, 1fr); }
+  .v-pink .pv-photo { grid-column: 1; grid-row: 2; height: 380px; }
+  .v-pink .pv-ask { border-radius: 24px; }
+  .v-bright .pv-photo { height: 320px; }
+  .v-kino .pv-hero { min-height: 680px; }
+}
+</style></head>
+<body>
+<header class="top wrap"><h1>Токены сайта</h1>
+<p>Выбран «Белый и розовый», 22 ноября, а на странице вариаций цвет поменялся на коралл Ц8 с цветными фото.
+Токены лежат в файле стилей нового сайта, с них собран макет. Ниже направление и два других, которые были на выборе.</p></header>
+<section class="var" id="pink">
+<div class="meta wrap"><h2>1. Белый и розовый</h2><p>Белый сайт с огромным заголовком, главные слова розовым, рядом чёрно-белое фото человека. Цифры строкой и карточки с фото, как у Skool.</p><div class="refs"><a href="https://lava.top" target="_blank" rel="noopener"><img src="../refs/img/lava-top-1.jpg" alt="" loading="lazy"><span>40. lava.top</span></a><a href="https://www.podia.com" target="_blank" rel="noopener"><img src="../refs/img/podia-1.jpg" alt="" loading="lazy"><span>2. Podia</span></a><a href="https://salebot.pro" target="_blank" rel="noopener"><img src="../refs/img/salebot-1.jpg" alt="" loading="lazy"><span>44. Salebot</span></a><a href="https://www.skool.com" target="_blank" rel="noopener"><img src="../refs/img/skool-1.jpg" alt="" loading="lazy"><span>5. Skool</span></a></div></div>
+<div class="v v-pink">
+<div class="pv-hero">
+  <div class="wrap pv-top"><b class="pv-logo">thebotshub</b><span>Решения</span><span>Цены</span><span>Вопросы</span>
+    <a class="btn sm">Войти</a></div>
+  <div class="wrap pv-in">
+    <div class="pv-text">
+      <p class="pv-h1">Все правки<br><em>одним промптом</em></p>
+      <p class="pv-lead">Для экспертов и авторов: бот, оплата, доступы и рассылки меняются одним сообщением</p>
+      <div class="pv-ask"><p>Подними цену клуба до 2&nbsp;990&nbsp;₽ с&nbsp;1&nbsp;декабря</p><a class="btn">Отправить</a></div>
+      <div class="pv-chips"><span class="chip">Поднять цену</span><span class="chip">Перенести старт</span><span class="chip">Новый тариф</span><span class="chip">Гайд по кодовому слову</span></div>
+    </div>
+    <img class="pv-photo" src="../../src/site/img/author.jpg" alt="">
+  </div>
+</div>
+<div class="wrap"><div class="pv-stats"><div class="stat"><b>13</b><span>ботов работают на наших сервисах</span></div><div class="stat"><b>469 000+</b><span>человек в их базах</span></div><div class="stat"><b>18 600+</b><span>оплат с ноября 2025 года</span></div></div></div>
+<div class="wrap pv-cards"><div class="card"><img src="../../src/site/img/renew.jpg" alt="" loading="lazy"><h3>Подписка с продлением</h3><p>Напоминает продлить, а кто не продлил, удаляет</p></div><div class="card"><img src="../../src/site/img/guide.jpg" alt="" loading="lazy"><h3>Гайд по кодовому слову</h3><p>По кодовому слову бот сразу присылает гайд</p></div><div class="card"><img src="../../src/site/img/answers.jpg" alt="" loading="lazy"><h3>Ответы на вопросы о курсе</h3><p>Отвечает на вопросы о курсе за минуту, даже ночью</p></div></div>
+<div class="wrap"><div class="pv-promo"><b>Бесплатно, пока в базе меньше 100 человек</b><a class="btn">Начать бесплатно</a></div></div>
+</div>
+<div class="spec wrap">
+  <div><h3>Цвета</h3><ul class="sw"><li><i style="background:#ffffff"></i><b>Фон</b><code>#ffffff</code></li><li><i style="background:#f6f5f2"></i><b>Поле и блоки</b><code>#f6f5f2</code></li><li><i style="background:#101010"></i><b>Текст</b><code>#101010</code></li><li><i style="background:#6b6b6b"></i><b>Второй текст</b><code>#6b6b6b</code></li><li><i style="background:#f562d8"></i><b>Розовый</b><code>#f562d8</code></li><li><i style="background:#101010"></i><b>Кнопка</b><code>#101010</code></li></ul></div>
+  <div><h3>Шрифты</h3><ul class="fo"><li><span class="ty" style="font-family:'Inter Tight';font-weight:400;letter-spacing:-.03em">Аа</span><b>Заголовки и текст</b><small>Inter Tight 400, ближе всего к ABC Whyte у lava.top и GT Standard у Podia</small></li></ul><h3 class="later">Форма</h3><ul class="fm"><li><b>Скругления</b><small>кнопки и поле пилюлями, карточки 10 px</small></li><li><b>Фото</b><small>чёрно-белое, со скруглённым углом, как у lava.top</small></li></ul></div>
+</div>
+</section>
+<details class="rest"><summary class="wrap">Два других направления, которые были на выборе</summary>
+<section class="var" id="kino">
+<div class="meta wrap"><h2>2. Кино</h2><p>Тёмный сайт, первый экран целиком занимает фото человека, заголовок крупно поверх, кнопка одна и горячая. Эмоция инфобиза, строгость AI-сервиса.</p><div class="refs"><a href="https://whop.com" target="_blank" rel="noopener"><img src="../refs/img/whop-1.jpg" alt="" loading="lazy"><span>14. Whop</span></a><a href="https://www.tonyrobbins.com" target="_blank" rel="noopener"><img src="../refs/img/tony-robbins-1.jpg" alt="" loading="lazy"><span>36. Tony Robbins</span></a><a href="https://www.patreon.com" target="_blank" rel="noopener"><img src="../refs/img/patreon-1.jpg" alt="" loading="lazy"><span>10. Patreon</span></a><a href="https://www.figma.com/community/file/1659100183996109456" target="_blank" rel="noopener"><img src="../refs/figma/1659100183996109456.jpg" alt="" loading="lazy"><span>109. SalesRocket</span></a><a href="https://www.figma.com/community/file/1653768662176608564" target="_blank" rel="noopener"><img src="../refs/figma/1653768662176608564.jpg" alt="" loading="lazy"><span>110. Prism</span></a></div></div>
+<div class="v v-kino">
+<div class="pv-hero">
+  <div class="wrap pv-top"><b class="pv-logo">thebotshub</b><span>Решения</span><span>Цены</span><span>Вопросы</span>
+    <a class="btn sm">Войти</a></div>
+  <div class="wrap pv-in">
+    <div class="pv-text">
+      <p class="pv-h1">Все правки<br><em>одним промптом</em></p>
+      <p class="pv-lead">Для экспертов и авторов: бот, оплата, доступы и рассылки меняются одним сообщением</p>
+      <div class="pv-ask"><p>Подними цену клуба до 2&nbsp;990&nbsp;₽ с&nbsp;1&nbsp;декабря</p><a class="btn">Отправить</a></div>
+      <div class="pv-chips"><span class="chip">Поднять цену</span><span class="chip">Перенести старт</span><span class="chip">Новый тариф</span><span class="chip">Гайд по кодовому слову</span></div>
+    </div>
+    <img class="pv-photo" src="../../src/site/img/launch.jpg" alt="">
+  </div>
+</div>
+<div class="wrap"><div class="pv-stats"><div class="stat"><b>13</b><span>ботов работают на наших сервисах</span></div><div class="stat"><b>469 000+</b><span>человек в их базах</span></div><div class="stat"><b>18 600+</b><span>оплат с ноября 2025 года</span></div></div></div>
+<div class="wrap pv-cards"><div class="card"><img src="../../src/site/img/renew.jpg" alt="" loading="lazy"><h3>Подписка с продлением</h3><p>Напоминает продлить, а кто не продлил, удаляет</p></div><div class="card"><img src="../../src/site/img/guide.jpg" alt="" loading="lazy"><h3>Гайд по кодовому слову</h3><p>По кодовому слову бот сразу присылает гайд</p></div><div class="card"><img src="../../src/site/img/answers.jpg" alt="" loading="lazy"><h3>Ответы на вопросы о курсе</h3><p>Отвечает на вопросы о курсе за минуту, даже ночью</p></div></div>
+<div class="wrap"><div class="pv-promo"><b>Бесплатно, пока в базе меньше 100 человек</b><a class="btn">Начать бесплатно</a></div></div>
+</div>
+<div class="spec wrap">
+  <div><h3>Цвета</h3><ul class="sw"><li><i style="background:#000000"></i><b>Фон</b><code>#000000</code></li><li><i style="background:#141414"></i><b>Блок</b><code>#141414</code></li><li><i style="background:#eeeeee"></i><b>Текст</b><code>#eeeeee</code></li><li><i style="background:#a1a1a1"></i><b>Второй текст</b><code>#a1a1a1</code></li><li><i style="background:#fa4616"></i><b>Кнопка</b><code>#fa4616</code></li></ul></div>
+  <div><h3>Шрифты</h3><ul class="fo"><li><span class="ty" style="font-family:'Onest';font-weight:400">Аа</span><b>Заголовки и текст</b><small>Onest 400, ближе всего к Acid Grotesk у Whop</small></li></ul><h3 class="later">Форма</h3><ul class="fm"><li><b>Скругления</b><small>6 px у кнопок, 8 px у карточек</small></li><li><b>Фото</b><small>во весь первый экран, затемнено ровным слоем</small></li></ul></div>
+</div>
+</section>
+<section class="var" id="bright">
+<div class="meta wrap"><h2>3. Яркий промпт</h2><p>Тёплый кремовый сайт с полем промпта и метками под ним, как у Replit. Цифры на синей полосе, как у Skillbox, акция на сливовом блоке с лаймом, как у ChatPlace.</p><div class="refs"><a href="https://replit.com" target="_blank" rel="noopener"><img src="../refs/img/replit-1.jpg" alt="" loading="lazy"><span>74. Replit</span></a><a href="https://skillbox.ru" target="_blank" rel="noopener"><img src="../refs/img/skillbox-1.jpg" alt="" loading="lazy"><span>46. Skillbox</span></a><a href="https://practicum.yandex.ru" target="_blank" rel="noopener"><img src="../refs/img/s47-1.jpg" alt="" loading="lazy"><span>47. Яндекс Практикум</span></a><a href="https://chatplace.io" target="_blank" rel="noopener"><img src="../refs/img/chatplace-1.jpg" alt="" loading="lazy"><span>53. ChatPlace</span></a></div></div>
+<div class="v v-bright">
+<div class="pv-hero">
+  <div class="wrap pv-top"><b class="pv-logo">thebotshub</b><span>Решения</span><span>Цены</span><span>Вопросы</span>
+    <a class="btn sm">Войти</a></div>
+  <div class="wrap pv-in">
+    <div class="pv-text">
+      <p class="pv-h1">Все правки<br><em>одним промптом</em></p>
+      <p class="pv-lead">Для экспертов и авторов: бот, оплата, доступы и рассылки меняются одним сообщением</p>
+      <div class="pv-ask"><p>Подними цену клуба до 2&nbsp;990&nbsp;₽ с&nbsp;1&nbsp;декабря</p><a class="btn">Отправить</a></div>
+      <div class="pv-chips"><span class="chip">Поднять цену</span><span class="chip">Перенести старт</span><span class="chip">Новый тариф</span><span class="chip">Гайд по кодовому слову</span></div>
+    </div>
+    <img class="pv-photo" src="../../src/site/img/team.jpg" alt="">
+  </div>
+</div>
+<div class="wrap"><div class="pv-stats"><div class="stat"><b>13</b><span>ботов работают на наших сервисах</span></div><div class="stat"><b>469 000+</b><span>человек в их базах</span></div><div class="stat"><b>18 600+</b><span>оплат с ноября 2025 года</span></div></div></div>
+<div class="wrap pv-cards"><div class="card"><img src="../../src/site/img/renew.jpg" alt="" loading="lazy"><h3>Подписка с продлением</h3><p>Напоминает продлить, а кто не продлил, удаляет</p></div><div class="card"><img src="../../src/site/img/guide.jpg" alt="" loading="lazy"><h3>Гайд по кодовому слову</h3><p>По кодовому слову бот сразу присылает гайд</p></div><div class="card"><img src="../../src/site/img/answers.jpg" alt="" loading="lazy"><h3>Ответы на вопросы о курсе</h3><p>Отвечает на вопросы о курсе за минуту, даже ночью</p></div></div>
+<div class="wrap"><div class="pv-promo"><b>Бесплатно, пока в базе меньше 100 человек</b><a class="btn">Начать бесплатно</a></div></div>
+</div>
+<div class="spec wrap">
+  <div><h3>Цвета</h3><ul class="sw"><li><i style="background:#faf6f1"></i><b>Фон</b><code>#faf6f1</code></li><li><i style="background:#ffffff"></i><b>Блок</b><code>#ffffff</code></li><li><i style="background:#1d1d1f"></i><b>Текст</b><code>#1d1d1f</code></li><li><i style="background:#ff3c00"></i><b>Кнопка</b><code>#ff3c00</code></li><li><i style="background:#6890fc"></i><b>Синяя полоса</b><code>#6890fc</code></li><li><i style="background:#5f0c43"></i><b>Сливовый</b><code>#5f0c43</code></li><li><i style="background:#beff53"></i><b>Лайм</b><code>#beff53</code></li></ul></div>
+  <div><h3>Шрифты</h3><ul class="fo"><li><span class="ty" style="font-family:'Golos Text';font-weight:500;letter-spacing:-.02em">Аа</span><b>Заголовки и текст</b><small>Golos Text 500, ближе всего к Graphik у Skillbox и YS Text у Практикума</small></li><li><span class="ty" style="font-family:'Unbounded';font-weight:700">Аа</span><b>Акция</b><small>Unbounded 700, как широкий шрифт ChatPlace</small></li></ul><h3 class="later">Форма</h3><ul class="fm"><li><b>Скругления</b><small>10 px у кнопок, 16 px у карточек и полос</small></li><li><b>Метки</b><small>белые пилюли с линией, как у Skillbox</small></li></ul></div>
+</div>
+</section>
+</details>
+</body></html>

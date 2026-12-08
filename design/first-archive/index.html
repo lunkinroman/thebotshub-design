@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Архив: первые экраны крупным текстом</title><meta name="robots" content="noindex"><style>
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: #f4f4f2; color: #111; font: 400 15px/1.45 system-ui, -apple-system, "Segoe UI", Arial, sans-serif; }
+a { color: inherit; }
+h1, p { margin: 0; }
+.wrap { width: min(1600px, 100% - 2 * clamp(12px, 3vw, 48px)); margin-inline: auto; }
+.top { padding-block: 32px 18px; }
+.top h1 { font-size: 30px; line-height: 1.1; }
+.top p { margin-top: 8px; max-width: 920px; color: #555; }
+.tools { position: sticky; top: 0; z-index: 5; padding-block: 10px; background: #f4f4f2; border-bottom: 1px solid #dedcd6; }
+.tools .wrap { display: flex; flex-wrap: wrap; gap: 6px; }
+.tools button { padding: 7px 12px; font: inherit; font-weight: 600; color: #111; background: #fff; border: 1px solid #d9d8d3;
+  border-radius: 6px; cursor: pointer; }
+.tools button.on { color: #fff; background: #111; border-color: #111; }
+.grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px 20px; margin-top: 26px; }
+.item { display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: 0; min-width: 0; }
+.cap { display: flex; flex-wrap: wrap; align-items: center; align-content: start; gap: 2px 10px; margin-bottom: 10px; cursor: pointer; }
+.cap input { width: 18px; height: 18px; margin: 0; }
+.cap span { color: #666; }
+.screen { position: relative; overflow: hidden; background: #fff; border: 1px solid #d9d8d3; border-radius: 8px; }
+.screen iframe { position: absolute; top: 0; left: 0; border: 0; transform-origin: 0 0; }
+.item:has(input:checked) .screen { outline: 3px solid #111; outline-offset: 3px; }
+.open { justify-self: start; margin-top: 8px; color: #555; }
+.grp { grid-column: 1 / -1; margin: 16px 0 -16px; font-size: 22px; line-height: 1.2; }
+.tools .sep { width: 1px; margin: 4px 6px; background: #d9d8d3; }
+.tools .lbl { flex: none; align-self: center; margin-right: 2px; font-size: 14px; color: #555; }
+.tools .oleg, .tools .who, .tools .osty { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.tools .oleg { margin-top: 6px; }
+.tools .who { gap: 4px; }
+.tools .who button { padding: 2px; line-height: 0; border-radius: 50%; }
+.tools .who img { width: 32px; height: 32px; object-fit: cover; object-position: 50% 0; background: #ececea; border-radius: 50%; }
+.tools .who button.on { outline: 2px solid #111; outline-offset: 1px; }
+.tools button:disabled { color: #b5b5b0; cursor: default; }
+.tools .oleg input { width: 170px; padding: 7px 10px; font: inherit; color: #111; background: #fff; border: 1px solid #d9d8d3;
+  border-radius: 8px; }
+.tools .pals { margin-top: 6px; }
+.tools .sw { display: inline-flex; margin-right: 8px; vertical-align: -2px; border: 1px solid #d9d8d3; border-radius: 3px; overflow: hidden; }
+.tools .sw b { width: 8px; height: 14px; }
+.tools .palnote { margin-top: 8px; font-size: 14px; color: #555; }
+/* на телефоне кнопки в одну строку с прокруткой вбок, иначе панель закрывает треть экрана */
+@media (max-width: 700px) {
+  .tools .wrap { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .tools button, .tools input, .tools .who, .tools .osty { flex: none; }
+  .tools .oleg, .tools .who, .tools .osty { flex-wrap: nowrap; }
+  .tools .oleg { overflow-x: auto; scrollbar-width: none; }
+}
+.bar { position: sticky; bottom: 0; z-index: 5; display: flex; align-items: center; gap: 12px; margin-top: 36px;
+  padding: 12px clamp(12px, 3vw, 48px); background: #111; color: #fff; }
+.bar button { padding: 8px 14px; font: inherit; font-weight: 600; border: 0; border-radius: 6px; background: #fff; cursor: pointer; }
+/* телефоны рядом: это доска сравнения вариантов, а не плитки на сайте */
+@media (min-width: 700px) { .grid[data-dev="phone"] { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1100px) { .grid[data-dev="phone"] { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+</style></head>
+<body>
+<header class="top wrap"><h1>Архив: первые экраны крупным текстом</h1>
+<p>Сверху выбранные экраны: Г1, Г2, Г27 и Г60, рядом с Г2 его вариации с фото Oleg, Г2.1…Г2.5. Ниже тринадцать новых в том же стиле, Г61…Г73: крупный текст, сплошной фон и одна мысль на экран. Кнопки «Логотип» меняют логотип, строка Oleg меняет человека, стиль, имя и подпись во всех экранах, где он есть. Цвет Ц15 «Розовая жвачка». Понравившиеся отмечаются галочкой, коды копируются кнопкой внизу.</p><p><a href="../first/index.html">Итоговые экраны</a></p></header>
+<div class="tools"><div class="wrap"><button type="button" data-dev="phone">Телефон 390×844</button><button type="button" data-dev="laptop">Ноутбук 1440×900</button><button type="button" data-dev="desktop">Монитор 1920×1080</button><span class="sep"></span><span class="lbl">Логотип</span><button type="button" data-logo="meet">meetoleg.ai</button><button type="button" data-logo="try">tryoleg.ai</button><button type="button" data-logo="ru">Олег AI</button></div><div class="wrap oleg"><span class="lbl">Oleg</span><span class="who" id="who"></span><span class="sep"></span><span class="osty" id="osty"></span><span class="sep"></span><input id="oname" maxlength="24" aria-label="Имя"><input id="otitle" maxlength="40" aria-label="Подпись"></div></div>
+<main class="wrap"><div class="grid" data-dev="laptop"><h2 class="grp">Выбранные</h2><article class="item">
+<label class="cap"><input type="checkbox" value="Г1"><b>Г1. Постер</b><span>«Автоматизируйте», огромное сменное слово: мессенджеры, чат-боты, сайты, платформы, оплаты, рассылки, и «при помощи AI»</span></label>
+<div class="screen"><iframe src="g1/index.html" data-src="g1/index.html" title="Г1"></iframe></div>
+<a class="open" href="g1/index.html" target="_blank">Открыть отдельно</a>
+</article><article class="item">
+<label class="cap"><input type="checkbox" value="Г2"><b>Г2. Зачёркнутое</b><span>коралловый экран: технические хлопоты зачёркиваются, остаётся «Автоматизируйте техническую часть бизнеса при помощи AI»</span></label>
+<div class="screen"><iframe src="g2/index.html" data-src="g2/index.html" title="Г2"></iframe></div>
+<a class="open" href="g2/index.html" target="_blank">Открыть отдельно</a>
+</article><article class="item">
+<label class="cap"><input type="checkbox" value="Г2.1"><b>Г2.1. Зачёркнутое с фото</b><span>то же зачёркнутое, справа крупно фото Oleg с подписью вместо переписки</span></label>
+<div class="screen"><iframe src="g2-1/index.html" data-src="g2-1/index.html" title="Г2.1"></iframe></div>
+<a class="open" href="g2-1/index.html" target="_blank">Открыть отдельно</a>
+</article><article class="item">
+<label class="cap"><input type="checkbox" value="Г2.2"><b>Г2.2. Заголовок над фото</b><span>зачёркнутое, главная мысль во всю ширину строки, под ней справа фото Oleg</span></label>
+<div class="screen"><iframe src="g2-2/index.html" data-src="g2-2/index.html" title="Г2.2"></iframe></div>
+<a class="open" href="g2-2/index.html" target="_blank">Открыть отдельно</a>
+</article><article class="item">
+<label class="cap"><input type="checkbox" value="Г2.3"><b>Г2.3. Заголовок поверх фото</b><span>крупный Oleg справа, главная мысль во всю ширину строки идёт поверх его худи, как на обложке</span></label>
+<div class="screen"><iframe src="g2-3/index.html" data-src="g2-3/index.html" title="Г2.3"></iframe></div>
+<a class="open" href="g2-3/index.html" target="_blank">Открыть отдельно</a>
+</article><article class="item">
+<label class="cap"><input type="checkbox" value="Г2.4"><b>Г2.4. Фото в круге</b><span>Oleg в жёлтом круге справа сверху, главная мысль во всю ширину строки внизу</span></label>
+<div class="screen"><iframe src="g2-4/index.html" data-src="g2-4/index.html" title="Г2.4"></iframe></div>
+<a class="open" href="g2-4/index.html" target="_blank">Открыть отдельно</a>
+</article><article class="item">
+<label class="cap"><input type="checkbox" value="Г2.5"><b>Г2.5. Фото слева</b><span>как Г2.3, только крупный Oleg слева, а зачёркнутое справа</span></label>
+<div class="screen"><iframe src="g2-5/index.html" data-src="g2-5/index.html" title="Г2.5"></iframe></div>
+<a class="open" href="g2-5/index.html" target="_blank">Открыть отдельно</a>
+</article><article class="item">
+<label class="cap"><input type="checkbox" value="Г27"><b>Г27. Цифры во весь экран</b><span>коралловый экран, огромное число людей в базах и ещё две живые цифры, досчитывают при загрузке</span></label>
+<div class="screen"><iframe src="g27/index.html" data-src="g27/index.html" title="Г27"></iframe></div>
+<a class="open" href="g27/index.html" target="_blank">Открыть отдельно</a>
+</article><article class="item">
+<label class="cap"><input type="checkbox" value="Г60"><b>Г60. Своя просьба</b><span>чёрный экран и настоящее поле: пишете просьбу, AI Technical Director отвечает, что и где поменяет</span></label>
+<div class="screen"><iframe src="g60/index.html" data-src="g60/index.html" title="Г60"></iframe></div>
+<a class="open" href="g60/index.html" target="_blank">Открыть отдельно</a>
+</article><h2 class="grp">Крупный текст</h2><article class="item">
+<label class="cap"><input type="checkbox" value="Г61"><b>Г61. Заголовок во весь экран</b><span>главная мысль огромным шрифтом, под «при помощи AI» дорисовывается маркер</span></label>
+<div class="screen"><iframe src="g61/index.html" data-src="g61/index.html" title="Г61"></iframe></div>
+<a class="open" href="g61/index.html" target="_blank">Открыть отдельно</a>
+</article><article class="item">
+<label class="cap"><input type="checkbox" value="Г62"><b>Г62. Чей блог</b><span>чёрный экран: техническую часть вашего блога, клуба, курса или канала ведёт AI, слово меняется</span></label>
+<div class="screen"><iframe src="g62/index.html" data-src="g62/index.html" title="Г62"></iframe></div>
+<a class="open" href="g62/index.html" target="_blank">Открыть отдельно</a>
+</article><article class="item">
+<label class="cap"><input type="checkbox" value="Г63"><b>Г63. Вы и AI</b><span>розовый экран: что делаете вы и что в это время делает AI, пары меняются</span></label>
+<div class="screen"><iframe src="g63/index.html" data-src="g63/index.html" title="Г63"></iframe></div>
+<a class="open" href="g63/index.html" target="_blank">Открыть отдельно</a>
+</article><article class="item">
+<label class="cap"><input type="checkbox" value="Г64"><b>Г64. Один чат</b><span>жёлтый экран: огромная цифра отсчитывает от пяти до одного, один чат вместо пяти кабинетов</span></label>
+<div class="screen"><iframe src="g64/index.html" data-src="g64/index.html" title="Г64"></iframe></div>
+<a class="open" href="g64/index.html" target="_blank">Открыть отдельно</a>
+</article><article class="item">
+<label class="cap"><input type="checkbox" value="Г65"><b>Г65. Цена везде</b><span>чёрный экран: одно сообщение, и новая цена везде, первая цифра огромной цены меняется</span></label>
+<div class="screen"><iframe src="g65/index.html" data-src="g65/index.html" title="Г65"></iframe></div>
+<a class="open" href="g65/index.html" target="_blank">Открыть отдельно</a>
+</article><article class="item">
+<label class="cap"><input type="checkbox" value="Г66"><b>Г66. Принять</b><span>техническую часть делает AI, ваша работа: огромная кнопка «Принять», она нажимается</span></label>
+<div class="screen"><iframe src="g66/index.html" data-src="g66/index.html" title="Г66"></iframe></div>
+<a class="open" href="g66/index.html" target="_blank">Открыть отдельно</a>
+</article><article class="item">
+<label class="cap"><input type="checkbox" value="Г67"><b>Г67. Нет</b><span>розовый экран: нужно ли разбираться в чат-ботах, сайтах и платформах, огромное «Нет»</span></label>
+<div class="screen"><iframe src="g67/index.html" data-src="g67/index.html" title="Г67"></iframe></div>
+<a class="open" href="g67/index.html" target="_blank">Открыть отдельно</a>
+</article><article class="item">
+<label class="cap"><input type="checkbox" value="Г68"><b>Г68. Это AI</b><span>у вашего блога теперь есть технический директор, огромное «Это AI», рядом он сам</span></label>
+<div class="screen"><iframe src="g68/index.html" data-src="g68/index.html" title="Г68"></iframe></div>
+<a class="open" href="g68/index.html" target="_blank">Открыть отдельно</a>
+</article><article class="item">
+<label class="cap"><input type="checkbox" value="Г69"><b>Г69. Переключатель</b><span>жёлтый экран: техническая часть бизнеса, огромный переключатель с «Вручную» на «AI»</span></label>
+<div class="screen"><iframe src="g69/index.html" data-src="g69/index.html" title="Г69"></iframe></div>
+<a class="open" href="g69/index.html" target="_blank">Открыть отдельно</a>
+</article><article class="item">
+<label class="cap"><input type="checkbox" value="Г70"><b>Г70. Одно поле</b><span>розовый экран: что автоматизировать в блоге, в огромном поле печатаются просьбы, можно написать свою</span></label>
+<div class="screen"><iframe src="g70/index.html" data-src="g70/index.html" title="Г70"></iframe></div>
+<a class="open" href="g70/index.html" target="_blank">Открыть отдельно</a>
+</article><article class="item">
+<label class="cap"><input type="checkbox" value="Г71"><b>Г71. Столбиком</b><span>чёрный экран: мессенджеры, чат-боты, сайты и платформы столбиком, их ведёт AI</span></label>
+<div class="screen"><iframe src="g71/index.html" data-src="g71/index.html" title="Г71"></iframe></div>
+<a class="open" href="g71/index.html" target="_blank">Открыть отдельно</a>
+</article><article class="item">
+<label class="cap"><input type="checkbox" value="Г72"><b>Г72. Две буквы</b><span>розовый экран: огромные AI в начале фразы «ведёт техническую часть вашего бизнеса»</span></label>
+<div class="screen"><iframe src="g72/index.html" data-src="g72/index.html" title="Г72"></iframe></div>
+<a class="open" href="g72/index.html" target="_blank">Открыть отдельно</a>
+</article><article class="item">
+<label class="cap"><input type="checkbox" value="Г73"><b>Г73. Как сообщение</b><span>настроить бота, сайт и оплаты так же просто, как написать сообщение, просьба огромным пузырём</span></label>
+<div class="screen"><iframe src="g73/index.html" data-src="g73/index.html" title="Г73"></iframe></div>
+<a class="open" href="g73/index.html" target="_blank">Открыть отдельно</a>
+</article></div></main>
+<div class="bar">Выбрано: <b id="sel">пока ничего</b><button type="button" id="copy">Скопировать коды</button></div>
+<script>const DATA = {"dev": {"phone": [390, 844], "laptop": [1440, 900], "desktop": [1920, 1080]}, "shown": "laptop", "key": "first", "prefix": "Первый экран", "styles": [], "palettes": [], "logos": [["meet", "meetoleg.ai"], ["try", "tryoleg.ai"], ["ru", "Олег AI"]], "oleg": {"persons": [{"key": "oleg", "name": "Oleg", "src": {"photo": "oleg/full-curly-photo", "paint": "oleg/sheet1-2", "film": "oleg/full-curly-3d", "flat": "oleg/sheet1-4", "clay": "oleg/sheet1-5", "line": "oleg/sheet1-6", "anime": "oleg/sheet1-7", "toy": "oleg/toy-oleg", "cartoon": "oleg/sheet1-9"}}, {"key": "cap", "name": "Oleg в кепке", "src": {"photo": "oleg/full-cap-photo", "film": "oleg/full-cap-3d", "toy": "oleg/toy-cap"}}, {"key": "p1", "name": "Русые волны", "src": {"photo": "oleg/sheet2-1", "film": "oleg/sheet3-1", "cartoon": "oleg/sheet4-1", "toy": "oleg/toy-p1"}}, {"key": "p2", "name": "Борода", "src": {"photo": "oleg/sheet2-2", "film": "oleg/sheet3-2", "cartoon": "oleg/sheet4-2", "toy": "oleg/toy-p2"}}, {"key": "p3", "name": "Лысый в очках", "src": {"photo": "oleg/sheet2-3", "film": "oleg/sheet3-3", "cartoon": "oleg/sheet4-3", "toy": "oleg/toy-p3"}}, {"key": "p4", "name": "Рыжий", "src": {"photo": "oleg/sheet2-4", "film": "oleg/sheet3-4", "cartoon": "oleg/sheet4-4", "toy": "oleg/toy-p4"}}, {"key": "p5", "name": "Очки и водолазка", "src": {"photo": "oleg/sheet2-5", "film": "oleg/sheet3-5", "cartoon": "oleg/sheet4-5", "toy": "oleg/toy-p5"}}, {"key": "p6", "name": "Твисты", "src": {"photo": "oleg/sheet2-6", "film": "oleg/sheet3-6", "cartoon": "oleg/sheet4-6", "toy": "oleg/toy-p6"}}, {"key": "p7", "name": "Седой в очках", "src": {"photo": "oleg/sheet2-7", "film": "oleg/sheet3-7", "cartoon": "oleg/sheet4-7"}}, {"key": "p8", "name": "Пучок", "src": {"photo": "oleg/sheet2-8", "film": "oleg/sheet3-8", "cartoon": "oleg/sheet4-8", "toy": "oleg/toy-p8"}}, {"key": "p9", "name": "Блондин", "src": {"photo": "oleg/sheet2-9", "toy": "oleg/toy-p9"}}, {"key": "beanie", "name": "В шапке", "src": {"toy": "oleg/toy-beanie"}}, {"key": "undercut", "name": "Андеркат", "src": {"toy": "oleg/toy-undercut"}}], "styles": [["photo", "Фото"], ["paint", "Живопись"], ["film", "3D"], ["flat", "Плоская"], ["clay", "Пластилин"], ["line", "Линия"], ["anime", "Аниме"], ["toy", "Игрушка"], ["cartoon", "Мультяшный"]], "name": "Oleg", "title": "AI Technical Director", "pic": "../../src/illustrations/crew/"}, "tall": false};
+const D = DATA.dev, grid = document.querySelector('.grid'), items = [...grid.querySelectorAll('.item')];
+const tabs = [...document.querySelectorAll('.tools button[data-dev]')], VIEW = DATA.key + '-view', KEY = DATA.key + '-chosen';
+function get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (e) { return d; } }
+function put(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+let dev = D[get(VIEW, '')] ? get(VIEW, '') : DATA.shown;
+function fit() {
+  const [w, h] = D[dev];
+  grid.dataset.dev = dev;
+  tabs.forEach(t => t.classList.toggle('on', t.dataset.dev === dev));
+  for (const it of items) {
+    const box = it.querySelector('.screen'), f = box.querySelector('iframe'), s = box.clientWidth / w;
+    const hh = DATA.tall && +it.dataset.h ? +it.dataset.h : h;   // блок сообщил свою высоту (site_blocks.py)
+    f.style.width = w + 'px'; f.style.height = hh + 'px'; f.style.transform = 'scale(' + s + ')';
+    box.style.height = Math.round(hh * s) + 'px';
+  }
+  put(VIEW, dev);
+}
+tabs.forEach(t => t.addEventListener('click', () => { dev = t.dataset.dev; fit(); }));
+addEventListener('resize', fit);
+fit();
+// Блоки разной высоты (DATA.tall): страница варианта присылает высоту содержимого, рамка растёт под неё
+if (DATA.tall) addEventListener('message', ev => {
+  const h = ev.data && ev.data.blockH, it = h && items.find(x => x.querySelector('iframe').contentWindow === ev.source);
+  if (it && +it.dataset.h !== h) { it.dataset.h = h; fit(); }
+});
+// Рамка грузит страницу варианта. В странице одним файлом (site_bundle.py) варианты лежат в BUNDLE и идут через srcdoc
+function load(f, sty, pal, lg) {
+  if (window.BUNDLE) { const doc = BUNDLE.page(f.dataset.src, sty, pal, lg); if (f.srcdoc !== doc) f.srcdoc = doc; return; }
+  const url = f.dataset.src + query(sty, pal, lg);
+  if (f.getAttribute('src') !== url) f.setAttribute('src', url);
+}
+// Логотип по умолчанию уже стоит в странице варианта, ?l= нужен только другому
+function query(sty, pal, lg) {
+  const q = [sty && 's=' + sty, pal && 'c=' + pal, lg && lg !== (G[0] || [])[0] && 'l=' + lg, oq()].filter(Boolean).join('&');
+  return q ? '?' + q : '';
+}
+// Стиль иллюстраций, если он есть: рамки получают адрес с ?s=<стиль>, выбор помнится и идёт в скопированный текст
+const S = DATA.styles || [], stys = [...document.querySelectorAll('.tools button[data-sty]')], STY = DATA.key + '-style';
+let sty = S.some(x => x[0] === get(STY, '')) ? get(STY, '') : (S[0] || [])[0];
+// Палитра, если она есть (site_colors.py): рамки получают ?c=<ключ>, имя и о чём она видно под кнопками
+const P = DATA.palettes || [], pals = [...document.querySelectorAll('.tools button[data-pal]')], PAL = DATA.key + '-pal';
+let pal = P.some(x => x[0] === get(PAL, '')) ? get(PAL, '') : (P[0] || [])[0];
+// Логотип, если вариантов несколько (site_first.py): рамки получают ?l=<ключ>, выбор помнится и идёт в скопированный текст
+const G = DATA.logos || [], lgs = [...document.querySelectorAll('.tools button[data-logo]')], LG = DATA.key + '-logo';
+let lg = G.some(x => x[0] === get(LG, '')) ? get(LG, '') : (G[0] || [])[0];
+// Все рамки разом телефон не тянет, поэтому в странице одним файлом живут только рамки у экрана, дальние выгружаются
+const near = new Set();
+function paint() {
+  stys.forEach(b => b.classList.toggle('on', b.dataset.sty === sty));
+  pals.forEach(b => b.classList.toggle('on', b.dataset.pal === pal));
+  lgs.forEach(b => b.classList.toggle('on', b.dataset.logo === lg));
+  const p = P.find(x => x[0] === pal);
+  if (p) document.getElementById('palnote').textContent = p[1] + ' ' + p[2] + ': ' + p[3];
+  for (const it of items) {
+    const f = it.querySelector('iframe'), a = it.querySelector('.open');
+    if (!window.BUNDLE || near.has(f)) load(f, sty, pal, lg);
+    if (a) a.href = f.dataset.src + query(sty, pal, lg);
+  }
+  if (sty) put(STY, sty);
+  if (pal) put(PAL, pal);
+  if (lg) put(LG, lg);
+}
+stys.forEach(b => b.addEventListener('click', () => { sty = b.dataset.sty; paint(); }));
+pals.forEach(b => b.addEventListener('click', () => { pal = b.dataset.pal; paint(); }));
+lgs.forEach(b => b.addEventListener('click', () => { lg = b.dataset.logo; paint(); }));
+// Конструктор Oleg (site_first.py): человек, стиль, имя и подпись во всех рамках через ?o=, ?n= и ?t=. В файле одной
+// страницей картинок других людей нет, там строки не видно
+const O = window.BUNDLE ? null : DATA.oleg, OK = DATA.key + '-oleg';
+const ost = O ? Object.assign({ person: O.persons[0].key, style: 'photo', name: O.name, title: O.title }, get(OK, {})) : null;
+const operson = () => O.persons.find(x => x.key === ost.person) || O.persons[0];
+const ofirst = p => (O.styles.find(([k]) => p.src[k]) || ['photo'])[0];   // у новых людей есть только игрушка
+function oq() {
+  if (!O) return '';
+  const p = operson(), src = p.src[ost.style] || p.src[ofirst(p)], q = new URLSearchParams();
+  if (src !== O.persons[0].src.photo) q.set('o', src);
+  if (ost.name !== O.name) q.set('n', ost.name);
+  if (ost.title !== O.title) q.set('t', ost.title);
+  return q.toString();
+}
+function obtn(text, on, pick) {
+  const b = document.createElement('button');
+  b.type = 'button'; b.className = on ? 'on' : ''; b.onclick = () => { pick(); opaint(); paint(); };
+  if (typeof text === 'string') b.textContent = text; else b.append(text);
+  return b;
+}
+function opaint() {
+  const p = operson();
+  if (!p.src[ost.style]) ost.style = ofirst(p);
+  document.getElementById('who').replaceChildren(...O.persons.map(x => {
+    const i = document.createElement('img');
+    i.src = O.pic + (x.src[ost.style] || x.src[ofirst(x)]) + '.webp'; i.alt = x.name;
+    const b = obtn(i, x.key === p.key, () => { ost.person = x.key; });
+    b.title = x.name;
+    return b;
+  }));
+  document.getElementById('osty').replaceChildren(...O.styles.map(([k, n]) => {
+    const b = obtn(n, k === ost.style, () => { ost.style = k; });
+    b.disabled = !p.src[k];
+    return b;
+  }));
+  put(OK, ost);
+}
+if (O) {
+  let wait;
+  for (const [id, k] of [['oname', 'name'], ['otitle', 'title']]) {
+    const box = document.getElementById(id);
+    box.value = ost[k];
+    box.addEventListener('input', () => { ost[k] = box.value; put(OK, ost); clearTimeout(wait); wait = setTimeout(paint, 400); });
+  }
+  opaint();
+} else if (DATA.oleg) document.querySelector('.tools .oleg').hidden = true;
+if (S.length || P.length || G.length || O) paint();
+if (window.BUNDLE) {
+  const io = new IntersectionObserver(es => es.forEach(x => {
+    const f = x.target.querySelector('iframe');
+    if (x.isIntersecting) { near.add(f); load(f, sty, pal, lg); } else { near.delete(f); f.removeAttribute('srcdoc'); }
+  }), { rootMargin: '600px 0px' });
+  items.forEach(it => io.observe(it.querySelector('.screen')));
+}
+const boxes = [...document.querySelectorAll('.cap input')], out = document.getElementById('sel');
+function show() { const v = boxes.filter(b => b.checked).map(b => b.value); out.textContent = v.length ? v.join(', ') : 'пока ничего'; put(KEY, v); }
+const chosen = get(KEY, []);
+boxes.forEach(b => { b.checked = chosen.includes(b.value); b.addEventListener('change', show); });
+show();
+document.getElementById('copy').addEventListener('click', () => {
+  const code = (S.find(x => x[0] === sty) || [])[1], pcode = (P.find(x => x[0] === pal) || [])[1], btn = document.getElementById('copy');
+  const gname = (G.find(x => x[0] === lg) || [])[1];
+  const text = DATA.prefix + ': ' + out.textContent + (code ? ', стиль ' + code : '') + (pcode ? ', цвет ' + pcode : '')
+    + (G.length > 1 && gname ? ', логотип ' + gname : '')
+    + (O ? ', Oleg: ' + operson().name + ', ' + O.styles.find(x => x[0] === ost.style)[1] + (ost.name !== O.name ? ', имя «' + ost.name + '»' : '')
+      + (ost.title !== O.title ? ', подпись «' + ost.title + '»' : '') : '');
+  const done = () => { btn.textContent = 'Скопировано'; };
+  if (navigator.clipboard) navigator.clipboard.writeText(text).then(done, () => fallback(text, done)); else fallback(text, done);
+});
+function fallback(text, done) {
+  const ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select();
+  try { document.execCommand('copy'); done(); } catch (e) {} ta.remove();
+}
+</script>
+</body></html>

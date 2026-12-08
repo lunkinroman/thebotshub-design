@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ru" data-pal="gum"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Блок Б70. Всё в одной системе</title><meta name="robots" content="noindex">
+<link rel="stylesheet" href="../../../src/site/tokens.css"><style>*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 var(--text)/1.5 var(--font); font-variant-numeric: lining-nums;
+  -webkit-font-smoothing: antialiased; --accent-text: var(--accent-ink, var(--accent)); }
+img { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+h2, h3, p, ul, ol, figure, dl { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+.blk { padding-block: var(--section); }
+.wrap { width: min(var(--wrap), 100% - var(--gutter) * 2); margin-inline: auto; }
+.grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 112px); }
+.h2 { font-size: clamp(36px, 5.4vw, 88px); font-weight: 400; line-height: .98; letter-spacing: -0.035em; }
+.h3 { font-size: clamp(20px, 1.7vw, 28px); font-weight: 500; line-height: 1.15; letter-spacing: -0.015em; }
+.lede { max-width: 32em; margin-top: clamp(18px, 2vw, 28px); font-size: clamp(18px, 1.6vw, 26px); line-height: 1.35; letter-spacing: -0.01em; color: var(--sub); }
+.sub { color: var(--sub); }
+.head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 32px; }
+.head .more { padding-bottom: .4em; text-decoration: underline; text-underline-offset: 4px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: .6em; min-height: 56px; padding: 0 1.5em; font-size: 17px;
+  font-weight: 600; color: var(--on-btn, #fff); background: var(--btn, var(--ink)); border-radius: var(--r-btn); white-space: nowrap; }
+.btn.sm { min-height: 36px; padding: 0 14px; font-size: 14px; }
+.btn.ghost { color: var(--ink); background: none; box-shadow: inset 0 0 0 1.5px var(--ink); }
+.card { background: var(--card); border-radius: var(--r-card); --accent-text: var(--accent-ink, var(--accent)); }
+.tag { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; font-size: 15px; background: var(--bg); border: 1px solid var(--line); border-radius: 999px; --accent-text: var(--accent-ink, var(--accent)); }
+.mk { background: linear-gradient(transparent 62%, var(--accent) 62%, var(--accent) 92%, transparent 92%); -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.u { text-decoration: underline; text-decoration-thickness: .06em; text-underline-offset: .12em; }
+.pearl-bg { background: radial-gradient(50% 60% at 85% 80%, rgb(255 200 235 / .8) 0%, transparent 70%), linear-gradient(115deg, #fbf3ff 0%, #e7f0ff 28%, #fff4e6 52%, #ffe6f4 76%, #eef9ff 100%); }
+.icon { flex: none; }
+.lg { flex: none; display: block; background: var(--surface, #fff); border-radius: 24%; box-shadow: 0 0 0 1px rgb(0 0 0 / .07); --accent-text: var(--accent-ink, var(--accent)); }
+.ava { display: grid; place-items: center; flex: none; width: 44px; height: 44px; font-size: 18px; font-weight: 600; color: var(--on-dark, #fff);
+  background: var(--dark, var(--ink)); border-radius: 50%; --accent-text: var(--accent); }
+.nw { white-space: nowrap; }
+.chat { display: grid; gap: 12px; }
+.msg { justify-self: start; max-width: 88%; padding: 12px 16px; font-size: 16px; line-height: 1.45; border-radius: 18px; }
+.msg.me { justify-self: end; background: var(--accent); border-bottom-right-radius: 6px; --bg: var(--a-bg, #fff); --card: var(--a-card, #f6f5f2); --ink: var(--a-ink, #101010); --sub: var(--a-sub, #6b6b6b); --line: var(--a-line, #e8e7e3); --chip-line: var(--a-chip, #d9d8d3); --surface: var(--a-surface, #fff); --accent-soft: var(--a-soft, #ffe3e4); --btn: var(--a-btn, var(--a-ink, #101010)); --on-btn: var(--a-on-btn, #fff); --accent-ink: var(--a-text, var(--accent)); --accent-text: var(--accent-ink); color: var(--a-color, currentColor); }
+.msg.ai { background: var(--bg); border-bottom-left-radius: 6px; --accent-text: var(--accent-ink, var(--accent)); }
+.msg b { display: block; margin-bottom: 4px; font-size: 13px; font-weight: 600; }
+.msg .acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.sys { justify-self: center; font-size: 13px; color: var(--sub); }
+@media (max-width: 860px) { .grid { grid-template-columns: minmax(0, 1fr); } .msg { max-width: 94%; font-size: 15px; } }
+.n-sys .map { display: grid; grid-template-columns: minmax(0, 1fr) clamp(48px, 7vw, 110px) minmax(0, 1.25fr) clamp(48px, 7vw, 110px) minmax(0, 1fr);
+  grid-template-rows: auto auto; column-gap: 0; row-gap: 16px; margin-top: clamp(32px, 4vw, 56px); }
+.n-sys .cap { font-size: 14px; color: var(--sub); }
+.n-sys .cap.c { grid-column: 3; text-align: center; } .n-sys .cap.r { grid-column: 5; }
+.n-sys .side { display: grid; grid-auto-rows: 1fr; align-items: center; gap: 8px; }
+.n-sys .side li { display: flex; align-items: center; gap: 12px; padding: 8px 12px 8px 8px; font-size: 16px; background: var(--card); border-radius: 14px; --accent-text: var(--accent-ink, var(--accent)); }
+.n-sys .wires { width: 100%; height: 100%; overflow: visible; }
+.n-sys .wires path { fill: none; stroke: #ff2d8a; stroke-width: 1.5; stroke-opacity: .45; vector-effect: non-scaling-stroke; }
+.n-sys .core { align-self: center; display: grid; gap: 14px; padding: clamp(20px, 2.4vw, 32px); background: radial-gradient(50% 60% at 85% 80%, rgb(255 200 235 / .8) 0%, transparent 70%), linear-gradient(115deg, #fbf3ff 0%, #e7f0ff 28%, #fff4e6 52%, #ffe6f4 76%, #eef9ff 100%); border-radius: var(--r-card);
+  box-shadow: 0 30px 60px -30px rgb(40 20 60 / .4); }
+.n-sys .core h3 { font-size: clamp(26px, 2.6vw, 40px); font-weight: 400; line-height: 1.05; letter-spacing: -0.03em; }
+.n-sys .core ul { display: flex; flex-wrap: wrap; gap: 6px; }
+.n-sys .core ul li { padding: 4px 10px; font-size: 13px; background: rgb(255 255 255 / .7); border-radius: 999px; }
+.n-sys .core .msg { max-width: 100%; }
+@media (max-width: 860px) { .n-sys .map { grid-template-columns: minmax(0, 1fr); }
+  .n-sys .cap.c, .n-sys .cap.r { grid-column: 1; text-align: left; } .n-sys .wires { display: none; }
+  .n-sys .side { display: flex; flex-wrap: wrap; } .n-sys .side li { padding-right: 12px; } .n-sys .cap.c { order: 1; } .n-sys .core { order: 2; }
+  .n-sys .cap.r { order: 3; } .n-sys .side.r { order: 4; } }</style><style>:root[data-pal="gum"] { --bg: #ffffff; --card: #fff3fb; --ink: #000000; --sub: #545454; --line: #f3dcec; --chip-line: #e6c7dc; --accent: #ff90e8; --accent-soft: #ffc900; --on-accent: #000000; --accent-ink: #c4008c; --accent-text: var(--accent-ink); --a-bg: #ffffff; --a-card: #fff3fb; --a-ink: #000000; --a-sub: #545454; --a-line: #f3dcec; --a-chip: #e6c7dc; --a-surface: #ffffff; --a-soft: #ffc900; --a-color: #000000; --a-text: #c4008c; }
+:root[data-pal="gum"] .gv.bg-coral h1 em { text-decoration: underline; text-decoration-thickness: .06em; text-underline-offset: .12em; }
+:root[data-pal="gum"] .gv:not(.bg-ink):not(.bg-coral) h1 em { color: inherit; text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: .5em; text-underline-offset: -.36em; text-decoration-skip-ink: none; }</style><script>(() => { if (parent === window) return;
+  const send = () => parent.postMessage({ blockH: Math.ceil(document.body.getBoundingClientRect().height) }, '*');
+  addEventListener('DOMContentLoaded', () => { send(); if (window.ResizeObserver) new ResizeObserver(send).observe(document.body); });
+  addEventListener('load', send); })();</script></head>
+<body>
+<div class="page"><section class="blk n-sys"><div class="wrap">
+<div class="head"><div><h2 class="h2">Все сервисы <span class="mk">в одной системе</span></h2>
+<p class="lede">Мессенджеры, кассы, платформы и таблицы связаны вокруг вашего проекта. Управляете всем из рабочего чата: пишете, что поменять, и AI Technical Director вносит правку там, где она нужна.</p></div></div>
+<div class="map"><span class="cap">Мессенджеры</span><span class="cap c">Рабочий чат</span><span class="cap r">Кассы, платформы, таблицы</span>
+<ul class="side l"><li><img class="lg" src="../../../src/site/logos/telegram.svg" alt="Telegram" width="36" height="36"><span>Telegram</span></li><li><img class="lg" src="../../../src/site/logos/instagram.svg" alt="Instagram" width="36" height="36"><span>Instagram</span></li><li><img class="lg" src="../../../src/site/logos/whatsapp.svg" alt="WhatsApp" width="36" height="36"><span>WhatsApp</span></li><li><img class="lg" src="../../../src/site/logos/max.svg" alt="MAX" width="36" height="36"><span>MAX</span></li><li><img class="lg" src="../../../src/site/logos/vk.svg" alt="ВКонтакте" width="36" height="36"><span>ВКонтакте</span></li><li><img class="lg" src="../../../src/site/logos/email.svg" alt="Почта" width="36" height="36"><span>Почта</span></li></ul><svg class="wires" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 8.33 C 55 8.33, 45 50, 100 50"/><path d="M0 25.00 C 55 25.00, 45 50, 100 50"/><path d="M0 41.67 C 55 41.67, 45 50, 100 50"/><path d="M0 58.33 C 55 58.33, 45 50, 100 50"/><path d="M0 75.00 C 55 75.00, 45 50, 100 50"/><path d="M0 91.67 C 55 91.67, 45 50, 100 50"/></svg><div class="core"><h3>Ваш проект</h3><ul><li>база людей</li><li>оплаты и доступы</li><li>рассылки</li><li>напоминания</li><li>сводки</li><li>мини-приложение</li></ul><p class="msg me">Поднимаю цену клуба до 2 990 ₽ с 1 декабря</p><div class="msg ai"><b>AI Technical Director</b><p>Новая цена в боте, кассе, таблице и рассылке. Принять?</p></div></div><svg class="wires" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 50 C 55 50, 45 6.25, 100 6.25"/><path d="M0 50 C 55 50, 45 18.75, 100 18.75"/><path d="M0 50 C 55 50, 45 31.25, 100 31.25"/><path d="M0 50 C 55 50, 45 43.75, 100 43.75"/><path d="M0 50 C 55 50, 45 56.25, 100 56.25"/><path d="M0 50 C 55 50, 45 68.75, 100 68.75"/><path d="M0 50 C 55 50, 45 81.25, 100 81.25"/><path d="M0 50 C 55 50, 45 93.75, 100 93.75"/></svg>
+<ul class="side r"><li><img class="lg" src="../../../src/site/logos/lava.svg" alt="lava.top" width="36" height="36"><span>lava.top</span></li><li><img class="lg" src="../../../src/site/logos/yookassa.webp" alt="ЮKassa" width="36" height="36"><span>ЮKassa</span></li><li><img class="lg" src="../../../src/site/logos/getcourse.webp" alt="GetCourse" width="36" height="36"><span>GetCourse</span></li><li><img class="lg" src="../../../src/site/logos/bizon.webp" alt="Бизон 365" width="36" height="36"><span>Бизон 365</span></li><li><img class="lg" src="../../../src/site/logos/tilda.webp" alt="Tilda" width="36" height="36"><span>Tilda</span></li><li><img class="lg" src="../../../src/site/logos/unisender.webp" alt="Unisender" width="36" height="36"><span>Unisender</span></li><li><img class="lg" src="../../../src/site/logos/sheets.svg" alt="Google Таблицы" width="36" height="36"><span>Google Таблицы</span></li><li><img class="lg" src="../../../src/site/logos/amocrm.webp" alt="amoCRM" width="36" height="36"><span>amoCRM</span></li></ul></div>
+</div></section></div>
+</body></html>

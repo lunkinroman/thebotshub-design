@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ru" data-pal="gum"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Блок Б55. Орбита</title><meta name="robots" content="noindex">
+<link rel="stylesheet" href="../../../src/site/tokens.css"><style>*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 var(--text)/1.5 var(--font); font-variant-numeric: lining-nums;
+  -webkit-font-smoothing: antialiased; --accent-text: var(--accent-ink, var(--accent)); }
+img { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+h2, h3, p, ul, ol, figure, dl { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+.blk { padding-block: var(--section); }
+.wrap { width: min(var(--wrap), 100% - var(--gutter) * 2); margin-inline: auto; }
+.grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 112px); }
+.h2 { font-size: clamp(36px, 5.4vw, 88px); font-weight: 400; line-height: .98; letter-spacing: -0.035em; }
+.h3 { font-size: clamp(20px, 1.7vw, 28px); font-weight: 500; line-height: 1.15; letter-spacing: -0.015em; }
+.lede { max-width: 32em; margin-top: clamp(18px, 2vw, 28px); font-size: clamp(18px, 1.6vw, 26px); line-height: 1.35; letter-spacing: -0.01em; color: var(--sub); }
+.sub { color: var(--sub); }
+.head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 32px; }
+.head .more { padding-bottom: .4em; text-decoration: underline; text-underline-offset: 4px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: .6em; min-height: 56px; padding: 0 1.5em; font-size: 17px;
+  font-weight: 600; color: var(--on-btn, #fff); background: var(--btn, var(--ink)); border-radius: var(--r-btn); white-space: nowrap; }
+.btn.sm { min-height: 36px; padding: 0 14px; font-size: 14px; }
+.btn.ghost { color: var(--ink); background: none; box-shadow: inset 0 0 0 1.5px var(--ink); }
+.card { background: var(--card); border-radius: var(--r-card); --accent-text: var(--accent-ink, var(--accent)); }
+.tag { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; font-size: 15px; background: var(--bg); border: 1px solid var(--line); border-radius: 999px; --accent-text: var(--accent-ink, var(--accent)); }
+.mk { background: linear-gradient(transparent 62%, var(--accent) 62%, var(--accent) 92%, transparent 92%); -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.u { text-decoration: underline; text-decoration-thickness: .06em; text-underline-offset: .12em; }
+.pearl-bg { background: radial-gradient(50% 60% at 85% 80%, rgb(255 200 235 / .8) 0%, transparent 70%), linear-gradient(115deg, #fbf3ff 0%, #e7f0ff 28%, #fff4e6 52%, #ffe6f4 76%, #eef9ff 100%); }
+.icon { flex: none; }
+.lg { flex: none; display: block; background: var(--surface, #fff); border-radius: 24%; box-shadow: 0 0 0 1px rgb(0 0 0 / .07); --accent-text: var(--accent-ink, var(--accent)); }
+.ava { display: grid; place-items: center; flex: none; width: 44px; height: 44px; font-size: 18px; font-weight: 600; color: var(--on-dark, #fff);
+  background: var(--dark, var(--ink)); border-radius: 50%; --accent-text: var(--accent); }
+.nw { white-space: nowrap; }
+.chat { display: grid; gap: 12px; }
+.msg { justify-self: start; max-width: 88%; padding: 12px 16px; font-size: 16px; line-height: 1.45; border-radius: 18px; }
+.msg.me { justify-self: end; background: var(--accent); border-bottom-right-radius: 6px; --bg: var(--a-bg, #fff); --card: var(--a-card, #f6f5f2); --ink: var(--a-ink, #101010); --sub: var(--a-sub, #6b6b6b); --line: var(--a-line, #e8e7e3); --chip-line: var(--a-chip, #d9d8d3); --surface: var(--a-surface, #fff); --accent-soft: var(--a-soft, #ffe3e4); --btn: var(--a-btn, var(--a-ink, #101010)); --on-btn: var(--a-on-btn, #fff); --accent-ink: var(--a-text, var(--accent)); --accent-text: var(--accent-ink); color: var(--a-color, currentColor); }
+.msg.ai { background: var(--bg); border-bottom-left-radius: 6px; --accent-text: var(--accent-ink, var(--accent)); }
+.msg b { display: block; margin-bottom: 4px; font-size: 13px; font-weight: 600; }
+.msg .acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.sys { justify-self: center; font-size: 13px; color: var(--sub); }
+@media (max-width: 860px) { .grid { grid-template-columns: minmax(0, 1fr); } .msg { max-width: 94%; font-size: 15px; } }
+.n-orb .grid { align-items: center; }
+.n-orb .orb { position: relative; width: 100%; max-width: 620px; aspect-ratio: 1; margin-inline: auto; container-type: inline-size; }
+.n-orb .orb::before, .n-orb .orb::after { content: ""; position: absolute; border: 1.5px dashed var(--line); border-radius: 50%; }
+.n-orb .orb::before { inset: 19%; } .n-orb .orb::after { inset: 5%; }
+.n-orb .orb .lg { position: absolute; z-index: 1; width: 9.5cqw; height: auto; transform: translate(-50%, -50%);
+  box-shadow: 0 0 0 1px rgb(0 0 0 / .06), 0 10px 24px -12px rgb(40 20 60 / .4); }
+.n-orb .core { position: absolute; top: 50%; left: 50%; z-index: 2; display: grid; gap: 1.6cqw; width: 40%; padding: 3cqw;
+  background: var(--bg); border-radius: 3.4cqw; transform: translate(-50%, -50%); box-shadow: 0 30px 60px -30px rgb(40 20 60 / .45), 0 0 0 1px var(--line); --accent-text: var(--accent-ink, var(--accent)); }
+.n-orb .core .msg { justify-self: stretch; max-width: none; padding: 1.8cqw 2.4cqw; font-size: 2.3cqw; border-radius: 2.6cqw; }
+.n-orb .core small { font-size: 1.9cqw; line-height: 1.3; color: var(--sub); }
+@media (max-width: 600px) { .n-orb .orb { aspect-ratio: auto; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+  .n-orb .orb::before, .n-orb .orb::after { display: none; }
+  .n-orb .orb .lg { position: static; width: 44px; transform: none; }
+  .n-orb .core { position: static; order: -1; width: 100%; margin-bottom: 8px; gap: 10px; padding: 16px; border-radius: 16px; transform: none; }
+  .n-orb .core .msg { padding: 12px 16px; font-size: 15px; border-radius: 18px; } .n-orb .core small { font-size: 13px; } }</style><style>:root[data-pal="gum"] { --bg: #ffffff; --card: #fff3fb; --ink: #000000; --sub: #545454; --line: #f3dcec; --chip-line: #e6c7dc; --accent: #ff90e8; --accent-soft: #ffc900; --on-accent: #000000; --accent-ink: #c4008c; --accent-text: var(--accent-ink); --a-bg: #ffffff; --a-card: #fff3fb; --a-ink: #000000; --a-sub: #545454; --a-line: #f3dcec; --a-chip: #e6c7dc; --a-surface: #ffffff; --a-soft: #ffc900; --a-color: #000000; --a-text: #c4008c; }
+:root[data-pal="gum"] .gv.bg-coral h1 em { text-decoration: underline; text-decoration-thickness: .06em; text-underline-offset: .12em; }
+:root[data-pal="gum"] .gv:not(.bg-ink):not(.bg-coral) h1 em { color: inherit; text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: .5em; text-underline-offset: -.36em; text-decoration-skip-ink: none; }</style><script>(() => { if (parent === window) return;
+  const send = () => parent.postMessage({ blockH: Math.ceil(document.body.getBoundingClientRect().height) }, '*');
+  addEventListener('DOMContentLoaded', () => { send(); if (window.ResizeObserver) new ResizeObserver(send).observe(document.body); });
+  addEventListener('load', send); })();</script></head>
+<body>
+<div class="page"><section class="blk n-orb"><div class="wrap grid">
+<div><h2 class="h2">Все сервисы <span class="mk">вокруг одного проекта</span></h2>
+<p class="lede">Касса, школа, таблица и мессенджеры подключены к карточке проекта. AI Technical Director видит их все и вносит правку там, где она нужна.</p></div>
+<div class="orb"><img style="left: 50.00%; top: 19.00%" class="lg" src="../../../src/site/logos/telegram.svg" alt="Telegram" width="60" height="60"><img style="left: 76.85%; top: 34.50%" class="lg" src="../../../src/site/logos/lava.svg" alt="lava.top" width="60" height="60"><img style="left: 76.85%; top: 65.50%" class="lg" src="../../../src/site/logos/sheets.svg" alt="Google Таблицы" width="60" height="60"><img style="left: 50.00%; top: 81.00%" class="lg" src="../../../src/site/logos/getcourse.webp" alt="GetCourse" width="60" height="60"><img style="left: 23.15%; top: 65.50%" class="lg" src="../../../src/site/logos/instagram.svg" alt="Instagram" width="60" height="60"><img style="left: 23.15%; top: 34.50%" class="lg" src="../../../src/site/logos/amocrm.webp" alt="amoCRM" width="60" height="60"><img style="left: 57.81%; top: 5.68%" class="lg" src="../../../src/site/logos/whatsapp.svg" alt="WhatsApp" width="60" height="60"><img style="left: 71.13%; top: 10.27%" class="lg" src="../../../src/site/logos/max.svg" alt="MAX" width="60" height="60"><img style="left: 82.37%; top: 18.74%" class="lg" src="../../../src/site/logos/vk.svg" alt="ВКонтакте" width="60" height="60"><img style="left: 90.45%; top: 30.27%" class="lg" src="../../../src/site/logos/email.svg" alt="Почта" width="60" height="60"><img style="left: 94.56%; top: 43.74%" class="lg" src="../../../src/site/logos/stars.svg" alt="Звёзды Telegram" width="60" height="60"><img style="left: 94.32%; top: 57.81%" class="lg" src="../../../src/site/logos/yookassa.webp" alt="ЮKassa" width="60" height="60"><img style="left: 89.73%; top: 71.13%" class="lg" src="../../../src/site/logos/prodamus.svg" alt="Prodamus" width="60" height="60"><img style="left: 81.26%; top: 82.37%" class="lg" src="../../../src/site/logos/tbank.webp" alt="Т-Банк" width="60" height="60"><img style="left: 69.73%; top: 90.45%" class="lg" src="../../../src/site/logos/stripe.svg" alt="Stripe" width="60" height="60"><img style="left: 56.26%; top: 94.56%" class="lg" src="../../../src/site/logos/usdt.svg" alt="USDT" width="60" height="60"><img style="left: 42.19%; top: 94.32%" class="lg" src="../../../src/site/logos/tilda.webp" alt="Tilda" width="60" height="60"><img style="left: 28.87%; top: 89.73%" class="lg" src="../../../src/site/logos/bizon.webp" alt="Бизон 365" width="60" height="60"><img style="left: 17.63%; top: 81.26%" class="lg" src="../../../src/site/logos/skillspace.webp" alt="Skillspace" width="60" height="60"><img style="left: 9.55%; top: 69.73%" class="lg" src="../../../src/site/logos/unisender.webp" alt="Unisender" width="60" height="60"><img style="left: 5.44%; top: 56.26%" class="lg" src="../../../src/site/logos/senler.webp" alt="Senler" width="60" height="60"><img style="left: 5.68%; top: 42.19%" class="lg" src="../../../src/site/logos/bitrix24.webp" alt="Битрикс24" width="60" height="60"><img style="left: 10.27%; top: 28.87%" class="lg" src="../../../src/site/logos/kinescope.webp" alt="Kinescope" width="60" height="60"><img style="left: 18.74%; top: 17.63%" class="lg" src="../../../src/site/logos/notion.svg" alt="Notion" width="60" height="60"><img style="left: 30.27%; top: 9.55%" class="lg" src="../../../src/site/logos/salebot.webp" alt="Salebot" width="60" height="60"><img style="left: 43.74%; top: 5.44%" class="lg" src="../../../src/site/logos/chatplace.webp" alt="ChatPlace" width="60" height="60"><div class="core"><small>AI Technical Director</small><p class="msg me">Поднимаю цену клуба до 2 990 ₽ с 1 декабря</p><small>Правка расходится по сервисам проекта</small></div></div>
+</div></section></div>
+</body></html>

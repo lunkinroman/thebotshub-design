@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ru" data-pal="gum"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Блок Б42. Экраны мини-приложения</title><meta name="robots" content="noindex">
+<link rel="stylesheet" href="../../../src/site/tokens.css"><style>*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 var(--text)/1.5 var(--font); font-variant-numeric: lining-nums;
+  -webkit-font-smoothing: antialiased; --accent-text: var(--accent-ink, var(--accent)); }
+img { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+h2, h3, p, ul, ol, figure, dl { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+.blk { padding-block: var(--section); }
+.wrap { width: min(var(--wrap), 100% - var(--gutter) * 2); margin-inline: auto; }
+.grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 112px); }
+.h2 { font-size: clamp(36px, 5.4vw, 88px); font-weight: 400; line-height: .98; letter-spacing: -0.035em; }
+.h3 { font-size: clamp(20px, 1.7vw, 28px); font-weight: 500; line-height: 1.15; letter-spacing: -0.015em; }
+.lede { max-width: 32em; margin-top: clamp(18px, 2vw, 28px); font-size: clamp(18px, 1.6vw, 26px); line-height: 1.35; letter-spacing: -0.01em; color: var(--sub); }
+.sub { color: var(--sub); }
+.head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 32px; }
+.head .more { padding-bottom: .4em; text-decoration: underline; text-underline-offset: 4px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: .6em; min-height: 56px; padding: 0 1.5em; font-size: 17px;
+  font-weight: 600; color: var(--on-btn, #fff); background: var(--btn, var(--ink)); border-radius: var(--r-btn); white-space: nowrap; }
+.btn.sm { min-height: 36px; padding: 0 14px; font-size: 14px; }
+.btn.ghost { color: var(--ink); background: none; box-shadow: inset 0 0 0 1.5px var(--ink); }
+.card { background: var(--card); border-radius: var(--r-card); --accent-text: var(--accent-ink, var(--accent)); }
+.tag { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; font-size: 15px; background: var(--bg); border: 1px solid var(--line); border-radius: 999px; --accent-text: var(--accent-ink, var(--accent)); }
+.mk { background: linear-gradient(transparent 62%, var(--accent) 62%, var(--accent) 92%, transparent 92%); -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.u { text-decoration: underline; text-decoration-thickness: .06em; text-underline-offset: .12em; }
+.pearl-bg { background: radial-gradient(50% 60% at 85% 80%, rgb(255 200 235 / .8) 0%, transparent 70%), linear-gradient(115deg, #fbf3ff 0%, #e7f0ff 28%, #fff4e6 52%, #ffe6f4 76%, #eef9ff 100%); }
+.icon { flex: none; }
+.lg { flex: none; display: block; background: var(--surface, #fff); border-radius: 24%; box-shadow: 0 0 0 1px rgb(0 0 0 / .07); --accent-text: var(--accent-ink, var(--accent)); }
+.ava { display: grid; place-items: center; flex: none; width: 44px; height: 44px; font-size: 18px; font-weight: 600; color: var(--on-dark, #fff);
+  background: var(--dark, var(--ink)); border-radius: 50%; --accent-text: var(--accent); }
+.nw { white-space: nowrap; }
+.chat { display: grid; gap: 12px; }
+.msg { justify-self: start; max-width: 88%; padding: 12px 16px; font-size: 16px; line-height: 1.45; border-radius: 18px; }
+.msg.me { justify-self: end; background: var(--accent); border-bottom-right-radius: 6px; --bg: var(--a-bg, #fff); --card: var(--a-card, #f6f5f2); --ink: var(--a-ink, #101010); --sub: var(--a-sub, #6b6b6b); --line: var(--a-line, #e8e7e3); --chip-line: var(--a-chip, #d9d8d3); --surface: var(--a-surface, #fff); --accent-soft: var(--a-soft, #ffe3e4); --btn: var(--a-btn, var(--a-ink, #101010)); --on-btn: var(--a-on-btn, #fff); --accent-ink: var(--a-text, var(--accent)); --accent-text: var(--accent-ink); color: var(--a-color, currentColor); }
+.msg.ai { background: var(--bg); border-bottom-left-radius: 6px; --accent-text: var(--accent-ink, var(--accent)); }
+.msg b { display: block; margin-bottom: 4px; font-size: 13px; font-weight: 600; }
+.msg .acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.sys { justify-self: center; font-size: 13px; color: var(--sub); }
+@media (max-width: 860px) { .grid { grid-template-columns: minmax(0, 1fr); } .msg { max-width: 94%; font-size: 15px; } }
+.n-scr .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: clamp(32px, 4vw, 56px); }
+.n-scr .c { display: flex; flex-direction: column; gap: 6px; padding: clamp(20px, 2.2vw, 28px); background: var(--card); border-radius: var(--r-card); --accent-text: var(--accent-ink, var(--accent)); }
+.n-scr .c .ui { display: grid; gap: 8px; margin-bottom: 20px; padding: 14px; font-size: 14px; background: var(--bg); border-radius: 14px;
+  box-shadow: 0 1px 2px rgb(0 0 0 / .06); --accent-text: var(--accent-ink, var(--accent)); }
+.n-scr .ui .ln { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; }
+.n-scr .ui .ln.on { border-color: var(--ink); }
+.n-scr .ui .ln em { font-style: normal; font-weight: 600; white-space: nowrap; }
+.n-scr .ui .ln .icon { color: var(--sub); }
+.n-scr .ui .ln.done .icon { color: var(--ink); }
+.n-scr .ui .bt { padding: 10px; font-weight: 600; text-align: center; color: var(--on-dark, #fff); background: var(--dark, var(--ink)); border-radius: 10px; --accent-text: var(--accent); }
+.n-scr .ui .when { font-size: 18px; font-weight: 500; letter-spacing: -0.01em; }
+.n-scr .ui .bar { height: 6px; background: var(--card); border-radius: 3px; --accent-text: var(--accent-ink, var(--accent)); }
+.n-scr .ui .bar i { display: block; width: 72%; height: 100%; background: var(--accent); border-radius: 3px; --bg: var(--a-bg, #fff); --card: var(--a-card, #f6f5f2); --ink: var(--a-ink, #101010); --sub: var(--a-sub, #6b6b6b); --line: var(--a-line, #e8e7e3); --chip-line: var(--a-chip, #d9d8d3); --surface: var(--a-surface, #fff); --accent-soft: var(--a-soft, #ffe3e4); --btn: var(--a-btn, var(--a-ink, #101010)); --on-btn: var(--a-on-btn, #fff); --accent-ink: var(--a-text, var(--accent)); --accent-text: var(--accent-ink); color: var(--a-color, currentColor); }
+.n-scr .ui .gd { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.n-scr .ui .gd > span { display: grid; align-content: end; aspect-ratio: 3 / 4; padding: 8px; font-size: 11px; font-weight: 600; line-height: 1.15;
+  background: radial-gradient(50% 60% at 85% 80%, rgb(255 200 235 / .8) 0%, transparent 70%), linear-gradient(115deg, #fbf3ff 0%, #e7f0ff 28%, #fff4e6 52%, #ffe6f4 76%, #eef9ff 100%); border-radius: 8px; }
+.n-scr .ui .gd > span:nth-child(2) { color: var(--on-dark, #fff); background: var(--dark, var(--ink)); --accent-text: var(--accent); } .n-scr .ui .gd > span:nth-child(3) { background: var(--accent); --bg: var(--a-bg, #fff); --card: var(--a-card, #f6f5f2); --ink: var(--a-ink, #101010); --sub: var(--a-sub, #6b6b6b); --line: var(--a-line, #e8e7e3); --chip-line: var(--a-chip, #d9d8d3); --surface: var(--a-surface, #fff); --accent-soft: var(--a-soft, #ffe3e4); --btn: var(--a-btn, var(--a-ink, #101010)); --on-btn: var(--a-on-btn, #fff); --accent-ink: var(--a-text, var(--accent)); --accent-text: var(--accent-ink); color: var(--a-color, currentColor); }
+.n-scr .c h3 { margin-top: auto; }
+.n-scr .new { justify-content: flex-end; background: radial-gradient(50% 60% at 85% 80%, rgb(255 200 235 / .8) 0%, transparent 70%), linear-gradient(115deg, #fbf3ff 0%, #e7f0ff 28%, #fff4e6 52%, #ffe6f4 76%, #eef9ff 100%); }
+.n-scr .new .plus { display: grid; place-items: center; width: 48px; height: 48px; margin-bottom: auto; color: var(--on-dark, #fff); background: var(--dark, var(--ink)); border-radius: 50%; --accent-text: var(--accent); }
+@media (max-width: 1100px) { .n-scr .cards { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+@media (max-width: 600px) { .n-scr .cards { grid-template-columns: minmax(0, 1fr); } }</style><style>:root[data-pal="gum"] { --bg: #ffffff; --card: #fff3fb; --ink: #000000; --sub: #545454; --line: #f3dcec; --chip-line: #e6c7dc; --accent: #ff90e8; --accent-soft: #ffc900; --on-accent: #000000; --accent-ink: #c4008c; --accent-text: var(--accent-ink); --a-bg: #ffffff; --a-card: #fff3fb; --a-ink: #000000; --a-sub: #545454; --a-line: #f3dcec; --a-chip: #e6c7dc; --a-surface: #ffffff; --a-soft: #ffc900; --a-color: #000000; --a-text: #c4008c; }
+:root[data-pal="gum"] .gv.bg-coral h1 em { text-decoration: underline; text-decoration-thickness: .06em; text-underline-offset: .12em; }
+:root[data-pal="gum"] .gv:not(.bg-ink):not(.bg-coral) h1 em { color: inherit; text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: .5em; text-underline-offset: -.36em; text-decoration-skip-ink: none; }</style><script>(() => { if (parent === window) return;
+  const send = () => parent.postMessage({ blockH: Math.ceil(document.body.getBoundingClientRect().height) }, '*');
+  addEventListener('DOMContentLoaded', () => { send(); if (window.ResizeObserver) new ResizeObserver(send).observe(document.body); });
+  addEventListener('load', send); })();</script></head>
+<body>
+<div class="page"><section class="blk n-scr"><div class="wrap"><div class="head "><div><h2 class="h2">Что бывает в <span class="nw">мини-приложении</span></h2><p class="lede">Экраны для курса или клуба. Каждый собирается и правится одним сообщением в рабочем чате.</p></div></div><div class="cards"><article class="c"><div class="ui"><span class="ln on"><span>Месяц</span><em>2 990 ₽</em></span><span class="ln "><span>Три месяца</span><em>7 990 ₽</em></span><span class="bt">Оплатить</span></div><h3 class="h3">Тарифы</h3><p class="sub">цены из карточки проекта, одна правка меняет все</p></article><article class="c"><div class="ui"><span class="ln done"><span>1. Вводный урок</span><svg class="icon" viewBox="0 0 24 24" width="20" height="20" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M10 18H8v-2h2zm-2-2H6v-2h2zm4-2v2h-2v-2zm-6 0H4v-2h2zm8 0h-2v-2h2zm2-2h-2v-2h2zm2-2h-2V8h2zm2-2h-2V6h2z"/></svg></span><span class="ln done"><span>2. Первые продажи</span><svg class="icon" viewBox="0 0 24 24" width="20" height="20" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M10 18H8v-2h2zm-2-2H6v-2h2zm4-2v2h-2v-2zm-6 0H4v-2h2zm8 0h-2v-2h2zm2-2h-2v-2h2zm2-2h-2V8h2zm2-2h-2V6h2z"/></svg></span><span class="ln "><span>3. Клуб и продления</span><svg class="icon" viewBox="0 0 24 24" width="20" height="20" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M5 8h14v2H5zm0 12h14v2H5zM3 10h2v10H3zm16 0h2v10h-2zM7 4h2v4H7zm2-2h6v2H9zm6 2h2v4h-2z"/></svg></span></div><h3 class="h3">Уроки</h3><p class="sub">открываются после оплаты</p></article><article class="c"><div class="ui"><span class="when">5 декабря, 19:00</span><span class="sub">Напомним за час до начала</span><span class="bt">Записаться</span></div><h3 class="h3">Эфир</h3><p class="sub">регистрация и напоминание за час</p></article><article class="c"><div class="ui"><span class="when">Клуб до 2 января</span><span class="bar"><i></i></span><span class="bt">Продлить за 1 990 ₽</span></div><h3 class="h3">Мой доступ</h3><p class="sub">срок и продление по своей цене</p></article><article class="c"><div class="ui"><span class="gd"><span>ПРОМПТ</span><span>Старт за 7 дней</span><span><span class="nw">Чек-лист</span> эфира</span></span></div><h3 class="h3">Гайды</h3><p class="sub">по кодовому слову и в каталоге</p></article><article class="c new"><span class="plus"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M13 11h7v2h-7v7h-2v-7H4v-2h7V4h2z"/></svg></span><h3 class="h3">Свой экран</h3><p class="sub">Опишите, что нужно подписчикам, и AI Technical Director соберёт экран под ваш проект</p></article></div></div></section></div>
+</body></html>

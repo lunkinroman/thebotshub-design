@@ -1,0 +1,625 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Референсы сайта</title><meta name="robots" content="noindex"><style>
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: #f4f4f2; color: #111; font: 400 15px/1.45 system-ui, -apple-system, "Segoe UI", Arial, sans-serif; }
+img { display: block; width: 100%; height: auto; }
+a { color: inherit; }
+h1, h2, p { margin: 0; }
+.wrap { width: min(1680px, 100%); margin-inline: auto; padding-inline: clamp(12px, 2vw, 32px); }
+.top { padding-block: 28px 12px; }
+.top h1 { font-size: 30px; line-height: 1.1; }
+.top p { margin-top: 8px; color: #555; max-width: 900px; }
+.filters { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.filters button { padding: 7px 14px; font: inherit; border: 1px solid #ccc; border-radius: 6px; background: #fff; cursor: pointer; }
+.filters button.on { color: #fff; background: #111; border-color: #111; }
+h2 { margin: 28px 0 12px; font-size: 20px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 18px; }
+.t { padding: 10px; background: #fff; border: 1px solid #e2e2de; border-radius: 6px; }
+.t:has(input:checked) { outline: 3px solid #111; }
+.t img { border: 1px solid #eee; border-radius: 4px; }
+.t .second { margin-top: 6px; opacity: .92; }
+.cap { display: flex; align-items: center; gap: 8px; margin-top: 10px; cursor: pointer; }
+.cap input { width: 18px; height: 18px; }
+.tok { display: flex; align-items: center; gap: 6px; margin-top: 6px; font-size: 13px; color: #555; }
+.tok i { flex: none; width: 18px; height: 18px; border-radius: 4px; border: 1px solid rgba(0, 0, 0, .15); }
+.tok span { margin-left: 4px; }
+.bar { position: sticky; bottom: 0; display: flex; align-items: center; gap: 12px; margin-top: 28px; padding: 12px clamp(12px, 2vw, 32px);
+  background: #111; color: #fff; }
+.bar button { padding: 8px 14px; font: inherit; font-weight: 600; border: 0; border-radius: 6px; background: #fff; cursor: pointer; }
+.hide { display: none; }
+</style></head>
+<body>
+<header class="top wrap"><h1>Референсы сайта</h1>
+<p>92 живых сайтов в пяти группах и 49 шаблонов Figma Community. У живого сайта первый и второй экран,
+цвета фона, заголовка и кнопки, шрифты заголовка и текста. Номер у сайта постоянный.</p>
+<div class="filters"><button type="button" data-tone="all" class=on>Все</button><button type="button" data-tone="light">Светлые</button><button type="button" data-tone="dark">Тёмные</button><button type="button" data-tone="color">Цветные</button><button type="button" data-tone="figma">Шаблоны Figma</button></div></header>
+<main class="wrap"><h2>Платформы для авторов</h2><div class="grid"><article class="t" data-tone="light">
+<a href="https://kajabi.com" target="_blank" rel="noopener"><img src="img/kajabi-1.jpg" alt="" loading="lazy"></a>
+<img class="second" src="img/kajabi-2.jpg" alt="" loading="lazy">
+<label class="cap"><input type="checkbox" value="1"><b>1. Kajabi</b></label>
+<p class="tok"><i style="background:#fdfdfc" title="#fdfdfc"></i><i style="background:#0a0a0a" title="#0a0a0a"></i><i style="background:#0a0a0a" title="#0a0a0a"></i><span>Haffer 600, текст Haffer</span></p>
+</article><article class="t" data-tone="light">
+<a href="https://www.podia.com" target="_blank" rel="noopener"><img src="img/podia-1.jpg" alt="" loading="lazy"></a>
+<img class="second" src="img/podia-2.jpg" alt="" loading="lazy">
+<label class="cap"><input type="checkbox" value="2"><b>2. Podia</b></label>
+<p class="tok"><i style="background:#fdfdfc" title="#fdfdfc"></i><i style="background:#1b1a18" title="#1b1a18"></i><i style="background:#1b1a18" title="#1b1a18"></i><span>GT Standard 400, текст GT Standard</span></p>
+</article><article class="t" data-tone="light">
+<a href="https://www.teachable.com" target="_blank" rel="noopener"><img src="img/teachable-1.jpg" alt="" loading="lazy"></a>
+<img class="second" src="img/teachable-2.jpg" alt="" loading="lazy">
+<label class="cap"><input type="checkbox" value="3"><b>3. Teachable</b></label>
+<p class="tok"><i style="background:#ffffff" title="#ffffff"></i><i style="background:#000000" title="#000000"></i><i style="background:#e6ff32" title="#e6ff32"></i><span>Ivyprestoheadline 400, текст Peridotpenormvf</span></p>
+</article><article class="t" data-tone="light">
+<a href="https://www.thinkific.com" target="_blank" rel="noopener"><img src="img/thinkific-1.jpg" alt="" loading="lazy"></a>
+<img class="second" src="img/thinkific-2.jpg" alt="" loading="lazy">
+<label class="cap"><input type="checkbox" value="4"><b>4. Thinkific</b></label>
+<p class="tok"><i style="background:#f3f1ec" title="#f3f1ec"></i><i style="background:#ffffff" title="#ffffff"></i><i style="background:#fccc18" title="#fccc18"></i><span>PP Writer 500, текст Instrument Sans</span></p>
+</article><article class="t" data-tone="light">
+<a href="https://www.skool.com" target="_blank" rel="noopener"><img src="img/skool-1.jpg" alt="" loading="lazy"></a>
+<img class="second" src="img/skool-2.jpg" alt="" loading="lazy">
+<label class="cap"><input type="checkbox" value="5"><b>5. Skool</b></label>
+<p class="tok"><i style="background:#f8f7f5" title="#f8f7f5"></i><i style="background:#202124" title="#202124"></i><i style="background:#909090" title="#909090"></i><span>Roboto 400, текст Roboto</span></p>
+</article><article class="t" data-tone="dark">
+<a href="https://circle.so" target="_blank" rel="noopener"><img src="img/circle-1.jpg" alt="" loading="lazy"></a>
+<img class="second" src="img/circle-2.jpg" alt="" loading="lazy">
+<label class="cap"><input type="checkbox" value="6"><b>6. Circle</b></label>
+<p class="tok"><i style="background:#0f0f35" title="#0f0f35"></i><i style="background:#fafafa" title="#fafafa"></i><span>Inter 700, текст Inter</span></p>
+</article><article class="t" data-tone="color">
+<a href="https://stan.store" target="_blank" rel="noopener"><img src="img/stan-1.jpg" alt="" loading="lazy"></a>
+<img class="second" src="img/stan-2.jpg" alt="" loading="lazy">
+<label class="cap"><input type="checkbox" value="7"><b>7. Stan</b></label>
+<p class="tok"><i style="background:#6355ff" title="#6355ff"></i><i style="background:#ffffff" title="#ffffff"></i><i style="background:#ffffff" title="#ffffff"></i><span>Jakarta 800, текст Jakarta</span></p>
+</article><article class="t" data-tone="light">
+<a href="https://beacons.ai" target="_blank" rel="noopener"><img src="img/beacons-1.jpg" alt="" loading="lazy"></a>
+<img class="second" src="img/beacons-2.jpg" alt="" loading="lazy">
+<label class="cap"><input type="checkbox" value="8"><b>8. Beacons</b></label>
+<p class="tok"><i style="background:#f3f3f5" title="#f3f3f5"></i><i style="background:#000000" title="#000000"></i><i style="background:#000000" title="#000000"></i><span>Onest 700, текст Inter</span></p>
+</article><article class="t" data-tone="light">
+<a href="https://gumroad.com" target="_blank" rel="noopener"><img src="img/gumroad-1.jpg" alt="" loading="lazy"></a>
+<img class="second" src="img/gumroad-2.jpg" alt="" loading="lazy">
+<label class="cap"><input type="checkbox" value="9"><b>9. Gumroad</b></label>
+<p class="tok"><i style="background:#f4f4f0" title="#f4f4f0"></i><i style="background:#000000" title="#000000"></i><i style="background:#000000" title="#000000"></i><span>ABC Favorit 400, текст ABC Favorit</span></p>
+</article><article class="t" data-tone="light">
+<a href="https://www.patreon.com" target="_blank" rel="noopener"><img src="img/patreon-1.jpg" alt="" loading="lazy"></a>
+<img class="second" src="img/patreon-2.jpg" alt="" loading="lazy">
+<label class="cap"><input type="checkbox" value="10"><b>10. Patreon</b></label>
+<p class="tok"><i style="background:#ffffff" title="#ffffff"></i><i style="background:#ffffff" title="#ffffff"></i><span>Oracle 250, текст Oracle</span></p>
+</article><article class="t" data-tone="light">
+<a href="https://substack.com" target="_blank" rel="noopener"><img src="img/substack-1.jpg" alt="" loading="lazy"></a>
+<img class="second" src="img/substack-2.jpg" alt="" loading="lazy">
+<label class="cap"><input type="checkbox" value="11"><b>11. Substack</b></label>
+<p class="tok"><i style="background:#ffffff" title="#ffffff"></i><i style="background:#ffffff" title="#ffffff"></i><i style="background:#ff6719" title="#ff6719"></i><span>system-ui 700, текст -apple-system-ui-serif</span></p>
+</article><article class="t" data-tone="dark">
+<a href="https://www.beehiiv.com" target="_blank" rel="noopener"><img src="img/beehiiv-1.jpg" alt="" loading="lazy"></a>
+<img class="second" src="img/beehiiv-2.jpg" alt="" loading="lazy">
+<label class="cap"><input type="checkbox" value="12"><b>12. beehiiv</b></label>
+<p class="tok"><i style="background:#060419" title="#060419"></i><i style="background:#ffffff" title="#ffffff"></i><i style="background:#ffffff" title="#ffffff"></i><span>ClashGroteskFont 700, текст SatoshiFont</span></p>
+</article><article class="t" data-tone="dark">
+<a href="https://whop.com" target="_blank" rel="noopener"><img src="img/whop-1.jpg" alt="" loading="lazy"></a>
+<img class="second" src="img/whop-2.jpg" alt="" loading="lazy">
+<label class="cap"><input type="checkbox" value="14"><b>14. Whop</b></label>
+<p class="tok"><i style="background:#000000" title="#000000"></i><i style="background:#eeeeee" title="#eeeeee"></i><i style="background:#fa4616" title="#fa4616"></i><span>Acid Grotesk 400, текст Inter</span></p>
+</article><article class="t" data-tone="dark">
+<a href="https://maven.com" target="_blank" rel="noopener"><img src="img/maven-1.jpg" alt="" loading="lazy"></a>
+<img class="second" src="img/maven-2.jpg" alt="" loading="lazy">
+<label class="cap"><input type="checkbox" value="15"><b>15. Maven</b></label>
+<p class="tok"><i style="background:#080c28" title="#080c28"></i><i style="background:#f7fbff" title="#f7fbff"></i><span>fontBureauSerif 300, текст fontBureauSans</span></p>
+</article><article class="t" data-tone="light">
+<a href="https://www.mightynetworks.com" target="_blank" rel="noopener"><img src="img/mighty-networks-1.jpg" alt="" loading="lazy"></a>
+<img class="second" src="img/mighty-networks-2.jpg" alt="" loading="lazy">
+<label class="cap"><input type="checkbox" value="16"><b>16. Mighty Networks</b></label>
+<p class="tok"><i style="background:#ffffff" title="#ffffff"></i><i style="background:#092b2e" title="#092b2e"></i><i style="background:#00d0ad" title="#00d0ad"></i><span>InterTight 600, текст Inter</span></p>
+</article><article class="t" data-tone="light">
+<a href="https://www.uscreen.tv" target="_blank" rel="noopener"><img src="img/uscreen-1.jpg" alt="" loading="lazy"></a>
+<img class="second" src="img/uscreen-2.jpg" alt="" loading="lazy">
+<label class="cap"><input type="checkbox" value="17"><b>17. Uscreen</b></label>
+<p class="tok"><i style="background:#ffffff" title="#ffffff"></i><i style="background:#18052b" title="#18052b"></i><i style="background:#b2a1f2" title="#b2a1f2"></i><span>Inter 700, текст Inter</span></p>
+</article><article class="t" data-tone="light">
+<a href="https://passion.io" target="_blank" rel="noopener"><img src="img/passion-io-1.jpg" alt="" loading="lazy"></a>
+<img class="second" src="img/passion-io-2.jpg" alt="" loading="lazy">
+<label class="cap"><input type="checkbox" value="18"><b>18. Passion.io</b></label>
+<p class="tok"><i style="background:#eef0f7" title="#eef0f7"></i><i style="background:#ffffff" title="#ffffff"></i><i style="background:#020512" title="#020512"></i><span>NHG Display 600, текст NHG Text</span></p>
+</article><article class="t" data-tone="light">
+<a href="https://systeme.io" target="_blank" rel="noopener"><img src="img/systeme-io-1.jpg" alt="" loading="lazy"></a>
+<img class="second" src="img/systeme-io-2.jpg" alt="" loading="lazy">
+<label class="cap"><input type="checkbox" value="19"><b>19. Systeme.io</b></label>
+<p class="tok"><i style="background:#ffffff" title="#ffffff"></i><i style="background:#181c39" title="#181c39"></i><i style="background:#00a0ff" title="#00a0ff"></i><span>GeologicaThin36907726 400, текст GeologicaThin36907726</span></p>
+</article><article class="t" data-tone="color">
+<a href="https://linktr.ee" target="_blank" rel="noopener"><img src="img/linktree-1.jpg" alt="" loading="lazy"></a>
+<img class="second" src="img/linktree-2.jpg" alt="" loading="lazy">
+<label class="cap"><input type="checkbox" value="20"><b>20. Linktree</b></label>
+<p class="tok"><i style="background:#d2e823" title="#d2e823"></i><i style="background:#254f1a" title="#254f1a"></i><i style="background:#1e2330" title="#1e2330"></i><span>Linksans 800, текст Linksans</span></p>
+</article><article class="t" data-tone="color">
+<a href="https://www.lemonsqueezy.com" target="_blank" rel="noopener"><img src="img/lemon-squeezy-1.jpg" alt="" loading="lazy"></a>
+<img class="second" src="img/lemon-squeezy-2.jpg" alt="" loading="lazy">
+<label class="cap"><input type="checkbox" value="21"><b>21. Lemon Squeezy</b></label>
+<p class="tok"><i style="background:#5423e7" title="#5423e7"></i><i style="background:#ffffff" title="#ffffff"></i><i style="background:#ffc233" title="#ffc233"></i><span>Circularpro book 400, текст Inter</span></p>
+</article><article class="t" data-tone="light">
+<a href="https://ghost.org" target="_blank" rel="noopener"><img src="img/ghost-1.jpg" alt="" loading="lazy"></a>
+<img class="second" src="img/ghost-2.jpg" alt="" loading="lazy">
+<label class="cap"><input type="checkbox" value="22"><b>22. Ghost</b></label>
+<p class="tok"><i style="background:#ffffff" title="#ffffff"></i><i style="background:#112220" title="#112220"></i><i style="background:#15171a" title="#15171a"></i><span>InterVariable 700, текст InterVariable</span></p>
+</article><article class="t" data-tone="light">
+<a href="https://hotmart.com/en" target="_blank" rel="noopener"><img src="img/hotmart-1.jpg" alt="" loading="lazy"></a>
+<img class="second" src="img/hotmart-2.jpg" alt="" loading="lazy">
+<label class="cap"><input type="checkbox" value="23"><b>23. Hotmart</b></label>
+<p class="tok"><i style="background:#ffffff" title="#ffffff"></i><i style="background:#f5f3ef" title="#f5f3ef"></i><i style="background:#ff4000" title="#ff4000"></i><span>Hotmart Display 400, текст Hotmart Sans</span></p>
+</article></div><h2>Сайты экспертов и их курсов</h2><div class="grid"><article class="t" data-tone="light">
+<a href="https://aliabdaal.com" target="_blank" rel="noopener"><img src="img/ali-abdaal-1.jpg" alt="" loading="lazy"></a>
+<img class="second" src="img/ali-abdaal-2.jpg" alt="" loading="lazy">
+<label class="cap"><input type="checkbox" value="25"><b>25. Ali Abdaal</b></label>
+<p class="tok"><i style="background:#f9f6f3" title="#f9f6f3"></i><i style="background:#1b1624" title="#1b1624"></i><i style="background:#fd976d" title="#fd976d"></i><span>Elza 400, текст Elza</span></p>
+</article><article class="t" data-tone="light">
+<a href="https://www.justinwelsh.me" target="_blank" rel="noopener"><img src="img/justin-welsh-1.jpg" alt="" loading="lazy"></a>
+<img class="second" src="img/justin-welsh-2.jpg" alt="" loading="lazy">
+<label class="cap"><input type="checkbox" value="26"><b>26. Justin Welsh</b></label>
+<p class="tok"><i style="background:#ffffff" title="#ffffff"></i><i style="background:#141414" title="#141414"></i><i style="background:#141414" title="#141414"></i><span>Iowan Old Style 400, текст Iowan Old Style</span></p>
+</article><article class="t" data-tone="dark">
+<a href="https://thedankoe.com" target="_blank" rel="noopener"><img src="img/dan-koe-1.jpg" alt="" loading="lazy"></a>
+<img class="second" src="img/dan-koe-2.jpg" alt="" loading="lazy">
+<label class="cap"><input type="checkbox" value="27"><b>27. Dan Koe</b></label>
+<p class="tok"><i style="background:#000000" title="#000000"></i><i style="background:#efefef" title="#efefef"></i><span>Poppins 900, текст Poppins</span></p>
+</article><article class="t" data-tone="dark">
+<a href="https://www.marieforleo.com" target="_blank" rel="noopener"><img src="img/marie-forleo-1.jpg" alt="" loading="lazy"></a>
+<img class="second" src="img/marie-forleo-2.jpg" alt="" loading="lazy">
+<label class="cap"><input type="checkbox" value="29"><b>29. Marie Forleo</b></label>
+<p class="tok"><i style="background:#000000" title="#000000"></i><i style="background:#ffffff" title="#ffffff"></i><i style="background:#e4f58e" title="#e4f58e"></i><span>ivypresto-display 400, текст area-normal</span></p>
+</article><article class="t" data-tone="light">
+<a href="https://www.amyporterfield.com" target="_blank" rel="noopener"><img src="img/amy-porterfield-1.jpg" alt="" loading="lazy"></a>
+<img class="second" src="img/amy-porterfield-2.jpg" alt="" loading="lazy">
+<label class="cap"><input type="checkbox" value="30"><b>30. Amy Porterfield</b></label>
+<p class="tok"><i style="background:#2479d8" title="#2479d8"></i><span>Ivy Presto Italic 400, текст Times</span></p>
+</article><article class="t" data-tone="light">
+<a href="https://jamesclear.com" target="_blank" rel="noopener"><img src="img/james-clear-1.jpg" alt="" loading="lazy"></a>
+<img class="second" src="img/james-clear-2.jpg" alt="" loading="lazy">
+<label class="cap"><input type="checkbox" value="31"><b>31. James Clear</b></label>
+<p class="tok"><i style="background:#ffffff" title="#ffffff"></i><i style="background:#111111" title="#111111"></i><span>europa 700, текст minion-pro</span></p>
+</article><article class="t" data-tone="color">
+<a href="https://www.sahilbloom.com" target="_blank" rel="noopener"><img src="img/sahil-bloom-1.jpg" alt="" loading="lazy"></a>
+<img class="second" src="img/sahil-bloom-2.jpg" alt="" loading="lazy">
+<label class="cap"><input type="checkbox" value="32"><b>32. Sahil Bloom</b></label>
+<p class="tok"><i style="background:#358dff" title="#358dff"></i><i style="background:#ffffff" title="#ffffff"></i><span>bely-display 700, текст Brooklyn</span></p>
+</article><article class="t" data-tone="light">
+<a href="https://www.lennysnewsletter.com" target="_blank" rel="noopener"><img src="img/lennys-newsletter-1.jpg" alt="" loading="lazy"></a>
+<img class="second" src="img/lennys-newsletter-2.jpg" alt="" loading="lazy">
+<label class="cap"><input type="checkbox" value="33"><b>33. Lenny’s Newsletter</b></label>
+<p class="tok"><i style="background:#ffffff" title="#ffffff"></i><i style="background:#363737" title="#363737"></i><i style="background:#c56b4e" title="#c56b4e"></i><span>SF Pro Display 700, текст SF Pro Display</span></p>
+</article><article class="t" data-tone="light">
+<a href="https://www.contrarianthinking.co" target="_blank" rel="noopener"><img src="img/codie-sanchez-1.jpg" alt="" loading="lazy"></a>
+<img class="second" src="img/codie-sanchez-2.jpg" alt="" loading="lazy">
+<label class="cap"><input type="checkbox" value="34"><b>34. Codie Sanchez</b></label>
+<p class="tok"><i style="background:#ffffff" title="#ffffff"></i><i style="background:#ffffff" title="#ffffff"></i><span>Austin News Headline Condensed 300, текст ABC Monument</span></p>
+</article><article class="t" data-tone="dark">
+<a href="https://www.iwillteachyoutoberich.com" target="_blank" rel="noopener"><img src="img/ramit-sethi-1.jpg" alt="" loading="lazy"></a>
+<img class="second" src="img/ramit-sethi-2.jpg" alt="" loading="lazy">
+<label class="cap"><input type="checkbox" value="35"><b>35. Ramit Sethi</b></label>
+<p class="tok"><i style="background:#000000" title="#000000"></i><i style="background:#ffffff" title="#ffffff"></i><span>PP Mori 700, текст PP Mori</span></p>
+</article><article class="t" data-tone="dark">
+<a href="https://www.tonyrobbins.com" target="_blank" rel="noopener"><img src="img/tony-robbins-1.jpg" alt="" loading="lazy"></a>
+<img class="second" src="img/tony-robbins-2.jpg" alt="" loading="lazy">
+<label class="cap"><input type="checkbox" value="36"><b>36. Tony Robbins</b></label>
+<p class="tok"><i style="background:#232325" title="#232325"></i><i style="background:#ffffff" title="#ffffff"></i><span>sans 500, текст sans</span></p>
+</article><article class="t" data-tone="light">
+<a href="https://www.melrobbins.com" target="_blank" rel="noopener"><img src="img/mel-robbins-1.jpg" alt="" loading="lazy"></a>
+<img class="second" src="img/mel-robbins-2.jpg" alt="" loading="lazy">
+<label class="cap"><input type="checkbox" value="37"><b>37. Mel Robbins</b></label>
+<p class="tok"><i style="background:#f4f4ee" title="#f4f4ee"></i><i style="background:#ffffff" title="#ffffff"></i><span>Maison Neue 600, текст Maison Neue</span></p>
+</article><article class="t" data-tone="light">
+<a href="https://www.acquisition.com" target="_blank" rel="noopener"><img src="img/alex-hormozi-1.jpg" alt="" loading="lazy"></a>
+<img class="second" src="img/alex-hormozi-2.jpg" alt="" loading="lazy">
+<label class="cap"><input type="checkbox" value="38"><b>38. Alex Hormozi</b></label>
+<p class="tok"><i style="background:#efefee" title="#efefee"></i><i style="background:#131628" title="#131628"></i><i style="background:#6f00ff" title="#6f00ff"></i><span>Poppins 800, текст Poppins</span></p>
+</article></div><h2>Русский рынок</h2><div class="grid"><article class="t" data-tone="dark">
+<a href="https://getcourse.ru" target="_blank" rel="noopener"><img src="img/getcourse-1.jpg" alt="" loading="lazy"></a>
+<img class="second" src="img/getcourse-2.jpg" alt="" loading="lazy">
+<label class="cap"><input type="checkbox" value="39"><b>39. GetCourse</b></label>
+<p class="tok"><i style="background:#05132a" title="#05132a"></i><i style="background:#ffffff" title="#ffffff"></i><i style="background:#2dbeb1" title="#2dbeb1"></i><span>Roboto 700, текст Roboto</span></p>
+</article><article class="t" data-tone="light">
+<a href="https://lava.top" target="_blank" rel="noopener"><img src="img/lava-top-1.jpg" alt="" loading="lazy"></a>
+<img class="second" src="img/lava-top-2.jpg" alt="" loading="lazy">
+<label class="cap"><input type="checkbox" value="40"><b>40. lava.top</b></label>
+<p class="tok"><i style="background:#ffffff" title="#ffffff"></i><i style="background:#101010" title="#101010"></i><span>ABC Whyte Cyrillic 400, текст ABC Whyte Cyrillic</span></p>
+</article><article class="t" data-tone="light">
+<a href="https://tribute.tg" target="_blank" rel="noopener"><img src="img/tribute-1.jpg" alt="" loading="lazy"></a>
+<img class="second" src="img/tribute-2.jpg" alt="" loading="lazy">
+<label class="cap"><input type="checkbox" value="41"><b>41. Tribute</b></label>
+<p class="tok"><i style="background:#f2f2f2" title="#f2f2f2"></i><i style="background:#2f3135" title="#2f3135"></i><i style="background:#2693ff" title="#2693ff"></i><span>Inter 600, текст Inter</span></p>
+</article><article class="t" data-tone="light">
+<a href="https://tilda.cc/ru/" target="_blank" rel="noopener"><img src="img/tilda-1.jpg" alt="" loading="lazy"></a>
+<img class="second" src="img/tilda-2.jpg" alt="" loading="lazy">
+<label class="cap"><input type="checkbox" value="42"><b>42. Tilda</b></label>
+<p class="tok"><i style="background:#ffffff" title="#ffffff"></i><i style="background:#000000" title="#000000"></i><i style="background:#fa8669" title="#fa8669"></i><span>TildaSans 300, текст TildaSans</span></p>
+</article><article class="t" data-tone="light">
+<a href="https://taplink.ru" target="_blank" rel="noopener"><img src="img/taplink-1.jpg" alt="" loading="lazy"></a>
+<img class="second" src="img/taplink-2.jpg" alt="" loading="lazy">
+<label class="cap"><input type="checkbox" value="43"><b>43. Taplink</b></label>
+<p class="tok"><i style="background:#ffffff" title="#ffffff"></i><i style="background:#ffffff" title="#ffffff"></i><i style="background:#0b1f3e" title="#0b1f3e"></i><span>Roboto 700, текст Roboto</span></p>
+</article><article class="t" data-tone="light">
+<a href="https://salebot.pro" target="_blank" rel="noopener"><img src="img/salebot-1.jpg" alt="" loading="lazy"></a>
+<img class="second" src="img/salebot-2.jpg" alt="" loading="lazy">
+<label class="cap"><input type="checkbox" value="44"><b>44. Salebot</b></label>
+<p class="tok"><i style="background:#ffffff" title="#ffffff"></i><i style="background:#0e172c" title="#0e172c"></i><i style="background:#1a53c6" title="#1a53c6"></i><span>-apple-system 500, текст -apple-system</span></p>
+</article><article class="t" data-tone="light">
+<a href="https://senler.ru" target="_blank" rel="noopener"><img src="img/senler-1.jpg" alt="" loading="lazy"></a>
+<img class="second" src="img/senler-2.jpg" alt="" loading="lazy">
+<label class="cap"><input type="checkbox" value="45"><b>45. Senler</b></label>
+<p class="tok"><i style="background:#ffffff" title="#ffffff"></i><i style="background:#000000" title="#000000"></i><i style="background:#52af52" title="#52af52"></i><span>Raleway 700, текст Raleway</span></p>
+</article><article class="t" data-tone="light">
+<a href="https://skillbox.ru" target="_blank" rel="noopener"><img src="img/skillbox-1.jpg" alt="" loading="lazy"></a>
+<img class="second" src="img/skillbox-2.jpg" alt="" loading="lazy">
+<label class="cap"><input type="checkbox" value="46"><b>46. Skillbox</b></label>
+<p class="tok"><i style="background:#ffffff" title="#ffffff"></i><i style="background:#ffffff" title="#ffffff"></i><i style="background:#000000" title="#000000"></i><span>Graphik 500, текст Graphik</span></p>
+</article><article class="t" data-tone="light">
+<a href="https://practicum.yandex.ru" target="_blank" rel="noopener"><img src="img/s47-1.jpg" alt="" loading="lazy"></a>
+<img class="second" src="img/s47-2.jpg" alt="" loading="lazy">
+<label class="cap"><input type="checkbox" value="47"><b>47. Яндекс Практикум</b></label>
+<p class="tok"><i style="background:#ffffff" title="#ffffff"></i><i style="background:#ffffff" title="#ffffff"></i><i style="background:#ffffff" title="#ffffff"></i><span>YS Text 400, текст YS Text</span></p>
+</article><article class="t" data-tone="light">
+<a href="https://netology.ru" target="_blank" rel="noopener"><img src="img/s48-1.jpg" alt="" loading="lazy"></a>
+<img class="second" src="img/s48-2.jpg" alt="" loading="lazy">
+<label class="cap"><input type="checkbox" value="48"><b>48. Нетология</b></label>
+<p class="tok"><i style="background:#f3f4f7" title="#f3f4f7"></i><i style="background:#000000" title="#000000"></i><i style="background:#ffffff" title="#ffffff"></i><span>Sans Display 600, текст SB Sans Display</span></p>
+</article><article class="t" data-tone="dark">
+<a href="https://prodamus.ru" target="_blank" rel="noopener"><img src="img/prodamus-1.jpg" alt="" loading="lazy"></a>
+<img class="second" src="img/prodamus-2.jpg" alt="" loading="lazy">
+<label class="cap"><input type="checkbox" value="49"><b>49. Prodamus</b></label>
+<p class="tok"><i style="background:#111111" title="#111111"></i><i style="background:#ffffff" title="#ffffff"></i><span>Onest 600, текст Onest</span></p>
+</article><article class="t" data-tone="light">
+<a href="https://bothelp.io/ru" target="_blank" rel="noopener"><img src="img/bothelp-1.jpg" alt="" loading="lazy"></a>
+<img class="second" src="img/bothelp-2.jpg" alt="" loading="lazy">
+<label class="cap"><input type="checkbox" value="50"><b>50. BotHelp</b></label>
+<p class="tok"><i style="background:#ffffff" title="#ffffff"></i><i style="background:#ffffff" title="#ffffff"></i><span>Montserrat 700, текст Montserrat</span></p>
+</article><article class="t" data-tone="dark">
+<a href="https://leadteh.ru" target="_blank" rel="noopener"><img src="img/leadteh-1.jpg" alt="" loading="lazy"></a>
+<img class="second" src="img/leadteh-2.jpg" alt="" loading="lazy">
+<label class="cap"><input type="checkbox" value="51"><b>51. Leadteh</b></label>
+<p class="tok"><i style="background:#1a1a1a" title="#1a1a1a"></i><i style="background:#ffffff" title="#ffffff"></i><i style="background:#05d977" title="#05d977"></i><span>Open Sans 700, текст Open Sans</span></p>
+</article><article class="t" data-tone="light">
+<a href="https://puzzlebot.top" target="_blank" rel="noopener"><img src="img/puzzlebot-1.jpg" alt="" loading="lazy"></a>
+<img class="second" src="img/puzzlebot-2.jpg" alt="" loading="lazy">
+<label class="cap"><input type="checkbox" value="52"><b>52. PuzzleBot</b></label>
+<p class="tok"><i style="background:#ffffff" title="#ffffff"></i><i style="background:#2b2d33" title="#2b2d33"></i><span>Geist 600, текст Geist</span></p>
+</article><article class="t" data-tone="light">
+<a href="https://chatplace.io" target="_blank" rel="noopener"><img src="img/chatplace-1.jpg" alt="" loading="lazy"></a>
+<img class="second" src="img/chatplace-2.jpg" alt="" loading="lazy">
+<label class="cap"><input type="checkbox" value="53"><b>53. ChatPlace</b></label>
+<p class="tok"><i style="background:#ffffff" title="#ffffff"></i><i style="background:#0c0c0c" title="#0c0c0c"></i><i style="background:#1d1e2c" title="#1d1e2c"></i><span>PragmaticaExtended 800, текст Roboto</span></p>
+</article></div><h2>AI-сервисы</h2><div class="grid"><article class="t" data-tone="light">
+<a href="https://lovable.dev" target="_blank" rel="noopener"><img src="img/lovable-1.jpg" alt="" loading="lazy"></a>
+<img class="second" src="img/lovable-2.jpg" alt="" loading="lazy">
+<label class="cap"><input type="checkbox" value="54"><b>54. Lovable</b></label>
+<p class="tok"><i style="background:#fcfbf8" title="#fcfbf8"></i><i style="background:#1c1c1c" title="#1c1c1c"></i><span>Camera Plain Variable 600, текст Camera Plain Variable</span></p>
+</article><article class="t" data-tone="dark">
+<a href="https://bolt.new" target="_blank" rel="noopener"><img src="img/bolt-1.jpg" alt="" loading="lazy"></a>
+<img class="second" src="img/bolt-2.jpg" alt="" loading="lazy">
+<label class="cap"><input type="checkbox" value="55"><b>55. Bolt</b></label>
+<p class="tok"><i style="background:#111114" title="#111114"></i><i style="background:#f9f6f9" title="#f9f6f9"></i><i style="background:#1488fc" title="#1488fc"></i><span>Schibsted Grotesk 600, текст Schibsted Grotesk</span></p>
+</article><article class="t" data-tone="light">
+<a href="https://v0.app" target="_blank" rel="noopener"><img src="img/v0-1.jpg" alt="" loading="lazy"></a>
+<img class="second" src="img/v0-2.jpg" alt="" loading="lazy">
+<label class="cap"><input type="checkbox" value="56"><b>56. v0</b></label>
+<p class="tok"><i style="background:#fafafa" title="#fafafa"></i><i style="background:#171717" title="#171717"></i><i style="background:#ffffff" title="#ffffff"></i><span>GeistSans 600, текст Inter</span></p>
+</article><article class="t" data-tone="light">
+<a href="https://cursor.com" target="_blank" rel="noopener"><img src="img/cursor-1.jpg" alt="" loading="lazy"></a>
+<img class="second" src="img/cursor-2.jpg" alt="" loading="lazy">
+<label class="cap"><input type="checkbox" value="57"><b>57. Cursor</b></label>
+<p class="tok"><i style="background:#f7f7f4" title="#f7f7f4"></i><i style="background:#26251e" title="#26251e"></i><i style="background:#26251e" title="#26251e"></i><span>CursorGothic 400, текст system-ui</span></p>
+</article><article class="t" data-tone="light">
+<a href="https://www.perplexity.ai" target="_blank" rel="noopener"><img src="img/perplexity-1.jpg" alt="" loading="lazy"></a>
+<img class="second" src="img/perplexity-2.jpg" alt="" loading="lazy">
+<label class="cap"><input type="checkbox" value="58"><b>58. Perplexity</b></label>
+<p class="tok"><i style="background:#0b2833" title="#0b2833"></i><span>pplxSans 400, текст pplxSans</span></p>
+</article><article class="t" data-tone="light">
+<a href="https://www.granola.ai" target="_blank" rel="noopener"><img src="img/granola-1.jpg" alt="" loading="lazy"></a>
+<img class="second" src="img/granola-2.jpg" alt="" loading="lazy">
+<label class="cap"><input type="checkbox" value="59"><b>59. Granola</b></label>
+<p class="tok"><i style="background:#ffffff" title="#ffffff"></i><i style="background:#292929" title="#292929"></i><span>quadrant 400, текст melange</span></p>
+</article><article class="t" data-tone="light">
+<a href="https://superhuman.com" target="_blank" rel="noopener"><img src="img/superhuman-1.jpg" alt="" loading="lazy"></a>
+<img class="second" src="img/superhuman-2.jpg" alt="" loading="lazy">
+<label class="cap"><input type="checkbox" value="60"><b>60. Superhuman</b></label>
+<p class="tok"><i style="background:#ffffff" title="#ffffff"></i><i style="background:#ffffff" title="#ffffff"></i><span>Super Sans VF 440, текст Super Sans VF</span></p>
+</article><article class="t" data-tone="dark">
+<a href="https://linear.app" target="_blank" rel="noopener"><img src="img/linear-1.jpg" alt="" loading="lazy"></a>
+<img class="second" src="img/linear-2.jpg" alt="" loading="lazy">
+<label class="cap"><input type="checkbox" value="61"><b>61. Linear</b></label>
+<p class="tok"><i style="background:#08090a" title="#08090a"></i><i style="background:#f7f8f8" title="#f7f8f8"></i><i style="background:#5e6ad2" title="#5e6ad2"></i><span>Inter Variable 510, текст Inter Variable</span></p>
+</article><article class="t" data-tone="light">
+<a href="https://vercel.com" target="_blank" rel="noopener"><img src="img/vercel-1.jpg" alt="" loading="lazy"></a>
+<img class="second" src="img/vercel-2.jpg" alt="" loading="lazy">
+<label class="cap"><input type="checkbox" value="62"><b>62. Vercel</b></label>
+<p class="tok"><i style="background:#fafafa" title="#fafafa"></i><i style="background:#171717" title="#171717"></i><i style="background:#ffffff" title="#ffffff"></i><span>GeistSans 400, текст GeistSans</span></p>
+</article><article class="t" data-tone="dark">
+<a href="https://www.framer.com" target="_blank" rel="noopener"><img src="img/framer-1.jpg" alt="" loading="lazy"></a>
+<img class="second" src="img/framer-2.jpg" alt="" loading="lazy">
+<label class="cap"><input type="checkbox" value="63"><b>63. Framer</b></label>
+<p class="tok"><i style="background:#000000" title="#000000"></i><i style="background:#ffffff" title="#ffffff"></i><i style="background:#ffffff" title="#ffffff"></i><span>GT Walsheim Medium 500, текст Inter Variable</span></p>
+</article><article class="t" data-tone="dark">
+<a href="https://www.raycast.com" target="_blank" rel="noopener"><img src="img/raycast-1.jpg" alt="" loading="lazy"></a>
+<img class="second" src="img/raycast-2.jpg" alt="" loading="lazy">
+<label class="cap"><input type="checkbox" value="64"><b>64. Raycast</b></label>
+<p class="tok"><i style="background:#07080a" title="#07080a"></i><i style="background:#ffffff" title="#ffffff"></i><i style="background:#e6e6e6" title="#e6e6e6"></i><span>Inter 600, текст Inter</span></p>
+</article><article class="t" data-tone="light">
+<a href="https://attio.com" target="_blank" rel="noopener"><img src="img/attio-1.jpg" alt="" loading="lazy"></a>
+<img class="second" src="img/attio-2.jpg" alt="" loading="lazy">
+<label class="cap"><input type="checkbox" value="65"><b>65. Attio</b></label>
+<p class="tok"><span>interDisplay 600, текст inter</span></p>
+</article><article class="t" data-tone="light">
+<a href="https://www.notion.com" target="_blank" rel="noopener"><img src="img/notion-1.jpg" alt="" loading="lazy"></a>
+<img class="second" src="img/notion-2.jpg" alt="" loading="lazy">
+<label class="cap"><input type="checkbox" value="66"><b>66. Notion</b></label>
+<p class="tok"><i style="background:#ffffff" title="#ffffff"></i><i style="background:#000000" title="#000000"></i><i style="background:#000000" title="#000000"></i><span>Die Grotesk 500, текст Die Grotesk</span></p>
+</article><article class="t" data-tone="light">
+<a href="https://gamma.app" target="_blank" rel="noopener"><img src="img/gamma-1.jpg" alt="" loading="lazy"></a>
+<img class="second" src="img/gamma-2.jpg" alt="" loading="lazy">
+<label class="cap"><input type="checkbox" value="67"><b>67. Gamma</b></label>
+<p class="tok"><i style="background:#ffffff" title="#ffffff"></i><i style="background:#ffffff" title="#ffffff"></i><i style="background:#0540ad" title="#0540ad"></i><span>ESBuild 600, текст PPMori</span></p>
+</article><article class="t" data-tone="dark">
+<a href="https://www.descript.com" target="_blank" rel="noopener"><img src="img/descript-1.jpg" alt="" loading="lazy"></a>
+<img class="second" src="img/descript-2.jpg" alt="" loading="lazy">
+<label class="cap"><input type="checkbox" value="68"><b>68. Descript</b></label>
+<p class="tok"><i style="background:#390a1a" title="#390a1a"></i><i style="background:#fff8f4" title="#fff8f4"></i><i style="background:#772a4d" title="#772a4d"></i><span>gamuthDisplay 400, текст booton</span></p>
+</article><article class="t" data-tone="dark">
+<a href="https://www.opus.pro" target="_blank" rel="noopener"><img src="img/opus-clip-1.jpg" alt="" loading="lazy"></a>
+<img class="second" src="img/opus-clip-2.jpg" alt="" loading="lazy">
+<label class="cap"><input type="checkbox" value="69"><b>69. Opus Clip</b></label>
+<p class="tok"><i style="background:#000000" title="#000000"></i><i style="background:#ffffff" title="#ffffff"></i><i style="background:#ffffff" title="#ffffff"></i><span>Geistvf 600, текст Geistvf</span></p>
+</article><article class="t" data-tone="light">
+<a href="https://www.captions.ai" target="_blank" rel="noopener"><img src="img/captions-1.jpg" alt="" loading="lazy"></a>
+<img class="second" src="img/captions-2.jpg" alt="" loading="lazy">
+<label class="cap"><input type="checkbox" value="70"><b>70. Captions</b></label>
+<p class="tok"><i style="background:#ffffff" title="#ffffff"></i><i style="background:#2a2c2d" title="#2a2c2d"></i><span>Exposure-09cb373df0d2138c 400, текст DenimINK-fc4757ccf169d42a</span></p>
+</article><article class="t" data-tone="light">
+<a href="https://www.heygen.com" target="_blank" rel="noopener"><img src="img/heygen-1.jpg" alt="" loading="lazy"></a>
+<img class="second" src="img/heygen-2.jpg" alt="" loading="lazy">
+<label class="cap"><input type="checkbox" value="71"><b>71. HeyGen</b></label>
+<p class="tok"><i style="background:#fafafa" title="#fafafa"></i><i style="background:#171717" title="#171717"></i><i style="background:#d9d9d9" title="#d9d9d9"></i><span>ABC Solar Display 400, текст TT Norms Pro</span></p>
+</article><article class="t" data-tone="light">
+<a href="https://elevenlabs.io" target="_blank" rel="noopener"><img src="img/elevenlabs-1.jpg" alt="" loading="lazy"></a>
+<img class="second" src="img/elevenlabs-2.jpg" alt="" loading="lazy">
+<label class="cap"><input type="checkbox" value="72"><b>72. ElevenLabs</b></label>
+<p class="tok"><i style="background:#fdfcfc" title="#fdfcfc"></i><i style="background:#000000" title="#000000"></i><i style="background:#ffffff" title="#ffffff"></i><span>Waldenburg 300, текст Inter</span></p>
+</article><article class="t" data-tone="light">
+<a href="https://sintra.ai" target="_blank" rel="noopener"><img src="img/sintra-1.jpg" alt="" loading="lazy"></a>
+<img class="second" src="img/sintra-2.jpg" alt="" loading="lazy">
+<label class="cap"><input type="checkbox" value="73"><b>73. Sintra</b></label>
+<p class="tok"><i style="background:#e9eef3" title="#e9eef3"></i><i style="background:#000000" title="#000000"></i><i style="background:#e0e7ff" title="#e0e7ff"></i><span>DMSans Variable 550, текст DMSans Variable</span></p>
+</article><article class="t" data-tone="light">
+<a href="https://replit.com" target="_blank" rel="noopener"><img src="img/replit-1.jpg" alt="" loading="lazy"></a>
+<img class="second" src="img/replit-2.jpg" alt="" loading="lazy">
+<label class="cap"><input type="checkbox" value="74"><b>74. Replit</b></label>
+<p class="tok"><i style="background:#faf6f1" title="#faf6f1"></i><i style="background:#37383c" title="#37383c"></i><i style="background:#ff3c00" title="#ff3c00"></i><span>Replit Diatype 400, текст Replit Diatype</span></p>
+</article><article class="t" data-tone="dark">
+<a href="https://www.clay.com" target="_blank" rel="noopener"><img src="img/clay-1.jpg" alt="" loading="lazy"></a>
+<img class="second" src="img/clay-2.jpg" alt="" loading="lazy">
+<label class="cap"><input type="checkbox" value="75"><b>75. Clay</b></label>
+<p class="tok"><i style="background:#035d44" title="#035d44"></i><i style="background:#fefdfb" title="#fefdfb"></i><i style="background:#f3f2ed" title="#f3f2ed"></i><span>Roobertvf 575, текст Roobertvf</span></p>
+</article><article class="t" data-tone="light">
+<a href="https://www.diabrowser.com" target="_blank" rel="noopener"><img src="img/dia-1.jpg" alt="" loading="lazy"></a>
+<img class="second" src="img/dia-2.jpg" alt="" loading="lazy">
+<label class="cap"><input type="checkbox" value="76"><b>76. Dia</b></label>
+<p class="tok"><i style="background:#fbfaf6" title="#fbfaf6"></i><i style="background:#ffffff" title="#ffffff"></i><span>Exposure VAR 500, текст ABC Oracle</span></p>
+</article><article class="t" data-tone="light">
+<a href="https://www.claude.com" target="_blank" rel="noopener"><img src="img/claude-1.jpg" alt="" loading="lazy"></a>
+<img class="second" src="img/claude-2.jpg" alt="" loading="lazy">
+<label class="cap"><input type="checkbox" value="77"><b>77. Claude</b></label>
+<p class="tok"><i style="background:#faf9f5" title="#faf9f5"></i><i style="background:#141413" title="#141413"></i><i style="background:#141413" title="#141413"></i><span>anthropicSerif 400, текст anthropicSans</span></p>
+</article><article class="t" data-tone="light">
+<a href="https://runwayml.com" target="_blank" rel="noopener"><img src="img/runway-1.jpg" alt="" loading="lazy"></a>
+<img class="second" src="img/runway-2.jpg" alt="" loading="lazy">
+<label class="cap"><input type="checkbox" value="78"><b>78. Runway</b></label>
+<p class="tok"><i style="background:#ffffff" title="#ffffff"></i><i style="background:#ffffff" title="#ffffff"></i><i style="background:#eef1f5" title="#eef1f5"></i><span>abcNormal 400, текст abcNormal</span></p>
+</article><article class="t" data-tone="dark">
+<a href="https://www.krea.ai" target="_blank" rel="noopener"><img src="img/krea-1.jpg" alt="" loading="lazy"></a>
+<img class="second" src="img/krea-2.jpg" alt="" loading="lazy">
+<label class="cap"><input type="checkbox" value="79"><b>79. Krea</b></label>
+<p class="tok"><i style="background:#000000" title="#000000"></i><span>Suisse Intl 500, текст Suisse Intl</span></p>
+</article></div><h2>Яркие и смелые</h2><div class="grid"><article class="t" data-tone="light">
+<a href="https://mailchimp.com" target="_blank" rel="noopener"><img src="img/mailchimp-1.jpg" alt="" loading="lazy"></a>
+<img class="second" src="img/mailchimp-2.jpg" alt="" loading="lazy">
+<label class="cap"><input type="checkbox" value="80"><b>80. Mailchimp</b></label>
+<p class="tok"><i style="background:#ffffff" title="#ffffff"></i><i style="background:#ffffff" title="#ffffff"></i><i style="background:#ffe01b" title="#ffe01b"></i><span>Means Web 400, текст Tally</span></p>
+</article><article class="t" data-tone="light">
+<a href="https://www.figma.com" target="_blank" rel="noopener"><img src="img/figma-1.jpg" alt="" loading="lazy"></a>
+<img class="second" src="img/figma-2.jpg" alt="" loading="lazy">
+<label class="cap"><input type="checkbox" value="81"><b>81. Figma</b></label>
+<p class="tok"><i style="background:#ffffff" title="#ffffff"></i><i style="background:#000000" title="#000000"></i><i style="background:#000000" title="#000000"></i><span>figmaSans 400, текст figmaSans</span></p>
+</article><article class="t" data-tone="light">
+<a href="https://www.hey.com" target="_blank" rel="noopener"><img src="img/hey-1.jpg" alt="" loading="lazy"></a>
+<img class="second" src="img/hey-2.jpg" alt="" loading="lazy">
+<label class="cap"><input type="checkbox" value="82"><b>82. HEY</b></label>
+<p class="tok"><i style="background:#ffffff" title="#ffffff"></i><i style="background:#231c33" title="#231c33"></i><i style="background:#edeae6" title="#edeae6"></i><span>Really Sans Large 900, текст Moniker</span></p>
+</article><article class="t" data-tone="light">
+<a href="https://basecamp.com" target="_blank" rel="noopener"><img src="img/basecamp-1.jpg" alt="" loading="lazy"></a>
+<img class="second" src="img/basecamp-2.jpg" alt="" loading="lazy">
+<label class="cap"><input type="checkbox" value="83"><b>83. Basecamp</b></label>
+<p class="tok"><span>Graphik 800, текст Graphik</span></p>
+</article><article class="t" data-tone="light">
+<a href="https://tally.so" target="_blank" rel="noopener"><img src="img/tally-1.jpg" alt="" loading="lazy"></a>
+<img class="second" src="img/tally-2.jpg" alt="" loading="lazy">
+<label class="cap"><input type="checkbox" value="84"><b>84. Tally</b></label>
+<p class="tok"><i style="background:#ffffff" title="#ffffff"></i><i style="background:#000000" title="#000000"></i><i style="background:#0070d7" title="#0070d7"></i><span>Inter 700, текст Inter</span></p>
+</article><article class="t" data-tone="light">
+<a href="https://zapier.com" target="_blank" rel="noopener"><img src="img/zapier-1.jpg" alt="" loading="lazy"></a>
+<img class="second" src="img/zapier-2.jpg" alt="" loading="lazy">
+<label class="cap"><input type="checkbox" value="85"><b>85. Zapier</b></label>
+<p class="tok"><i style="background:#fffefb" title="#fffefb"></i><i style="background:#201515" title="#201515"></i><i style="background:#381933" title="#381933"></i><span>Degular Display 500, текст Inter</span></p>
+</article><article class="t" data-tone="dark">
+<a href="https://www.typeform.com" target="_blank" rel="noopener"><img src="img/typeform-1.jpg" alt="" loading="lazy"></a>
+<img class="second" src="img/typeform-2.jpg" alt="" loading="lazy">
+<label class="cap"><input type="checkbox" value="86"><b>86. Typeform</b></label>
+<p class="tok"><i style="background:#2a222b" title="#2a222b"></i><i style="background:#faf9fb" title="#faf9fb"></i><i style="background:#faf9fb" title="#faf9fb"></i><span>Tobias 400, текст Twklausanne 400</span></p>
+</article><article class="t" data-tone="light">
+<a href="https://www.duolingo.com" target="_blank" rel="noopener"><img src="img/duolingo-1.jpg" alt="" loading="lazy"></a>
+<img class="second" src="img/duolingo-2.jpg" alt="" loading="lazy">
+<label class="cap"><input type="checkbox" value="87"><b>87. Duolingo</b></label>
+<p class="tok"><i style="background:#ffffff" title="#ffffff"></i><i style="background:#4b4b4b" title="#4b4b4b"></i><span>duolingo-sans 700, текст sans-serif</span></p>
+</article><article class="t" data-tone="light">
+<a href="https://cal.com" target="_blank" rel="noopener"><img src="img/cal-com-1.jpg" alt="" loading="lazy"></a>
+<img class="second" src="img/cal-com-2.jpg" alt="" loading="lazy">
+<label class="cap"><input type="checkbox" value="88"><b>88. Cal.com</b></label>
+<p class="tok"><i style="background:#ffffff" title="#ffffff"></i><i style="background:#242424" title="#242424"></i><i style="background:#242424" title="#242424"></i><span>calSans 700, текст calSans</span></p>
+</article><article class="t" data-tone="light">
+<a href="https://pitch.com" target="_blank" rel="noopener"><img src="img/pitch-1.jpg" alt="" loading="lazy"></a>
+<img class="second" src="img/pitch-2.jpg" alt="" loading="lazy">
+<label class="cap"><input type="checkbox" value="89"><b>89. Pitch</b></label>
+<p class="tok"><i style="background:#ffffff" title="#ffffff"></i><i style="background:#ffffff" title="#ffffff"></i><i style="background:#c4ee87" title="#c4ee87"></i><span>Mark Pro Bold 700, текст Eina 03 Regular</span></p>
+</article><article class="t" data-tone="light">
+<a href="https://www.loom.com" target="_blank" rel="noopener"><img src="img/loom-1.jpg" alt="" loading="lazy"></a>
+<img class="second" src="img/loom-2.jpg" alt="" loading="lazy">
+<label class="cap"><input type="checkbox" value="90"><b>90. Loom</b></label>
+<p class="tok"><i style="background:#ffffff" title="#ffffff"></i><i style="background:#101214" title="#101214"></i><i style="background:#1868db" title="#1868db"></i><span>Charlie Display 700, текст Charlie Text</span></p>
+</article><article class="t" data-tone="dark">
+<a href="https://www.squarespace.com" target="_blank" rel="noopener"><img src="img/squarespace-1.jpg" alt="" loading="lazy"></a>
+<img class="second" src="img/squarespace-2.jpg" alt="" loading="lazy">
+<label class="cap"><input type="checkbox" value="91"><b>91. Squarespace</b></label>
+<p class="tok"><i style="background:#000000" title="#000000"></i><i style="background:#ffffff" title="#ffffff"></i><i style="background:#ffffff" title="#ffffff"></i><span>Clarkson 300, текст sans-serif</span></p>
+</article><article class="t" data-tone="light">
+<a href="https://webflow.com" target="_blank" rel="noopener"><img src="img/webflow-1.jpg" alt="" loading="lazy"></a>
+<img class="second" src="img/webflow-2.jpg" alt="" loading="lazy">
+<label class="cap"><input type="checkbox" value="92"><b>92. Webflow</b></label>
+<p class="tok"><i style="background:#ffffff" title="#ffffff"></i><i style="background:#080808" title="#080808"></i><i style="background:#146ef5" title="#146ef5"></i><span>WF Visual Sans Variable 600, текст WF Visual Sans Variable</span></p>
+</article><article class="t" data-tone="light">
+<a href="https://miro.com" target="_blank" rel="noopener"><img src="img/miro-1.jpg" alt="" loading="lazy"></a>
+<img class="second" src="img/miro-2.jpg" alt="" loading="lazy">
+<label class="cap"><input type="checkbox" value="93"><b>93. Miro</b></label>
+<p class="tok"><i style="background:#ffffff" title="#ffffff"></i><i style="background:#1c1c1e" title="#1c1c1e"></i><i style="background:#fde050" title="#fde050"></i><span>Roobert PRO Medium 500, текст Noto Sans</span></p>
+</article><article class="t" data-tone="light">
+<a href="https://www.canva.com" target="_blank" rel="noopener"><img src="img/canva-1.jpg" alt="" loading="lazy"></a>
+<img class="second" src="img/canva-2.jpg" alt="" loading="lazy">
+<label class="cap"><input type="checkbox" value="94"><b>94. Canva</b></label>
+<p class="tok"><i style="background:#ffffff" title="#ffffff"></i><i style="background:#ffffff" title="#ffffff"></i><i style="background:#ffffff" title="#ffffff"></i><span>Canva Sans 600, текст Canva Sans</span></p>
+</article><article class="t" data-tone="light">
+<a href="https://www.headspace.com" target="_blank" rel="noopener"><img src="img/headspace-1.jpg" alt="" loading="lazy"></a>
+<img class="second" src="img/headspace-2.jpg" alt="" loading="lazy">
+<label class="cap"><input type="checkbox" value="95"><b>95. Headspace</b></label>
+<p class="tok"><i style="background:#ffffff" title="#ffffff"></i><i style="background:#2d2c2b" title="#2d2c2b"></i><i style="background:#0061ef" title="#0061ef"></i><span>Headspace Apercu 700, текст Headspace Apercu</span></p>
+</article></div><h2>Шаблоны Figma Community</h2><div class="grid"><article class="t" data-tone="figma">
+<a href="https://www.figma.com/community/file/1505299644620523667" target="_blank" rel="noopener"><img src="figma/1505299644620523667.jpg" alt="" loading="lazy"></a>
+<label class="cap"><input type="checkbox" value="97"><b>97. AI SaaS Premium</b></label></article><article class="t" data-tone="figma">
+<a href="https://www.figma.com/community/file/1667757667955084452" target="_blank" rel="noopener"><img src="figma/1667757667955084452.jpg" alt="" loading="lazy"></a>
+<label class="cap"><input type="checkbox" value="98"><b>98. Augur</b></label></article><article class="t" data-tone="figma">
+<a href="https://www.figma.com/community/file/1297441219263679519" target="_blank" rel="noopener"><img src="figma/1297441219263679519.jpg" alt="" loading="lazy"></a>
+<label class="cap"><input type="checkbox" value="99"><b>99. Neuros</b></label></article><article class="t" data-tone="figma">
+<a href="https://www.figma.com/community/file/1655109716999199923" target="_blank" rel="noopener"><img src="figma/1655109716999199923.jpg" alt="" loading="lazy"></a>
+<label class="cap"><input type="checkbox" value="100"><b>100. Taskzen</b></label></article><article class="t" data-tone="figma">
+<a href="https://www.figma.com/community/file/1563044954628344634" target="_blank" rel="noopener"><img src="figma/1563044954628344634.jpg" alt="" loading="lazy"></a>
+<label class="cap"><input type="checkbox" value="101"><b>101. AI SaaS Dark</b></label></article><article class="t" data-tone="figma">
+<a href="https://www.figma.com/community/file/1621209733248005112" target="_blank" rel="noopener"><img src="figma/1621209733248005112.jpg" alt="" loading="lazy"></a>
+<label class="cap"><input type="checkbox" value="102"><b>102. AI App Builder</b></label></article><article class="t" data-tone="figma">
+<a href="https://www.figma.com/community/file/1646787790854219307" target="_blank" rel="noopener"><img src="figma/1646787790854219307.jpg" alt="" loading="lazy"></a>
+<label class="cap"><input type="checkbox" value="103"><b>103. Agentix</b></label></article><article class="t" data-tone="figma">
+<a href="https://www.figma.com/community/file/1516734333826282749" target="_blank" rel="noopener"><img src="figma/1516734333826282749.jpg" alt="" loading="lazy"></a>
+<label class="cap"><input type="checkbox" value="104"><b>104. AI Agent Builder</b></label></article><article class="t" data-tone="figma">
+<a href="https://www.figma.com/community/file/1631269295568460131" target="_blank" rel="noopener"><img src="figma/1631269295568460131.jpg" alt="" loading="lazy"></a>
+<label class="cap"><input type="checkbox" value="105"><b>105. Agentive</b></label></article><article class="t" data-tone="figma">
+<a href="https://www.figma.com/community/file/1610353125307566577" target="_blank" rel="noopener"><img src="figma/1610353125307566577.jpg" alt="" loading="lazy"></a>
+<label class="cap"><input type="checkbox" value="106"><b>106. AI Supply</b></label></article><article class="t" data-tone="figma">
+<a href="https://www.figma.com/community/file/1689491355984860910" target="_blank" rel="noopener"><img src="figma/1689491355984860910.jpg" alt="" loading="lazy"></a>
+<label class="cap"><input type="checkbox" value="107"><b>107. Logit</b></label></article><article class="t" data-tone="figma">
+<a href="https://www.figma.com/community/file/1694000268487269029" target="_blank" rel="noopener"><img src="figma/1694000268487269029.jpg" alt="" loading="lazy"></a>
+<label class="cap"><input type="checkbox" value="108"><b>108. Flexfolio</b></label></article><article class="t" data-tone="figma">
+<a href="https://www.figma.com/community/file/1659100183996109456" target="_blank" rel="noopener"><img src="figma/1659100183996109456.jpg" alt="" loading="lazy"></a>
+<label class="cap"><input type="checkbox" value="109"><b>109. SalesRocket</b></label></article><article class="t" data-tone="figma">
+<a href="https://www.figma.com/community/file/1653768662176608564" target="_blank" rel="noopener"><img src="figma/1653768662176608564.jpg" alt="" loading="lazy"></a>
+<label class="cap"><input type="checkbox" value="110"><b>110. Prism</b></label></article><article class="t" data-tone="figma">
+<a href="https://www.figma.com/community/file/1524341960617598537" target="_blank" rel="noopener"><img src="figma/1524341960617598537.jpg" alt="" loading="lazy"></a>
+<label class="cap"><input type="checkbox" value="111"><b>111. AI Content Creator</b></label></article><article class="t" data-tone="figma">
+<a href="https://www.figma.com/community/file/1638589726358670848" target="_blank" rel="noopener"><img src="figma/1638589726358670848.jpg" alt="" loading="lazy"></a>
+<label class="cap"><input type="checkbox" value="112"><b>112. Creatopi</b></label></article><article class="t" data-tone="figma">
+<a href="https://www.figma.com/community/file/1336720683906150402" target="_blank" rel="noopener"><img src="figma/1336720683906150402.jpg" alt="" loading="lazy"></a>
+<label class="cap"><input type="checkbox" value="113"><b>113. MyCourses.io</b></label></article><article class="t" data-tone="figma">
+<a href="https://www.figma.com/community/file/1281045840535214663" target="_blank" rel="noopener"><img src="figma/1281045840535214663.jpg" alt="" loading="lazy"></a>
+<label class="cap"><input type="checkbox" value="114"><b>114. Lifkoach</b></label></article><article class="t" data-tone="figma">
+<a href="https://www.figma.com/community/file/1364338731093831840" target="_blank" rel="noopener"><img src="figma/1364338731093831840.jpg" alt="" loading="lazy"></a>
+<label class="cap"><input type="checkbox" value="115"><b>115. Educational Course Selling</b></label></article><article class="t" data-tone="figma">
+<a href="https://www.figma.com/community/file/1427557312987403704" target="_blank" rel="noopener"><img src="figma/1427557312987403704.jpg" alt="" loading="lazy"></a>
+<label class="cap"><input type="checkbox" value="116"><b>116. SkillNest</b></label></article><article class="t" data-tone="figma">
+<a href="https://www.figma.com/community/file/1593476709002714956" target="_blank" rel="noopener"><img src="figma/1593476709002714956.jpg" alt="" loading="lazy"></a>
+<label class="cap"><input type="checkbox" value="117"><b>117. Minimalist Coaching</b></label></article><article class="t" data-tone="figma">
+<a href="https://www.figma.com/community/file/1677307364179527404" target="_blank" rel="noopener"><img src="figma/1677307364179527404.jpg" alt="" loading="lazy"></a>
+<label class="cap"><input type="checkbox" value="118"><b>118. Corapy</b></label></article><article class="t" data-tone="figma">
+<a href="https://www.figma.com/community/file/1086957392460700608" target="_blank" rel="noopener"><img src="figma/1086957392460700608.jpg" alt="" loading="lazy"></a>
+<label class="cap"><input type="checkbox" value="119"><b>119. Mentorship Program</b></label></article><article class="t" data-tone="figma">
+<a href="https://www.figma.com/community/file/1253728409989726927" target="_blank" rel="noopener"><img src="figma/1253728409989726927.jpg" alt="" loading="lazy"></a>
+<label class="cap"><input type="checkbox" value="120"><b>120. Notor</b></label></article><article class="t" data-tone="figma">
+<a href="https://www.figma.com/community/file/1560250003909481312" target="_blank" rel="noopener"><img src="figma/1560250003909481312.jpg" alt="" loading="lazy"></a>
+<label class="cap"><input type="checkbox" value="121"><b>121. Lumora</b></label></article><article class="t" data-tone="figma">
+<a href="https://www.figma.com/community/file/1360683197038417365" target="_blank" rel="noopener"><img src="figma/1360683197038417365.jpg" alt="" loading="lazy"></a>
+<label class="cap"><input type="checkbox" value="122"><b>122. SaaS Bento UI</b></label></article><article class="t" data-tone="figma">
+<a href="https://www.figma.com/community/file/1385976024515861230" target="_blank" rel="noopener"><img src="figma/1385976024515861230.jpg" alt="" loading="lazy"></a>
+<label class="cap"><input type="checkbox" value="123"><b>123. Bento Social Media</b></label></article><article class="t" data-tone="figma">
+<a href="https://www.figma.com/community/file/1340086485343394523" target="_blank" rel="noopener"><img src="figma/1340086485343394523.jpg" alt="" loading="lazy"></a>
+<label class="cap"><input type="checkbox" value="124"><b>124. Light Bento Box</b></label></article><article class="t" data-tone="figma">
+<a href="https://www.figma.com/community/file/1502545249197307013" target="_blank" rel="noopener"><img src="figma/1502545249197307013.jpg" alt="" loading="lazy"></a>
+<label class="cap"><input type="checkbox" value="125"><b>125. Bento Card SaaS</b></label></article><article class="t" data-tone="figma">
+<a href="https://www.figma.com/community/file/1651560781827035863" target="_blank" rel="noopener"><img src="figma/1651560781827035863.jpg" alt="" loading="lazy"></a>
+<label class="cap"><input type="checkbox" value="126"><b>126. AI Work</b></label></article><article class="t" data-tone="figma">
+<a href="https://www.figma.com/community/file/1691361412419347874" target="_blank" rel="noopener"><img src="figma/1691361412419347874.jpg" alt="" loading="lazy"></a>
+<label class="cap"><input type="checkbox" value="127"><b>127. Sutro</b></label></article><article class="t" data-tone="figma">
+<a href="https://www.figma.com/community/file/1655287131697887419" target="_blank" rel="noopener"><img src="figma/1655287131697887419.jpg" alt="" loading="lazy"></a>
+<label class="cap"><input type="checkbox" value="128"><b>128. Still Faces</b></label></article><article class="t" data-tone="figma">
+<a href="https://www.figma.com/community/file/1705980614217770026" target="_blank" rel="noopener"><img src="figma/1705980614217770026.jpg" alt="" loading="lazy"></a>
+<label class="cap"><input type="checkbox" value="129"><b>129. Aeterna</b></label></article><article class="t" data-tone="figma">
+<a href="https://www.figma.com/community/file/1692406951073522924" target="_blank" rel="noopener"><img src="figma/1692406951073522924.jpg" alt="" loading="lazy"></a>
+<label class="cap"><input type="checkbox" value="130"><b>130. reposed</b></label></article><article class="t" data-tone="figma">
+<a href="https://www.figma.com/community/file/1704896989304188752" target="_blank" rel="noopener"><img src="figma/1704896989304188752.jpg" alt="" loading="lazy"></a>
+<label class="cap"><input type="checkbox" value="131"><b>131. Veloxa Lite</b></label></article><article class="t" data-tone="figma">
+<a href="https://www.figma.com/community/file/1701859898883052943" target="_blank" rel="noopener"><img src="figma/1701859898883052943.jpg" alt="" loading="lazy"></a>
+<label class="cap"><input type="checkbox" value="132"><b>132. Nota</b></label></article><article class="t" data-tone="figma">
+<a href="https://www.figma.com/community/file/1704367727236849637" target="_blank" rel="noopener"><img src="figma/1704367727236849637.jpg" alt="" loading="lazy"></a>
+<label class="cap"><input type="checkbox" value="133"><b>133. Founder Audit</b></label></article><article class="t" data-tone="figma">
+<a href="https://www.figma.com/community/file/1673360251841203207" target="_blank" rel="noopener"><img src="figma/1673360251841203207.jpg" alt="" loading="lazy"></a>
+<label class="cap"><input type="checkbox" value="134"><b>134. Briefly</b></label></article><article class="t" data-tone="figma">
+<a href="https://www.figma.com/community/file/1664905163402106782" target="_blank" rel="noopener"><img src="figma/1664905163402106782.jpg" alt="" loading="lazy"></a>
+<label class="cap"><input type="checkbox" value="135"><b>135. Qutenza</b></label></article><article class="t" data-tone="figma">
+<a href="https://www.figma.com/community/file/1631959960330100754" target="_blank" rel="noopener"><img src="figma/1631959960330100754.jpg" alt="" loading="lazy"></a>
+<label class="cap"><input type="checkbox" value="136"><b>136. Aurora Orb</b></label></article><article class="t" data-tone="figma">
+<a href="https://www.figma.com/community/file/1642476453549284632" target="_blank" rel="noopener"><img src="figma/1642476453549284632.jpg" alt="" loading="lazy"></a>
+<label class="cap"><input type="checkbox" value="137"><b>137. Hero Sections Kit</b></label></article><article class="t" data-tone="figma">
+<a href="https://www.figma.com/community/file/1654026070470777759" target="_blank" rel="noopener"><img src="figma/1654026070470777759.jpg" alt="" loading="lazy"></a>
+<label class="cap"><input type="checkbox" value="138"><b>138. Nexus</b></label></article><article class="t" data-tone="figma">
+<a href="https://www.figma.com/community/file/1608917942465205651" target="_blank" rel="noopener"><img src="figma/1608917942465205651.jpg" alt="" loading="lazy"></a>
+<label class="cap"><input type="checkbox" value="139"><b>139. DreamForge</b></label></article><article class="t" data-tone="figma">
+<a href="https://www.figma.com/community/file/1559147593709300142" target="_blank" rel="noopener"><img src="figma/1559147593709300142.jpg" alt="" loading="lazy"></a>
+<label class="cap"><input type="checkbox" value="140"><b>140. BLACK</b></label></article><article class="t" data-tone="figma">
+<a href="https://www.figma.com/community/file/1676672215287007664" target="_blank" rel="noopener"><img src="figma/1676672215287007664.jpg" alt="" loading="lazy"></a>
+<label class="cap"><input type="checkbox" value="141"><b>141. Courselify X</b></label></article><article class="t" data-tone="figma">
+<a href="https://www.figma.com/community/file/1609126451354603234" target="_blank" rel="noopener"><img src="figma/1609126451354603234.jpg" alt="" loading="lazy"></a>
+<label class="cap"><input type="checkbox" value="142"><b>142. Book Author</b></label></article><article class="t" data-tone="figma">
+<a href="https://www.figma.com/community/file/1703166278561564534" target="_blank" rel="noopener"><img src="figma/1703166278561564534.jpg" alt="" loading="lazy"></a>
+<label class="cap"><input type="checkbox" value="143"><b>143. TaskZap</b></label></article><article class="t" data-tone="figma">
+<a href="https://www.figma.com/community/file/1672157837912274387" target="_blank" rel="noopener"><img src="figma/1672157837912274387.jpg" alt="" loading="lazy"></a>
+<label class="cap"><input type="checkbox" value="144"><b>144. Zyra Studio</b></label></article><article class="t" data-tone="figma">
+<a href="https://www.figma.com/community/file/1688541148513244475" target="_blank" rel="noopener"><img src="figma/1688541148513244475.jpg" alt="" loading="lazy"></a>
+<label class="cap"><input type="checkbox" value="145"><b>145. Arché</b></label></article></div></main>
+<div class="bar">Выбрано: <b id="sel">пока ничего</b><button type="button" id="copy">Скопировать номера</button></div>
+<script>
+const boxes = [...document.querySelectorAll('.cap input')], out = document.getElementById('sel');
+const KEY = 'refs-chosen';
+function load() { try { return JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) { return []; } }
+function save(v) { try { localStorage.setItem(KEY, JSON.stringify(v)); } catch (e) {} }
+function show() {
+  const v = boxes.filter(b => b.checked).map(b => b.value);
+  out.textContent = v.length ? v.join(', ') : 'пока ничего';
+  save(v);
+}
+const chosen = load();
+boxes.forEach(b => { b.checked = chosen.includes(b.value); b.addEventListener('change', show); });
+show();
+document.getElementById('copy').addEventListener('click', () => {
+  const text = 'Нравятся: ' + out.textContent;
+  const done = () => { document.getElementById('copy').textContent = 'Скопировано'; };
+  if (navigator.clipboard) navigator.clipboard.writeText(text).then(done, () => fallback(text, done)); else fallback(text, done);
+});
+function fallback(text, done) {
+  const ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select();
+  try { document.execCommand('copy'); done(); } catch (e) {} ta.remove();
+}
+document.querySelectorAll('.filters button').forEach(btn => btn.addEventListener('click', () => {
+  document.querySelectorAll('.filters button').forEach(x => x.classList.toggle('on', x === btn));
+  const t = btn.dataset.tone;
+  document.querySelectorAll('.t').forEach(el => el.classList.toggle('hide', t !== 'all' && el.dataset.tone !== t));
+}));
+</script>
+</body></html>

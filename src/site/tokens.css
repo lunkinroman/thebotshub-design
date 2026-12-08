@@ -1,0 +1,32 @@
+/* Токены нового сайта: «Белый и розовый» в палитре Ц8 «Коралл», выбраны 22 ноября 2026 года.
+   Собирает startup/tools/site_tokens.py, руками не править. Образцы: lava.top, Podia, Salebot и Skool. */
+@font-face { font-family: "Inter Tight"; font-style: normal; font-weight: 400 700; font-display: swap;
+  src: url(fonts/inter-tight-cyrillic.woff2) format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: "Inter Tight"; font-style: normal; font-weight: 400 700; font-display: swap;
+  src: url(fonts/inter-tight-latin-ext.woff2) format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Inter Tight"; font-style: normal; font-weight: 400 700; font-display: swap;
+  src: url(fonts/inter-tight-latin.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+:root {
+  --bg: #ffffff;
+  --card: #f6f5f2;
+  --ink: #101010;
+  --sub: #6b6b6b;
+  --line: #e8e7e3;
+  --accent: #ff5a5f;
+  --accent-soft: #ffe3e4;
+  --chip-line: #d9d8d3;
+  --font: "Inter Tight", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  --h1: clamp(48px, 7.4vw, 112px);
+  --h1-lh: .96;
+  --h1-ls: -0.055em;
+  --h2: clamp(32px, 4.4vw, 64px);
+  --h2-ls: -0.045em;
+  --text: 17px;
+  --lead: 20px;
+  --r-btn: 8px;
+  --r-field: 10px;
+  --r-card: 10px;
+  --wrap: 100%;
+  --gutter: clamp(20px, 2.5vw, 48px);
+  --section: clamp(56px, 7vw, 112px);
+}

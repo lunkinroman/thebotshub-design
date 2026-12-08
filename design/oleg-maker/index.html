@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Конструктор Oleg</title><meta name="robots" content="noindex"><style>
+* { box-sizing: border-box; margin: 0; }
+body { font: 15px/1.4 system-ui, -apple-system, sans-serif; color: #111; background: #f4f4f2; }
+.top { padding: 28px 24px 12px; }
+.top h1 { font-size: 26px; }
+.top p { max-width: 80ch; margin-top: 6px; color: #555; }
+.mk { display: grid; grid-template-columns: 340px minmax(0, 1fr); align-items: start; gap: 24px; padding: 12px 24px 32px; }
+.ctl { display: grid; gap: 18px; }
+.ctl h2 { margin-bottom: 8px; font-size: 14px; font-weight: 600; color: #555; }
+.people { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.people button { display: grid; justify-items: center; gap: 4px; padding: 6px 4px 8px; font: inherit; font-size: 12px; line-height: 1.2;
+  color: #111; background: #fff; border: 1px solid #d9d8d3; border-radius: 8px; cursor: pointer; }
+.people img { width: 72px; height: 72px; object-fit: contain; object-position: bottom; background: #ececea; border-radius: 50%; }
+.people button.on { outline: 2px solid #111; outline-offset: -2px; }
+.row { display: flex; flex-wrap: wrap; gap: 6px; }
+.row button, .res button { padding: 7px 12px; font: inherit; font-weight: 600; color: #111; background: #fff; border: 1px solid #d9d8d3;
+  border-radius: 8px; cursor: pointer; }
+.row button.on { color: #fff; background: #111; border-color: #111; }
+.row button:disabled { color: #aaa; cursor: default; }
+label { display: grid; gap: 4px; margin-top: 6px; font-size: 13px; color: #555; }
+input, select { padding: 8px 10px; font: inherit; color: #111; background: #fff; border: 1px solid #d9d8d3; border-radius: 8px; }
+.res p { margin-bottom: 8px; font-size: 14px; }
+.res a { margin-left: 12px; color: #555; }
+.view { position: sticky; top: 12px; min-width: 0; }   /* настройки длиннее экрана, превью остаётся на виду */
+.frame { overflow: hidden; background: #fff; border: 1px solid #dedcd6; border-radius: 8px; }
+.frame iframe { display: block; border: 0; transform-origin: 0 0; }
+@media (max-width: 900px) {
+  .mk { grid-template-columns: minmax(0, 1fr); padding-inline: 16px; }
+  .top { padding-inline: 16px; }
+  .view { position: static; }
+}
+</style></head>
+<body>
+<header class="top"><h1>Конструктор Oleg</h1><p>Oleg, AI Technical Director, собирается из частей: человек, стиль, имя и подпись. Справа сразу виден выбранный первый экран сайта с ним, на ноутбуке или телефоне. У Oleg и Oleg в кепке девять стилей, у остальных людей фото, 3D и мультяшный, у блондина только фото. Выбор помнится, итог копируется кнопкой.</p></header>
+<main class="mk">
+<aside class="ctl">
+<section><h2>Человек</h2><div class="people" id="people"></div></section>
+<section><h2>Стиль</h2><div class="row" id="styles"></div></section>
+<section><h2>Имя и подпись</h2><label>Имя<input id="name" maxlength="24"></label><label>Подпись<input id="title" maxlength="40"></label></section>
+<section><h2>Экран</h2><select id="screen" aria-label="Экран"></select></section>
+<section><h2>Логотип</h2><div class="row" id="logos"></div></section>
+<section><h2>Устройство</h2><div class="row" id="devs"></div></section>
+<div class="res"><p id="res"></p><button type="button" id="copy">Скопировать выбор</button><a id="open" target="_blank">Открыть отдельно</a></div>
+</aside>
+<div class="view" id="view"><div class="frame" id="frame"><iframe id="f" title="Первый экран с Oleg"></iframe></div></div>
+</main>
+<script>const DATA = {"persons": [{"key": "oleg", "name": "Oleg", "src": {"photo": "oleg/full-curly-photo", "paint": "oleg/sheet1-2", "film": "oleg/full-curly-3d", "flat": "oleg/sheet1-4", "clay": "oleg/sheet1-5", "line": "oleg/sheet1-6", "anime": "oleg/sheet1-7", "toy": "oleg/toy-oleg", "cartoon": "oleg/sheet1-9"}}, {"key": "cap", "name": "Oleg в кепке", "src": {"photo": "oleg/full-cap-photo", "film": "oleg/full-cap-3d", "toy": "oleg/toy-cap"}}, {"key": "p1", "name": "Русые волны", "src": {"photo": "oleg/sheet2-1", "film": "oleg/sheet3-1", "cartoon": "oleg/sheet4-1", "toy": "oleg/toy-p1"}}, {"key": "p2", "name": "Борода", "src": {"photo": "oleg/sheet2-2", "film": "oleg/sheet3-2", "cartoon": "oleg/sheet4-2", "toy": "oleg/toy-p2"}}, {"key": "p3", "name": "Лысый в очках", "src": {"photo": "oleg/sheet2-3", "film": "oleg/sheet3-3", "cartoon": "oleg/sheet4-3", "toy": "oleg/toy-p3"}}, {"key": "p4", "name": "Рыжий", "src": {"photo": "oleg/sheet2-4", "film": "oleg/sheet3-4", "cartoon": "oleg/sheet4-4", "toy": "oleg/toy-p4"}}, {"key": "p5", "name": "Очки и водолазка", "src": {"photo": "oleg/sheet2-5", "film": "oleg/sheet3-5", "cartoon": "oleg/sheet4-5", "toy": "oleg/toy-p5"}}, {"key": "p6", "name": "Твисты", "src": {"photo": "oleg/sheet2-6", "film": "oleg/sheet3-6", "cartoon": "oleg/sheet4-6", "toy": "oleg/toy-p6"}}, {"key": "p7", "name": "Седой в очках", "src": {"photo": "oleg/sheet2-7", "film": "oleg/sheet3-7", "cartoon": "oleg/sheet4-7"}}, {"key": "p8", "name": "Пучок", "src": {"photo": "oleg/sheet2-8", "film": "oleg/sheet3-8", "cartoon": "oleg/sheet4-8", "toy": "oleg/toy-p8"}}, {"key": "p9", "name": "Блондин", "src": {"photo": "oleg/sheet2-9", "toy": "oleg/toy-p9"}}, {"key": "beanie", "name": "В шапке", "src": {"toy": "oleg/toy-beanie"}}, {"key": "undercut", "name": "Андеркат", "src": {"toy": "oleg/toy-undercut"}}], "styles": [["photo", "Фото"], ["paint", "Живопись"], ["film", "3D"], ["flat", "Плоская"], ["clay", "Пластилин"], ["line", "Линия"], ["anime", "Аниме"], ["toy", "Игрушка"], ["cartoon", "Мультяшный"]], "screens": [["Г2.1", "g2-1", "Зачёркнутое с фото"], ["Г61", "g61", "Заголовок во весь экран"], ["Г62", "g62", "Чей блог"], ["Г63", "g63", "Вы и AI"], ["Г64", "g64", "Один чат"], ["Г65", "g65", "Цена везде"], ["Г66", "g66", "Принять"], ["Г67", "g67", "Нет"], ["Г68", "g68", "Это AI"], ["Г69", "g69", "Переключатель"], ["Г70", "g70", "Одно поле"], ["Г71", "g71", "Столбиком"], ["Г72", "g72", "Две буквы"], ["Г73", "g73", "Как сообщение"]], "logos": [["meet", "meetoleg.ai"], ["try", "tryoleg.ai"], ["ru", "Олег AI"]], "name": "Oleg", "title": "AI Technical Director"};
+const D = DATA, PIC = '../../src/illustrations/crew/', $ = id => document.getElementById(id);
+const DEV = { laptop: [1440, 900, 'Ноутбук'], phone: [390, 844, 'Телефон'] };
+function get(k, d) { try { return JSON.parse(localStorage.getItem('oleg-maker-' + k)) ?? d; } catch (e) { return d; } }
+function put(k, v) { try { localStorage.setItem('oleg-maker-' + k, JSON.stringify(v)); } catch (e) {} }
+const st = { person: get('person', D.persons[0].key), style: get('style', 'photo'), name: get('name', D.name), title: get('title', D.title),
+             screen: get('screen', D.screens[1][0]), logo: get('logo', D.logos[0][0]), dev: get('dev', 'laptop') };
+const person = () => D.persons.find(p => p.key === st.person) || D.persons[0];
+const first = p => (D.styles.find(([k]) => p.src[k]) || ['photo'])[0];   // у новых людей есть только игрушка
+function row(box, items, key, off) {
+  box.replaceChildren(...items.map(([k, n]) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.textContent = n; b.className = st[key] === k ? 'on' : ''; b.disabled = !!(off && off(k));
+    b.onclick = () => { st[key] = k; render(); };
+    return b;
+  }));
+}
+function fit() {
+  const [w, h] = DEV[st.dev] || DEV.laptop, f = $('f'), box = $('frame');
+  const s = st.dev === 'phone' ? Math.min(1, (innerHeight - 40) / h, $('view').clientWidth / w) : $('view').clientWidth / w;
+  f.style.width = w + 'px'; f.style.height = h + 'px'; f.style.transform = 'scale(' + s + ')';
+  box.style.width = Math.round(w * s) + 'px'; box.style.height = Math.round(h * s) + 'px';
+}
+function render() {
+  const p = person();
+  if (!p.src[st.style]) st.style = first(p);
+  $('people').replaceChildren(...D.persons.map(q => {
+    const b = document.createElement('button'), img = document.createElement('img');
+    b.type = 'button'; b.className = q.key === p.key ? 'on' : '';
+    img.src = PIC + (q.src[st.style] || q.src[first(q)]) + '.webp'; img.alt = '';
+    b.append(img, q.name);
+    b.onclick = () => { st.person = q.key; render(); };
+    return b;
+  }));
+  row($('styles'), D.styles, 'style', k => !p.src[k]);
+  row($('logos'), D.logos, 'logo');
+  row($('devs'), Object.entries(DEV).map(([k, v]) => [k, v[2]]), 'dev');
+  $('screen').value = st.screen;
+  const scr = D.screens.find(x => x[0] === st.screen) || D.screens[0];
+  const q = new URLSearchParams({ o: p.src[st.style], n: st.name, t: st.title });
+  if (st.logo !== D.logos[0][0]) q.set('l', st.logo);
+  const url = '../first-archive/' + scr[1] + '/index.html?' + q;   // экраны с прежней фигурой лежат в архиве
+  if ($('f').getAttribute('src') !== url) $('f').setAttribute('src', url);
+  $('open').href = url;
+  fit();
+  const sty = D.styles.find(x => x[0] === st.style)[1], logo = D.logos.find(x => x[0] === st.logo)[1];
+  $('res').textContent = 'Конструктор Oleg: ' + p.name + ', стиль ' + sty + ', имя «' + st.name + '», подпись «' + st.title + '», экран ' + scr[0] + ', логотип ' + logo;
+  for (const k in st) put(k, st[k]);
+}
+$('screen').replaceChildren(...D.screens.map(([c, , n]) => new Option(c + '. ' + n, c)));
+$('screen').onchange = () => { st.screen = $('screen').value; render(); };
+let wait;
+for (const k of ['name', 'title']) {
+  $(k).value = st[k];
+  $(k).oninput = () => { st[k] = $(k).value; clearTimeout(wait); wait = setTimeout(render, 400); };
+}
+$('copy').onclick = () => {
+  const text = $('res').textContent, done = () => { $('copy').textContent = 'Скопировано'; };
+  if (navigator.clipboard) navigator.clipboard.writeText(text).then(done, () => {}); 
+};
+addEventListener('resize', fit);
+render();
+</script>
+</body></html>
